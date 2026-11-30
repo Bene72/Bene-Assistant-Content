@@ -24,3 +24,11 @@ Variables : `SRC` (rush), `WORK` (sortie). Rendu ≈ 10 min sur 2 cœurs.
   Le plan d'épaulé-jeté démarre 2 s plus tôt (Bene qui se place) pour laisser le temps au mot.
 - + un **arraché réussi de Thomas** (squat snatch, debout barre au-dessus de la tête), sinon « on dirait qu'il loupe tous ses lifts ».
 - Durée : Bene accepte de dépasser un peu 1 min 10 pour ça.
+
+## Version finale (30 nov., montage de Bene) — `build_final.py`
+Bene a refait le montage lui-même à partir de la v2 (73,9 s, ses textes gardés) et demande seulement de « l'embellir » :
+**ne toucher à aucune coupe** + des **transitions entre chaque plan**. Les transitions sont posées par-dessus ses 9 coupes :
+néon orange + whoosh + impact sur les 3 grands changements (Bene → Thomas, → épaulé-jeté, → squats), **glissé** rapide
+(l'image pousse la suivante, 0,4 s, sens alterné, sans flou ni flash) + whoosh sur les 6 autres. Son d'origine de Bene + bruitages.
+⚠️ Lire les images dans le flux (tampon de 8 images) : un `-ss` image par image tombe parfois une image trop tard.
+➡️ Quand Bene demande « des transitions entre chaque », il accepte plus de 3 transitions : néons sur les gros changements, glissés ailleurs.
