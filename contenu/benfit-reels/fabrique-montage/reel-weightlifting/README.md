@@ -1,12 +1,12 @@
 # Reel #12 « WEIGHT LIFTING SESSION » — la suite de la séance à deux (30 nov. 2026)
 
-69,8 s, sans sous-titres, couleurs d'origine (BT.709), aucun zoom / ralenti / flash / flou.
+**v2 : 78,4 s** (v1 : 69,8 s), sans sous-titres, couleurs d'origine (BT.709), aucun zoom / ralenti / flash / flou.
 Source : `VID_20261130_064630_420_bsl.mp4` (4 min 05, envoyée par Bene dans le chat, déjà mise bout à bout par lui).
 
 Déroulé (ordre de la séance) : **titre « WEIGHT LIFTING SESSION » derrière Bene** (mur vide → il passe devant la caméra et
-marche jusqu'à la barre, les lettres restent derrière lui) → son arraché → arraché du pote → arraché du pote, il tombe en arrière
-et éclate de rire → arraché lourd de Bene → *néon* → épaulé-jeté de Bene → jeté du pote + sa joie → *néon* → squats à deux →
-fin parlée (le pote au sol « cette séance était comment ? », selfie de Bene « à la prochaine »).
+marche jusqu'à la barre, les lettres restent derrière lui) → son arraché → arraché de Thomas → arraché de Thomas, il tombe en arrière
+et éclate de rire → arraché lourd de Bene → *néon* → épaulé-jeté de Bene → jeté de Thomas + sa joie → *néon* → squats à deux →
+fin parlée (Thomas au sol « cette séance était comment ? », selfie de Bene « à la prochaine »).
 
 - Répétitions entières, coupes entre les reps, calées sur le point le plus calme du son (±60 ms).
 - 3 transitions néon orange + whoosh / impact, **sans le flou de mouvement** de la v. « vlog » (consigne « pas de flou »).
@@ -16,3 +16,11 @@ fin parlée (le pote au sol « cette séance était comment ? », selfie de Bene
 
 `python build_weightlifting.py plan` → `stills T…` → (sans argument) vidéo ; `python thumb_weightlifting.py` (miniature : jeté, titre en bas).
 Variables : `SRC` (rush), `WORK` (sortie). Rendu ≈ 10 min sur 2 cœurs.
+
+## v2 (30 nov., retours de Bene)
+- **Le pote = Thomas** (celui qui tombe) ; Bene = l'autre.
+- « **SNATCH** » puis « **CLEAN & JERK** » en **texte écho derrière Bene** (`effets.fx_texte_echo`, mot plein + 2 copies en contour,
+  Anton blanc) sur le mur, **avant que la barre monte** (le détourage ne couvre que la personne, pas la barre).
+  Le plan d'épaulé-jeté démarre 2 s plus tôt (Bene qui se place) pour laisser le temps au mot.
+- + un **arraché réussi de Thomas** (squat snatch, debout barre au-dessus de la tête), sinon « on dirait qu'il loupe tous ses lifts ».
+- Durée : Bene accepte de dépasser un peu 1 min 10 pour ça.
