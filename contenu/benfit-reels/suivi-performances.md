@@ -153,3 +153,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *un Reel long (≥ 1 min) découpé en chapitres animés avec des moments de complicité entre les deux se regarde jusqu'au bout ; taux de visionnage complet à comparer aux Reels de 15–20 s.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #12 — Weight Lifting Session (suite de la séance à deux)
+- **Date de publication** : à compléter (prêt le 30 nov. 2026)
+- **Format** : Reel de séance de 69,8 s monté « comme Bene » : plans à vitesse réelle, reps entières, aucun texte sauf le titre « WEIGHT LIFTING SESSION » derrière lui au début, 3 néons orange + bruitages, fin parlée gardée (chute et fou rire du pote, « à la prochaine »).
+- **Hypothèse testée** : *le style « vlog sobre » validé le 27 nov. + un titre derrière Bene en accroche retient autant que #11 (78 s) avec 10 s de moins.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
