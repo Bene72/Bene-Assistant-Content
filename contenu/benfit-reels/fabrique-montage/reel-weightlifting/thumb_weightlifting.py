@@ -47,8 +47,27 @@ def deco(c):
         c.restore()
 
 
+LOGO = os.environ.get("LOGO", "0") == "1"   # variante avec le logo BEN&FIT (à gauche, sur le mur)
+
+
+def logo(c):
+    import cairo as C
+    im = Image.open(os.path.join(HERE, "..", "..", "..", "logos", "benfit.png")).convert("RGBA")
+    h = 230
+    w = int(im.width * h / im.height)
+    im = im.resize((w, h), Image.LANCZOS)
+    a = np.asarray(im).astype(np.float32)
+    a[..., :3] *= a[..., 3:4] / 255
+    a = a[..., [2, 1, 0, 3]].astype(np.uint8)
+    surf = C.ImageSurface.create_for_data(bytearray(a.tobytes()), C.FORMAT_ARGB32, w, h, w * 4)
+    c.set_source_surface(surf, 70, 930)
+    c.paint()
+
+
 cv.draw(deco)
+if LOGO:
+    cv.draw(logo)
 os.makedirs(WORK, exist_ok=True)
-out = os.path.join(WORK, "BENFIT_weightlifting_session_miniature.png")
+out = os.path.join(WORK, "BENFIT_weightlifting_session_miniature" + ("_logo" if LOGO else "") + ".png")
 Image.fromarray(cv.out()).save(out, optimize=True)
 print("ok", out)
