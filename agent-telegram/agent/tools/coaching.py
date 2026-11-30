@@ -467,6 +467,11 @@ def _cycle_summary(athlete: str, cycle_name: str, cycle: list[dict], existing_fu
              "« Activer » dans l'onglet Programme de l'app."]
     if existing_future:
         lines.append(f"⚠️ {athlete} a déjà {existing_future} séance(s) dans son cycle futur : celles-ci s'y ajouteront.")
+    return "\n".join(lines + _workouts_lines(cycle))
+
+
+def _workouts_lines(cycle: list[dict]) -> list[str]:
+    lines: list[str] = []
     for n, w in enumerate(cycle, 1):
         label = JOURS[w["day_of_week"]] if w["day_of_week"] else f"Séance {n}"
         head = f"\n{w['name']}" if w["name"].lower().startswith("séance") and not w["day_of_week"] else f"\n{label} · {w['name']}"
@@ -507,7 +512,7 @@ def _cycle_summary(athlete: str, cycle_name: str, cycle: list[dict], existing_fu
             lines.append(f"  {i}. " + " · ".join(bits) + tag)
             if e["note"]:
                 lines.append(f"     {e['note']}")
-    return "\n".join(lines)
+    return lines
 
 
 async def _create_cycle(client_id: str, athlete: str, cycle_name: str, cycle: list[dict]) -> str:
@@ -636,3 +641,113 @@ async def coaching_cancel_last_cycle(ctx):
 
     return confirm.request(ctx["chat_id"], f"Supprimer le brouillon « {last['cycle']} » de {last['athlete']} "
                            f"({len(last['ids'])} séances créées par l'agent, si elles sont encore en brouillon)", do)
+
+
+# --- Ajout d'UNE séance à un programme (en cours ou futur) ------------------------------
+# Uniquement des AJOUTS : aucune séance existante n'est modifiée ni supprimée. Le seul retrait
+# possible est celui de la séance que l'agent vient d'ajouter, tant que l'athlète n'a rien
+# enregistré dessus.
+
+async def _program(client_id: str, future: bool) -> list[dict]:
+    return _ok(await _rows("workouts", [("select", "id,name,day_of_week,order_index,cycle_name"),
+                                        ("client_id", f"eq.{client_id}"), ("is_archived", "eq.false"),
+                                        ("is_future", f"eq.{'true' if future else 'false'}")]))
+
+
+async def _add_session(client_id: str, athlete: str, future: bool, w: dict) -> str:
+    existing = await _program(client_id, future)  # relu au moment du /ok
+    names = [x["cycle_name"] for x in existing if x.get("cycle_name")]
+    row = {"client_id": client_id, "name": w["name"], "type": w["type"], "day_of_week": w["day_of_week"],
+           "duration_min": w["duration_min"], "notes": w["notes"], "is_future": future, "is_archived": False,
+           "order_index": max([x.get("order_index") or 0 for x in existing] + [0]) + 1}
+    if names:
+        row["cycle_name"] = max(set(names), key=names.count)
+    new = (await _write("POST", "workouts", payload=row))[0]
+    tag = new["id"][:8]
+    exs = [{**e, "workout_id": new["id"],
+            "group_id": (f"{'wb' if e['group_type'] == 'Workout Block' else 'ag'}_{tag}_{e['group_id']}"
+                         if e["group_id"] else None)} for e in w["exercises"]]
+    try:
+        await _write("POST", "exercises", payload=exs)
+    except Exception as e:  # on retire la séance vide qu'on vient de créer, rien d'autre
+        await _write("DELETE", "workouts", params=[("id", f"eq.{new['id']}"), ("client_id", f"eq.{client_id}")])
+        raise RuntimeError(f"ajout annulé, rien n'a été laissé dans l'app ({e})")
+    storage.set_meta("last_session", json.dumps({
+        "id": new["id"], "client_id": client_id, "athlete": athlete, "name": w["name"], "future": future,
+        "created": dt.datetime.now(dt.timezone.utc).isoformat(), "exercises": [e["name"] for e in w["exercises"]]}))
+    where = "cycle futur (brouillon)" if future else "programme en cours, visible tout de suite par l'athlète"
+    return (f"✅ Séance « {w['name']} » ajoutée pour {athlete} ({where}).\n"
+            "Rien d'autre n'a été touché. Pour la retirer : « annule la dernière séance ajoutée ».")
+
+
+@tool("coaching_add_session",
+      "Ajoute UNE séance au programme d'un athlète, sans toucher aux séances existantes (aucune "
+      "modification, aucune suppression). programme='en_cours' (défaut) : visible tout de suite par "
+      "l'athlète ; 'futur' : dans son cycle futur en brouillon. Rien n'est écrit tant que Bene n'a pas "
+      "validé par /ok le récapitulatif envoyé automatiquement. Même format de séance que "
+      "coaching_propose_cycle (exercices classiques, Superset/Giant Set, blocs For Time/AMRAP/EMOM…). "
+      "Relis coaching_programming_guide et le programme actuel de l'athlète (coaching_athlete) avant de "
+      "proposer, pour que la séance colle au cycle.",
+      {"name": {"type": "string", "description": "Nom ou partie du nom de l'athlète"},
+       "programme": {"type": "string", "enum": ["en_cours", "futur"]},
+       "workout": {"type": "object", "required": ["name", "exercises"],
+                   "properties": {"name": {"type": "string"},
+                                  "type": {"type": "string", "enum": WORKOUT_TYPES},
+                                  "day_of_week": {"type": "integer", "description": "1 = lundi … 7 = dimanche, ou vide"},
+                                  "duration_min": {"type": "integer"},
+                                  "notes": {"type": "string"},
+                                  "exercises": {"type": "array", "items": _EX}}}},
+      ["name", "workout"], enabled=_enabled)
+async def coaching_add_session(ctx, name: str, workout: dict, programme: str = "en_cours"):
+    ctx["tainted"] = ctx["client_data"] = True
+    found = _ok(await _rows("profiles", [("select", "id,full_name,archived"), ("role", "eq.client"),
+                                         ("full_name", f"ilike.*{name.strip()}*")]))
+    if not found:
+        return f"Aucun athlète trouvé pour « {name} »."
+    if len(found) > 1:
+        return {"plusieurs_resultats": [f.get("full_name") for f in found]}
+    p = found[0]
+    if p.get("archived"):
+        return f"{p['full_name']} est archivé : je n'ajoute rien à un athlète archivé."
+    future = programme == "futur"
+    w = _clean_cycle([workout])[0]
+    existing = await _program(p["id"], future)
+    lines = [f"Ajouter 1 séance pour {p['full_name']}",
+             ("Dans son CYCLE FUTUR (brouillon, invisible pour l'athlète)." if future else
+              "Dans son PROGRAMME EN COURS : visible tout de suite par l'athlète."),
+             f"Ses {len(existing)} séance(s) actuelle(s) restent intactes."]
+    same_day = [x["name"] for x in existing if w["day_of_week"] and x.get("day_of_week") == w["day_of_week"]]
+    if same_day:
+        lines.append(f"ℹ️ Il a déjà ce jour-là : {', '.join(same_day)}. Les deux coexisteront.")
+    summary = "\n".join(lines + _workouts_lines([w]))
+    return confirm.request(ctx["chat_id"], summary, lambda: _add_session(p["id"], p["full_name"], future, w))
+
+
+@tool("coaching_cancel_last_session",
+      "Retire la dernière séance ajoutée par l'agent (coaching_add_session), seulement si l'athlète n'a "
+      "encore rien enregistré dessus. Demande la confirmation /ok de Bene.", enabled=_enabled)
+async def coaching_cancel_last_session(ctx):
+    raw = storage.get_meta("last_session")
+    if not raw:
+        return "Je n'ai ajouté aucune séance récemment."
+    last = json.loads(raw)
+
+    async def do():
+        still = _ok(await _rows("workouts", [("select", "id"), ("id", f"eq.{last['id']}"),
+                                             ("client_id", f"eq.{last['client_id']}")]))
+        if not still:
+            storage.set_meta("last_session", "")
+            return "Rien retiré : cette séance a déjà été supprimée dans l'app."
+        logs = _ok(await _rows("workout_logs", [("select", "exercise_name"), ("client_id", f"eq.{last['client_id']}"),
+                                                ("logged_at", f"gte.{last['created']}"), ("limit", "500")]))
+        done = {(x.get("exercise_name") or "").strip().lower() for x in logs}
+        if done & {n.strip().lower() for n in last["exercises"]}:
+            return ("Je ne la retire pas : l'athlète a déjà enregistré des perfs sur cette séance. "
+                    "Si tu veux vraiment l'enlever, archive-la toi-même dans l'app.")
+        await _write("DELETE", "exercises", params=[("workout_id", f"eq.{last['id']}")])
+        await _write("DELETE", "workouts", params=[("id", f"eq.{last['id']}"), ("client_id", f"eq.{last['client_id']}")])
+        storage.set_meta("last_session", "")
+        return f"Séance « {last['name']} » de {last['athlete']} retirée. Rien d'autre n'a été touché."
+
+    return confirm.request(ctx["chat_id"], f"Retirer la séance « {last['name']} » ajoutée par l'agent pour "
+                           f"{last['athlete']} (seulement si rien n'a été enregistré dessus)", do)

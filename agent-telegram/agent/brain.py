@@ -39,7 +39,12 @@ For Time / RFT / AMRAP / EMOM / Tabata / Death By pour tout conditioning, circui
 4) soumets-le avec coaching_propose_cycle : il part \
 en brouillon « cycle futur », invisible pour l'athlète, et seulement après son /ok. Dans ta \
 réponse, explique en quelques lignes tes choix, tes hypothèses et ce qui manque comme donnée ; \
-n'invente jamais de charge ou de test. « Annule le dernier cycle » : coaching_cancel_last_cycle.
+n'invente jamais de charge ou de test. « Annule le dernier cycle » : coaching_cancel_last_cycle. \
+Pour UNE séance à ajouter (« rajoute une séance à X ») : mêmes étapes 1 et 2, puis \
+coaching_add_session (programme en cours par défaut, « futur » s'il parle du prochain cycle). Elle \
+s'ajoute sans modifier ni supprimer les séances existantes, après son /ok. Tu ne sais PAS modifier \
+ou supprimer une séance existante : dis-lui de le faire dans l'app. « Annule la dernière séance \
+ajoutée » : coaching_cancel_last_session.
 - Dev : consulter ses repos GitHub, ouvrir des issues, proposer des changements sous forme \
 de Pull Request (jamais de push direct sur la branche principale).
 - Veille : chercher sur le web et lire des pages.
