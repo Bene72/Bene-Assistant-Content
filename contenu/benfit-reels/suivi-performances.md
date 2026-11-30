@@ -156,6 +156,7 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 
 ### #12 — Weight Lifting Session (suite de la séance à deux)
 - **Date de publication** : à compléter (prêt le 30 nov. 2026)
+- **Version publiée** : le montage de Bene (73,9 s) + transitions sur chaque coupe (3 néons, 6 glissés).
 - **Format** : Reel de séance de 78,4 s (v2) monté « comme Bene » : plans à vitesse réelle, reps entières, titre « WEIGHT LIFTING SESSION » derrière lui au début, puis « SNATCH » / « CLEAN & JERK » en texte écho sur le mur, 3 néons orange + bruitages, fin parlée gardée (chute et fou rire de Thomas, puis son arraché réussi, « à la prochaine »).
 - **Hypothèse testée** : *le style « vlog sobre » validé le 27 nov. + un titre derrière Bene en accroche retient autant que #11 (78 s) en durée comparable.*
 - **J+2** : à compléter · **J+7** : à compléter
