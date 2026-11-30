@@ -1,11 +1,12 @@
-"""Reel #12 « WEIGHT LIFTING SESSION » — la suite de la séance à deux (Reel #11), 30 nov. 2026.
+"""Reel #12 « WEIGHT LIFTING SESSION » (v2) — la suite de la séance à deux (Reel #11), 30 nov. 2026.
 
 Source : une seule vidéo de Bene (VID_20261130_064630_420_bsl.mp4, 4 min 05, 1440×2560, 30 i/s, BT.709),
 déjà mise bout à bout par lui (arrachés, épaulés-jetés, squats, fin au sol + selfie).
 
 Règles du jour (demande de Bene) :
   - ≤ 1 min 10 ; plans à vitesse réelle, répétitions ENTIÈRES, coupes franches entre les reps ;
-  - AUCUN texte sauf le titre « WEIGHT LIFTING SESSION » derrière Bene (fx_derriere, Anton blanc) au début :
+  - v2 : « SNATCH » et « CLEAN & JERK » en texte écho sur le mur, + un arraché réussi de Thomas (le pote) ;
+  - AUCUN autre texte que le titre « WEIGHT LIFTING SESSION » derrière Bene (fx_derriere, Anton blanc) au début :
     le plan d'ouverture s'y prête (mur vide, puis Bene passe devant la caméra et marche jusqu'à la barre) ;
   - 3 transitions néon orange + whoosh / impact (sans flou de mouvement : « pas de flou ») ;
   - pas de zoom, pas de ralenti, pas de flash, pas de sous-titres, pas de musique ;
@@ -31,17 +32,21 @@ W, H, FPS = 1080, 1920, 30
 # Morceaux du rush (temps source, s), ordre chronologique de la séance
 SEG = [
     (0.00, 9.40),      # titre sur le mur vide → Bene passe devant → arraché n°1 (jusqu'au lâcher de barre)
-    (29.80, 33.50),    # le pote : arraché
-    (64.00, 72.30),    # le pote : arraché complet… puis tombe en arrière et éclate de rire
+    (29.80, 33.50),    # Thomas : arraché réussi
+    (64.00, 72.30),    # Thomas : arraché… il tombe en arrière et éclate de rire
+    (81.00, 87.50),    # Thomas : arraché en squat RÉUSSI (debout, barre au-dessus de la tête) — ajouté v2
     (92.90, 99.30),    # Bene : arraché lourd
-    (125.20, 136.00),  # Bene : épaulé-jeté complet
-    (172.50, 182.30),  # le pote : jeté depuis le rack + sa joie
-    (211.60, 218.40),  # squats à deux (Bene à côté de lui)
-    (229.30, 243.50),  # fin : le pote au sol « …en charge », « cette séance était comment ? », selfie « à la prochaine »
+    (123.00, 136.00),  # Bene : se place (« CLEAN & JERK » sur le mur) puis épaulé-jeté complet
+    (172.50, 182.30),  # Thomas : jeté depuis le rack + sa joie
+    (211.60, 218.40),  # squats à deux
+    (229.30, 243.50),  # fin : Thomas au sol « …en charge », « cette séance était comment ? », selfie « à la prochaine »
 ]
-TRANSITIONS = [1, 4, 6]   # néon AVANT le morceau i : ouverture → pote, arraché → épaulé-jeté, → squats
+TRANSITIONS = [1, 5, 7]   # néon AVANT le morceau i : ouverture → pote, arraché → épaulé-jeté, → squats
 TR = 0.42                 # durée d'une transition (s), centrée sur la coupe
 TITLE = dict(t0=0.20, dur=4.40)   # titre derrière Bene, temps du montage
+# Texte écho derrière Bene (v2, demande de Bene) : (mot, n° du morceau, début dans le morceau en s, durée)
+# Toujours AVANT que la barre monte au-dessus de la tête (le détourage ne couvre que Bene, pas la barre).
+ECHOS = [("SNATCH", 0, 4.70, 2.55), ("CLEAN & JERK", 5, 0.25, 2.60)]
 
 
 # ------------------------------------------------------------------ coupes calées sur le point le plus calme (±60 ms)
@@ -120,6 +125,29 @@ def title(frame, T):
     return cv.out()
 
 
+def echo(frame, i, k):
+    """Texte écho (mot plein + copies en contour) sur le mur derrière Bene, Anton blanc."""
+    for mot, seg, t0, dur in ECHOS:
+        t = k / FPS - t0
+        if seg != i or t < 0 or t > dur:
+            continue
+        import segmentation
+        cv = fx.Canvas(frame)
+        size = 230
+        while _width(mot, size) > 980:
+            size -= 10
+        fx.fx_texte_echo(cv, segmentation.mask(frame), t, mot=mot, y=620, size=size, n=2, dur=dur)
+        frame = cv.out()
+    return frame
+
+
+def _width(mot, size):
+    import cairo
+    c = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 10, 10))
+    fx.font(c, fx.NUM, size)
+    return c.text_extents(mot).x_advance
+
+
 def render(only=None):
     st, total = starts()
     cuts = [st[i] for i in TRANSITIONS]
@@ -134,6 +162,7 @@ def render(only=None):
                 continue
             T = st[i] + k / FPS
             f = title(f, T)
+            f = echo(f, i, k)
             for c in cuts:
                 if abs(T - c) < TR / 2:
                     f = neon(f, (T - c) / (TR / 2))

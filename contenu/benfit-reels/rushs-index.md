@@ -6,7 +6,7 @@
 ## 🏋️ 30 nov. 2026 — Séance haltéro « Weight Lifting Session » (Reel #12) — 1 vidéo (envoyée dans le chat, pas dans la Release)
 | Vidéo | Contenu |
 |---|---|
-| VID_20261130_064630_420_bsl | Montage brut de Bene (4 min 05) : arrachés des deux (0–1:40, chute + fou rire du pote à 1:08), épaulés-jetés (1:44–3:02), squat KB (3:04), squats à deux (3:14–3:45), fin au sol + selfie (3:48–4:04) |
+| VID_20261130_064630_420_bsl | Montage brut de Bene (4 min 05) : arrachés de Bene et Thomas (0–1:40, chute + fou rire de Thomas à 1:08, arraché réussi de Thomas à 1:21), épaulés-jetés (1:44–3:02), squat KB (3:04), squats à deux (3:14–3:45), fin au sol + selfie (3:48–4:04) |
 
 ## 🏋️ 26 nov. 2026 — Séance haltéro avec Apocalypse Training (Reel #11) — 22 vidéos
 | Vidéo | Contenu |
