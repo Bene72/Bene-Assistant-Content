@@ -56,7 +56,7 @@
 - Upscale 4K : pas de GPU ici (Real-ESRGAN ≈ 30 s/image). Rendu validé en test : 50 % IA / 50 % image réelle. Pour une vidéo entière, conseiller Topaz / CapCut.
 
 ## 5. Ce qui a déjà été fait (Reels)
-#1 Fort ≠ en forme (trop « IA ») · #2 Zone 2 · #3 Tractions · #4 Les 4 qualités (adoré : motion design + GIFs) · #5 Cardio et muscle (`reel-cardio-muscle/`) · #6 Collab Apocalypse Training (`reel-apocalypse/`) · #7 Zone 2 / HYROX (`reel-zone2-hyrox/`) · #8 Discipline (`reel-discipline/`, versions 8 s et 15 s) · #9 Acteur principal, Reel d'entraînement (`reel-semaine-entrainement/`) · #10 Canapé, effets gestes (`reel-canape/`, **adoré** : format à développer et à décliner, voir `contenu/da/reels-effets-gestes.md`) · #11 Séance à deux × Apocalypse (`reel-seance-apocalypse/`, 78 s, pas de sous-titres).
+#1 Fort ≠ en forme (trop « IA ») · #2 Zone 2 · #3 Tractions · #4 Les 4 qualités (adoré : motion design + GIFs) · #5 Cardio et muscle (`reel-cardio-muscle/`) · #6 Collab Apocalypse Training (`reel-apocalypse/`) · #7 Zone 2 / HYROX (`reel-zone2-hyrox/`) · #8 Discipline (`reel-discipline/`, versions 8 s et 15 s) · #9 Acteur principal, Reel d'entraînement (`reel-semaine-entrainement/`) · #10 Canapé, effets gestes (`reel-canape/`, **adoré** : format à développer et à décliner, voir `contenu/da/reels-effets-gestes.md`) · #11 Séance à deux × Apocalypse (`reel-seance-apocalypse/`, 78 s, pas de sous-titres) · #12 Weight Lifting Session, suite de #11 (`reel-weightlifting/`, 70 s, titre derrière lui, néons sans flou).
 Idées en attente : verre d'eau infini (effet), « Pourquoi tu finis tes WOD explosé ? » (pacing), « a day in the life » de coach, clip 3D épaulé-jeté.
 
 ## 6. Ses autres projets (dépôts séparés — ne pas mélanger)
