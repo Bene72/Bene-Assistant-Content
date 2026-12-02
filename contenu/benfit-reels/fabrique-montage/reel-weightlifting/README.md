@@ -32,3 +32,8 @@ néon orange + whoosh + impact sur les 3 grands changements (Bene → Thomas, �
 (l'image pousse la suivante, 0,4 s, sens alterné, sans flou ni flash) + whoosh sur les 6 autres. Son d'origine de Bene + bruitages.
 ⚠️ Lire les images dans le flux (tampon de 8 images) : un `-ss` image par image tombe parfois une image trop tard.
 ➡️ Quand Bene demande « des transitions entre chaque », il accepte plus de 3 transitions : néons sur les gros changements, glissés ailleurs.
+
+## Story 15 s (2 déc.) — `build_story.py`
+« Un truc qui claque, qui donne envie » : titre derrière Bene → arraché lourd de Bene → arraché de Thomas → jeté de Bene
+(séance Apocalypse, `VID_20261126_151817`) → jeté de Bene → jeté de Thomas + sa joie → selfie sourire. Vitesse réelle,
+un temps fort par plan, 3 néons + 3 glissés + whooshs, chaque plan ramené au même volume. Pas de musique (Bene ajoute le son).
