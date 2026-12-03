@@ -23,3 +23,9 @@ Variables : `SRC` (vidéo de Bene), `WORK` (sortie). Prérequis : pycairo, onnxr
 ## À retenir pour la prochaine fois
 - Texte « derrière moi » sur un mur blanc : ajouter l'ombre douce, sinon illisible.
 - Le personnage au centre cache les mots courts : préférer des lignes larges (≈ 1000 px).
+
+## Miniature v2 (3 déc.) — `thumb_selfie.py`
+Selfie casque de Bene à la salle (t-shirt kawaii) : titre penché « A DAY IN » (Anton blanc bord marine) + sticker bleu « MY LIFE »,
+étiquette verticale japonaise « コーチの一日 » (« la journée d'un coach ») façon enseigne de manga, petites étoiles et traits de vitesse
+blancs / bleu clair. Photo d'origine, rien d'inventé, aucun personnage dessiné. `PHOTO=… python thumb_selfie.py` (+ `LOGO=1`).
+Police japonaise : Noto Sans CJK JP Black (installée sur la machine).
