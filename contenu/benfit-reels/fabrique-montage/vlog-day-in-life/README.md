@@ -1,0 +1,25 @@
+# Reel #13 « A DAY IN MY LIFE » — vlog de coach (3 déc. 2026)
+
+Source : `VID_20261203_074639_175_bsl.mp4` (48,6 s, **déjà monté par Bene**, envoyé dans le chat). Résultat : 48,5 s.
+
+## Ce qui a été fait
+- **Ses moments et ses coupes gardés** (22 plans, repérés image par image). Seul changement : le début remis dans l'ordre
+  de la journée → cuisine, cuisine, cafetière, pont, quai, salle (au lieu de cuisine → pont → cuisine → café → quai).
+- **Transitions sur chaque coupe** : néon orange + whoosh + impact sur les 3 gros changements (maison → dehors,
+  dehors → salle, salle → bureau) ; glissé rapide (0,4 s, sens alterné) + whoosh partout ailleurs. Pas de flou, pas de flash.
+- **Titre** « A DAY IN / MY LIFE » derrière Bene (`effets.fx_derriere`, Anton blanc, 0–2,25 s). Le mur de la cuisine est
+  blanc → **ombre douce marine profond** sous les lettres. En 2 lignes larges : en 3 lignes, Bene cachait tout « LIFE ».
+- **Mots-clés animés** (choix de Bene : « titre + mots-clés »), Anton blanc + ombre douce, qui montent depuis une ligne
+  invisible puis s'effacent (pas de rebond) : CAFÉ · EN ROUTE · MA SÉANCE · DÉBRIEF · COACHING (derrière Bene, son bras levé passe devant).
+- Couleurs d'origine BT.709, vitesse réelle, aucun zoom. Son d'origine, chaque plan ramené au même niveau
+  (sans remonter de plus de +12 dB les plans presque muets), -14 LUFS, pas de musique.
+- Export 1080×1920, 30 i/s, CRF 12 preset slow, AAC 320k.
+
+## Commandes
+`python build_vlog.py plan` (liste des plans) → `python build_vlog.py stills 0.5 4.73 …` (images de contrôle) → `python build_vlog.py` (vidéo, ≈ 15 min sur 2 cœurs).
+`python thumb_vlog.py` et `LOGO=1 python thumb_vlog.py` (miniature : réception d'arraché à 16,3 s, titre en bas).
+Variables : `SRC` (vidéo de Bene), `WORK` (sortie). Prérequis : pycairo, onnxruntime, modèle `~/.u2net/u2net_human_seg.onnx`, polices de `contenu/polices/`.
+
+## À retenir pour la prochaine fois
+- Texte « derrière moi » sur un mur blanc : ajouter l'ombre douce, sinon illisible.
+- Le personnage au centre cache les mots courts : préférer des lignes larges (≈ 1000 px).
