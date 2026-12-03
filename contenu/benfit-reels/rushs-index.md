@@ -1,7 +1,12 @@
 # Index des rushs (Release « rushs ») — à quelle séance appartient chaque vidéo
 
 > Une Release GitHub n'a pas de sous-dossiers, et Claude n'a pas le droit de créer / modifier / supprimer des Releases.
-> Ce fichier sert de « classement ». Mis à jour le 30 nov. 2026. Le nom `VID_AAAAMMJJ_hhmmss` = date et heure de tournage.
+> Ce fichier sert de « classement ». Mis à jour le 3 déc. 2026. Le nom `VID_AAAAMMJJ_hhmmss` = date et heure de tournage.
+
+## ☕ 3 déc. 2026 — Vlog « A DAY IN MY LIFE » (Reel #13) — 1 vidéo (envoyée dans le chat, pas dans la Release)
+| Vidéo | Contenu |
+|---|---|
+| VID_20261203_074639_175_bsl | Montage de Bene (48,6 s, 22 plans) : cuisine + cafetière italienne (0–1,5 s et 2,9–6,2 s), pont et quai (1,5–2,9 s et 6,2–7,7 s), selfie casque à la salle (7,7 s), arrachés de Bene (9,2–30 s), rowing haltère + « qu'est-ce que tu penses de la séance, Thomas ? » (30 s), Thomas qui répond (33,7–38,5 s), lombaires (38,5–43,7 s), coaching en visio sur le canapé (43,7–48,6 s) |
 
 ## 🏋️ 30 nov. 2026 — Séance haltéro « Weight Lifting Session » (Reel #12) — 1 vidéo (envoyée dans le chat, pas dans la Release)
 | Vidéo | Contenu |

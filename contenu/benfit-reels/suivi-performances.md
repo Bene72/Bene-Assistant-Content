@@ -161,3 +161,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *le style « vlog sobre » validé le 27 nov. + un titre derrière Bene en accroche retient autant que #11 (78 s) en durée comparable.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #13 — A Day In My Life (vlog de coach)
+- **Date de publication** : à compléter (prêt le 3 déc. 2026)
+- **Format** : vlog de 48,5 s monté par Bene (café → trajet → arrachés → débrief avec Thomas → lombaires → coaching en visio), début remis dans l'ordre de la journée, transitions sur chaque coupe (3 néons orange + glissés + whooshs), titre « A DAY IN MY LIFE » derrière Bene + 5 mots-clés animés en Anton blanc (CAFÉ, EN ROUTE, MA SÉANCE, DÉBRIEF, COACHING). Son d'origine, pas de musique (son tendance ajouté par Bene).
+- **Hypothèse testée** : *un vlog « journée de coach » (coulisses, pas d'explication) crée plus de proximité : plus de partages et d'abonnements qu'un Reel de séance seul.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
