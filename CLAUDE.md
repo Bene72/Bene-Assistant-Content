@@ -26,7 +26,8 @@
 | Tâche | Lire d'abord | Base de scripts / outils |
 |---|---|---|
 | Reel face caméra | `contenu/da/reels-face-camera.md`, `contenu/benfit-reels/design-system-v2.md` | `contenu/benfit-reels/fabrique-montage/` (le plus récent : `reel-zone2-hyrox/build_zone2.py`) + skill `monteur-reels-benfit` |
-| Reel d'entraînement / collab | `contenu/da/reels-entrainement.md`, `contenu/benfit-reels/prompt-reel-entrainement.md` | `reel-semaine-entrainement/build_semaine.py` (voix off + montage + ralentis 60 i/s + photo de fin), `reel-seance-apocalypse/build_seance.py` (séance longue ~1 min 20 : chapitres animés, rampes de vitesse, écran partagé ; **pas de barre de progression**, zooms ≤ 1,45×), `reel-apocalypse/` (collab) |
+| Vlog « A day in my life » | `contenu/benfit-reels/prompt-vlog-day-in-life.md` (prompt prêt) | `reel-weightlifting/build_final.py` (transitions sur chaque coupe), `build_story.py` |
+| Reel d’entraînement / collab | `contenu/da/reels-entrainement.md`, `contenu/benfit-reels/prompt-reel-entrainement.md` | `reel-semaine-entrainement/build_semaine.py` (voix off + montage + ralentis 60 i/s + photo de fin), `reel-seance-apocalypse/build_seance.py` (séance longue ~1 min 20 : chapitres animés, rampes de vitesse, écran partagé ; **pas de barre de progression**, zooms ≤ 1,45×), `reel-apocalypse/` (collab) |
 | Montage « montage seulement » (sans effets/étalonnage) | — | `reel-discipline/build_discipline.py` (`SEQUENCE`, `VERSION=court`) |
 | Miniature | `contenu/da/miniatures.md` | `thumb_*.py` dans chaque dossier de Reel (naturelle, studio, **dark** = `reel-discipline/thumb_dark.py`) ; exemples `contenu/benfit-reels/miniatures/` |
 | Carrousel | `contenu/da/carrousels-storytelling.md` ou `carrousels-briefing.md`, `publications-instagram.md` | export **carré 1080×1080, PNG légers, pas de 2x** |
