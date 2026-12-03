@@ -21,3 +21,7 @@ Exemples : `contenu/benfit-reels/miniatures/` · scripts : `contenu/benfit-reels
 
 ## Refusé
 - Visuels très chargés type éclairs, statue géante, flammes, couleurs orange/bleu néon (17 nov. 2026) : « ça fait boomer qui découvre GPT ».
+
+## Retour du 3 déc. 2026 (vlog « A day in my life »)
+- **Pas d'écriture japonaise / de clichés culturels** (étiquette « コーチの一日 » refusée : « cliché »).
+- Un accent **rose** (repris d'un vêtement, ici le t-shirt kawaii) est accepté ponctuellement sur un sticker de titre, à sa demande.

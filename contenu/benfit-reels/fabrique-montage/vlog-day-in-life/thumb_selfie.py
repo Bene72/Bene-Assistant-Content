@@ -1,9 +1,9 @@
 """Miniature « A DAY IN MY LIFE » v2 (3 déc. 2026) : selfie casque à la salle envoyé par Bene (t-shirt kawaii).
 Demande : « un peu de fun dans le style d'écriture » + « un élément de la culture jap ».
   - Photo réelle, couleurs d'origine, rien d'inventé ; 1080×1920 (photo agrandie en hauteur, recadrée au centre).
-  - Titre penché : « A DAY IN » Anton blanc bord marine + « MY LIFE » blanc sur sticker bleu #2E6BFF.
-  - Élément japonais : étiquette verticale marine « コーチの一日 » (« la journée d'un coach »), comme une enseigne de manga,
-    + petites étoiles ✦ dessinées et traits de vitesse façon manga, en blanc / bleu clair. Pas d'orange, pas de perso dessiné.
+  - Titre penché : « A DAY IN » Anton blanc bord marine + « MY LIFE » blanc sur sticker ROSE (#F24F9A, le rose du t-shirt).
+  - Petites étoiles ✦ dessinées (blanc / rose clair) + traits de vitesse. Pas d'orange, pas de perso dessiné.
+  - ❌ Étiquette japonaise retirée : Bene la trouve « cliché » → ne pas mettre d'écriture japonaise.
   python thumb_selfie.py  (LOGO=1 = avec logo ; $PHOTO = image, $WORK = sortie)
 """
 import os, sys, math
@@ -20,7 +20,8 @@ WORK = os.environ.get("WORK", "/home/claude/rush/out")
 LOGO = os.environ.get("LOGO", "0") == "1"
 W, H = 1080, 1920
 NAVY, BLUE, BLUE_L, DEEP = E.NAVY, E.BLUE, E.BLUE_L, E.DEEP
-JP = "Noto Sans CJK JP Black"
+PINK = (0xF2 / 255, 0x4F / 255, 0x9A / 255)      # rose du t-shirt kawaii (demande de Bene, 3 déc.)
+PINK_L = (0xFF / 255, 0xB3 / 255, 0xD4 / 255)
 
 im = Image.open(PHOTO).convert("RGB")
 s = H / im.height
@@ -74,35 +75,6 @@ def deco(c):
         c.line_to(1010, y - 40)
         c.stroke()
 
-    # --- étiquette verticale japonaise « コーチの一日 » (la journée d'un coach)
-    jp = "コーチの一日"
-    size = 74
-    bx, by, bw = 50, 640, 118
-    bh = len(jp) * size * 1.02 + 70
-    c.save()
-    c.translate(bx + bw / 2, by + bh / 2)
-    c.rotate(math.radians(-3))
-    E.rrect(c, -bw / 2, -bh / 2, bw, bh, 22)
-    c.set_source_rgb(*NAVY)
-    c.fill_preserve()
-    c.set_source_rgb(1, 1, 1)
-    c.set_line_width(5)
-    c.stroke()
-    E.font(c, JP, size)
-    yy = -bh / 2 + 40 + size * 0.88
-    for ch in jp:
-        ext = c.text_extents(ch)
-        if ch == "ー":                       # le trait d'allongement s'écrit vertical en japonais vertical
-            c.rectangle(-5, yy - size * 0.78, 10, size * 0.7)
-            c.set_source_rgb(1, 1, 1)
-            c.fill()
-        else:
-            c.move_to(-ext.x_advance / 2, yy)
-            c.set_source_rgb(1, 1, 1)
-            c.show_text(ch)
-        yy += size * 1.02
-    c.restore()
-
     # --- titre penché
     c.save()
     c.translate(W / 2, 1420)
@@ -124,7 +96,7 @@ def deco(c):
     c.set_source_rgba(*DEEP, 0.55)
     c.fill()
     E.rrect(c, -w2 / 2 - pad, -170, w2 + 2 * pad, 215, 26)
-    c.set_source_rgb(*BLUE)
+    c.set_source_rgb(*PINK)
     c.fill_preserve()
     c.set_source_rgb(1, 1, 1)
     c.set_line_width(6)
@@ -136,8 +108,8 @@ def deco(c):
     c.restore()
 
     # --- étoiles kawaii
-    for x, y, r, col in ((875, 1215, 46, (1, 1, 1)), (948, 1290, 24, BLUE_L), (150, 1700, 34, (1, 1, 1)),
-                         (230, 1185, 20, BLUE_L), (1000, 480, 22, (1, 1, 1))):
+    for x, y, r, col in ((875, 1215, 46, (1, 1, 1)), (948, 1290, 24, PINK_L), (150, 1700, 34, (1, 1, 1)),
+                         (230, 1185, 20, PINK_L), (1000, 480, 22, (1, 1, 1))):
         star(c, x, y, r, col)
 
 
