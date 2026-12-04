@@ -19,7 +19,7 @@ BOX = {b"3": mk("3","Marie Dupont <marie@ex.com>","=?utf-8?q?R=C3=A9servation_sa
 LOG=[]
 class FakeIMAP:
     def __init__(s,host,port,ssl_context=None,timeout=None): LOG.append(("connect",host,port)); s.literal=None
-    def login(s,u,p): LOG.append(("login",u,p)); assert p=="abcdefghijklmnop"
+    def login(s,u,p): LOG.append(("login",u,p)); assert p=="x" * 16
     def list(s): return "OK",[b'(\\HasNoChildren) "/" "INBOX"', b'(\\All \\HasNoChildren) "/" "[Gmail]/Tous les messages"']
     def select(s,f,readonly=False): LOG.append(("select",f,readonly)); return "OK",[b"3"]
     def uid(s,cmd,*a):
@@ -39,7 +39,7 @@ class FakeSMTP:
     def __init__(s,h,p,context=None,timeout=None): LOG.append(("smtp",h,p))
     def __enter__(s): return s
     def __exit__(s,*a): pass
-    def login(s,u,p): assert p=="abcdefghijklmnop"
+    def login(s,u,p): assert p=="x" * 16
     def send_message(s,m): SENT.append(m)
 imaplib.IMAP4_SSL=FakeIMAP; smtplib.SMTP_SSL=FakeSMTP
 sent=[]
