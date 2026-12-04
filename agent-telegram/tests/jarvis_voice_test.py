@@ -1,7 +1,7 @@
 import asyncio, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.update(CLAUDE_CODE_OAUTH_TOKEN="x", TELEGRAM_BOT_TOKEN="1:x", ALLOWED_USER_IDS="42",
-                  GMAIL_ADDRESS="b@gmail.com", GMAIL_APP_PASSWORD="abcdefghijklmnop")
+                  GMAIL_ADDRESS="b@gmail.com", GMAIL_APP_PASSWORD="x" * 16)
 import agent.main as m
 from agent import storage, stt, voice, tools, config
 storage.init()
