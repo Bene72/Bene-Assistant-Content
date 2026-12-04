@@ -31,6 +31,8 @@ Le rendu doit faire **« créateur humain », pas « IA »** : l'audience de Ben
 | [reels-face-camera.md](reels-face-camera.md) | Reels explicatifs face caméra (DA v2 « naturelle ») |
 | [reels-entrainement.md](reels-entrainement.md) | Reels d'entraînement dynamiques (séances, collabs) |
 | [reels-effets-gestes.md](reels-effets-gestes.md) | Reels « effets gestes » sans voix (carrousel au doigt, claquement, mur au clap, tornade) — adoré |
+| [motion-design.md](motion-design.md) | Motion design : effets, compte-tours RPE, manga, logo animé, apprendre un effet |
+| [stories.md](stories.md) | Stories Instagram 9:16 (story vidéo 15 s, annonces, coulisses, sondages) |
 | [miniatures.md](miniatures.md) | Miniatures des Reels (version naturelle et version studio) |
 | [publications-instagram.md](publications-instagram.md) | Ligne éditoriale, carrousels, offre à mettre en avant |
 | [carrousels-storytelling.md](carrousels-storytelling.md) | Carrousels « storytelling avec inserts » |

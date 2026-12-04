@@ -26,6 +26,19 @@ async def run() -> str:
             add(False, "BoxLog non configuré (BOX_SUPABASE_URL / BOX_SUPABASE_KEY)")
         return "\n".join(lines)
 
+    if config.PROFILE == "creation":
+        if config.GITHUB_TOKEN:
+            try:
+                from .tools.creation import IDEAS, _ideas, _read
+                text, _ = await _read(IDEAS)
+                todo = [i for i in _ideas(text) if not i["fait"]]
+                add(True, "Boîte à idées", f"{len(todo)} idée(s) en attente")
+            except Exception as e:
+                add(False, "Boîte à idées (GitHub)", str(e)[:150])
+        else:
+            add(False, "GITHUB_TOKEN manquant : impossible d'écrire dans la boîte à idées")
+        return "\n".join(lines)
+
     if config.SUPABASE_URL and config.SUPABASE_SERVICE_KEY:
         try:
             from .tools.coaching import _get

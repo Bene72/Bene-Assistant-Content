@@ -15,7 +15,7 @@ _lock = threading.Lock()
 
 
 def model_dir():
-    return config.DATA_DIR / "whisper"
+    return config.ROOT / "data" / "whisper"  # partagé par tous les bots (une seule fois 460 Mo)
 
 
 def is_downloaded() -> bool:

@@ -8,3 +8,5 @@ agent/prompts/programmation.md
 data-box/
 anniversaires*.csv
 agent/prompts/chronique.md
+.env.creation
+data-creation/

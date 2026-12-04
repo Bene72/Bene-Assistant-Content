@@ -25,6 +25,9 @@
 ## 3. Pour chaque tâche, lire ça (et seulement ça)
 | Tâche | Lire d'abord | Base de scripts / outils |
 |---|---|---|
+| **Toute création visuelle** (Agent Création : 4 pôles Reels · Motion · Stories · Carrousels & miniatures) | `contenu/agent-creation/README.md` (aiguillage + « nourrir l'agent ») ; idées de Bene : `contenu/agent-creation/boite-a-idees.md` | à la fin : ligne dans `contenu/agent-creation/journal.md` |
+| Story Instagram | `contenu/da/stories.md` | `reel-weightlifting/build_story.py` |
+| Motion design / logo animé | `contenu/da/motion-design.md` | `fabrique-montage/effets/`, `logo-anim/` |
 | Reel face caméra | `contenu/da/reels-face-camera.md`, `contenu/benfit-reels/design-system-v2.md` | `contenu/benfit-reels/fabrique-montage/` (le plus récent : `reel-zone2-hyrox/build_zone2.py`) + skill `monteur-reels-benfit` |
 | Vlog « A day in my life » | `contenu/benfit-reels/prompt-vlog-day-in-life.md` (prompt prêt) | `reel-weightlifting/build_final.py` (transitions sur chaque coupe), `build_story.py` |
 | Reel d’entraînement / collab | `contenu/da/reels-entrainement.md`, `contenu/benfit-reels/prompt-reel-entrainement.md` | `reel-semaine-entrainement/build_semaine.py` (voix off + montage + ralentis 60 i/s + photo de fin), `reel-seance-apocalypse/build_seance.py` (séance longue ~1 min 20 : chapitres animés, rampes de vitesse, écran partagé ; **pas de barre de progression**, zooms ≤ 1,45×), `reel-apocalypse/` (collab) |
@@ -39,7 +42,7 @@
 | Logos (BEN&FIT, Apocalypse) / intro logo animée | `contenu/logos/README.md` | `fabrique-montage/logo-anim/logo_anim.py` (5 s style clip de rap, sorties .mov transparent / .webm / fond vert) |
 | Inspirations | `contenu/da/references.md` | |
 | Hors BEN&FIT (Twin's League / Ultimate League) | `contenu/da/autres-marques.md` | |
-| Agent Telegram | `agent-telegram/README.md` | prompts coach (« Kairo ») et programmation dans `agent-telegram/agent/prompts/` |
+| Agent Telegram (bots coach, BoxLog, Création) | `agent-telegram/README.md` | prompts coach (« Kairo ») et programmation dans `agent-telegram/agent/prompts/` |
 
 ## 4. Reels : règles fixes (déjà validées, ne pas redemander)
 - **Rushs** : Release GitHub « rushs » de ce dépôt (ou une Release par séance `rushs-AAAA-MM-JJ-sujet` si Bene les a rangées). **Index : `contenu/benfit-reels/rushs-index.md`** (quelle vidéo = quelle séance) → le tenir à jour à chaque nouveau lot. Claude ne peut pas créer / modifier / supprimer de Release. Prendre **les plus récents** (trier par date). Téléchargement fiable :
