@@ -154,26 +154,13 @@ MOTS = [(2, 0.25, 1.45, "CAFÉ", 1660, False),
         (20, 0.30, 1.90, "COACHING", 560, True)]
 
 
-# Motion design (v2, 4 déc.) : (début dans le montage en s, durée, nom)
-MOTION = [(7.85, 1.30, "police"),     # selfie : « MA SÉANCE » change de police à chaque temps
-          (10.30, 1.38, "decoupe"),   # 1er arraché de Bene : contour sticker + gribouillis + « arraché » au feutre
-          (34.15, 4.25, "cadran"),    # Thomas : « RPE de dureté ? … 8-9 » → cadran RPE (aiguille au moment du « 8-9 »)
-          (46.05, 1.75, "note")]      # coaching visio : « pronosupination » (ses mots) au feutre + flèche vers son poing
-
-
-def note_feutre(cv, t, dur=1.75):
-    a = fx.env(t, dur, 0.1, 0.25)
-    if a <= 0:
-        return
-
-    def d(c):
-        c.save()
-        c.translate(690, 330)
-        c.rotate(math.radians(-5))
-        fx.text(c, "pronosupination", 0, 0, fx.HAND, 58, fx.NAVY, a * fx.eo(t / 0.25), "c")
-        c.restore()
-        fx.marker_arrow(c, 560, 390, 360, 740, fx.eo((t - 0.15) / 0.45), a, color=fx.NAVY, width=7)
-    cv.draw(d)
+# Motion design (v3, 4 déc.) : (début dans le montage en s, durée, nom)
+# Bene garde le contour « sticker » de l'arraché ; police qui change et note « pronosupination » jugées trop « IA »
+# → remplacées par des effets manga (lignes de concentration, bulle explosion, case encrée). RPE → compte-tours.
+MOTION = [(7.80, 1.30, "manga_seance"),  # selfie : lignes de concentration + bulle « MA SÉANCE »
+          (10.30, 1.38, "decoupe"),       # 1er arraché : contour sticker + gribouillis + « arraché » (gardé)
+          (34.15, 4.25, "compteur"),      # Thomas : « RPE de dureté ? … 8-9 » → compte-tours de sportive
+          (46.00, 0.90, "manga_case")]    # coaching visio : bras levé → case de manga encrée + lignes vers le poing
 
 
 def motion(cv, T):
@@ -181,15 +168,16 @@ def motion(cv, T):
         t = T - t0
         if not (0 <= t <= dur):
             continue
-        if nom == "police":
-            fx.fx_police(cv, t, mot="MA SÉANCE", step=0.30, y=1640, derriere=False, dur=dur, max_size=230)
+        if nom == "manga_seance":
+            fx.fx_manga_lignes(cv, t, cx=540, cy=470, vide=300, dur=dur)
+            fx.fx_manga_bulle(cv, t - 0.1, mot="MA SÉANCE", cx=540, cy=1600, dur=dur - 0.1)
         elif nom == "decoupe":
             fx.fx_decoupe(cv, t, dur=dur, note="arraché")
-        elif nom == "cadran":
-            fx.fx_cadran(cv, t, label="RPE", valeur=8.5, affiche="8-9/10", gauche="FACILE", droite="MAX",
-                         dur=dur, cy=1250)
-        elif nom == "note":
-            note_feutre(cv, t, dur)
+        elif nom == "compteur":
+            fx.fx_compteur(cv, t, valeur=8.5, affiche="8-9/10", label="RPE", dur=dur, cy=1240)
+        elif nom == "manga_case":
+            fx.fx_manga_encre(cv, t, dur=dur)
+            fx.fx_manga_lignes(cv, t, cx=300, cy=560, vide=230, dur=dur, n=70, couleur=(0, 0, 0))
 
 
 def habille(f, g):
