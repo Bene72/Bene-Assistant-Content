@@ -819,6 +819,218 @@ def fx_cadran(cv, t, label="RPE", valeur=8, maxi=10, gauche="FACILE", droite="MA
     glass_card(cv, W / 2, cy + 40 * (1 - eo(t / 0.45)), w, h, 48, rot=2.0, alpha=a, content=content)
 
 
+def fx_compteur(cv, t, valeur=8.5, maxi=10, rouge=8, label="RPE", affiche=None, dur=4.2, cx=540, cy=1240, R=250):
+    """Compte-tours de voiture de sport (inspiré d'un compte-tours de sportive japonaise des années 90, demandé par
+    Bene le 4 déc. 2026 pour les notions de difficulté) : cadran noir, chiffres blancs, zone rouge, aiguille
+    rouge-orangé qui monte, dépasse un peu et rebondit comme au rupteur. Aucun logo ni nom de marque.
+    affiche : texte de l'écran digital (ex. « 8-9/10 ») ; sinon la valeur arrondie."""
+    a = env(t, dur, 0.25, 0.3)
+    if a <= 0:
+        return
+    sc = 0.9 + 0.1 * eo(t / 0.3)
+    up = eio((t - 0.35) / 1.0)
+    rebond = 0.0
+    if t > 1.35:                                     # rupteur : petit rebond amorti
+        rebond = 0.45 * math.exp(-(t - 1.35) * 3.2) * math.sin((t - 1.35) * 22)
+    v = max(0.0, min(maxi + 0.3, valeur * up + rebond))
+    A0, A1 = math.radians(150), math.radians(390)
+
+    def ang(x):
+        return A0 + (A1 - A0) * x / maxi
+    NEEDLE = (1.0, 0.33, 0.12)
+    RED = (0.86, 0.10, 0.10)
+
+    def d(c):
+        c.save()
+        place(c, cx, cy, 0, sc)
+        # ombre douce
+        for k in range(6):
+            c.arc(0, 14, R + 22 + k * 5, 0, 2 * math.pi)
+            c.set_source_rgba(0, 0, 0, 0.07 * a)
+            c.fill()
+        # boîtier + liseré
+        c.arc(0, 0, R + 22, 0, 2 * math.pi)
+        c.set_source_rgba(0.13, 0.13, 0.14, a)
+        c.fill()
+        c.arc(0, 0, R + 8, 0, 2 * math.pi)
+        c.set_source_rgba(0.75, 0.75, 0.78, a)
+        c.set_line_width(3)
+        c.stroke()
+        c.arc(0, 0, R + 6, 0, 2 * math.pi)
+        c.set_source_rgba(0.035, 0.035, 0.04, a)
+        c.fill()
+        # zone rouge
+        c.new_path()
+        c.arc(0, 0, R - 14, ang(rouge), ang(maxi))
+        c.set_line_width(18)
+        c.set_source_rgba(*RED, a)
+        c.stroke()
+        # graduations
+        for i in range(maxi * 2 + 1):
+            x = i / 2
+            an = ang(x)
+            major = i % 2 == 0
+            r1, r2 = R - 4, R - (40 if major else 24)
+            c.move_to(r1 * math.cos(an), r1 * math.sin(an))
+            c.line_to(r2 * math.cos(an), r2 * math.sin(an))
+            col = RED if x >= rouge else (1, 1, 1)
+            c.set_source_rgba(*col, a)
+            c.set_line_width(6 if major else 3)
+            c.stroke()
+            if major:
+                rr = R - 78
+                txt = str(int(x))
+                font(c, SANS_B, 46)
+                e = c.text_extents(txt)
+                c.move_to(rr * math.cos(an) - e.x_advance / 2, rr * math.sin(an) + e.height / 2)
+                c.text_path(txt)
+                c.set_source_rgba(*(RED if x >= rouge else (1, 1, 1)), a)
+                c.fill()
+        # libellés
+        for txt_, sz_, yy_ in ((label, 30, -R * 0.40), ("x1000 r/min", 20, -R * 0.40 + 30)):
+            font(c, SANS_B, sz_)
+            e = c.text_extents(txt_)
+            c.move_to(-e.x_advance / 2, yy_)
+            c.text_path(txt_)
+            c.set_source_rgba(0.8, 0.8, 0.82, a)
+            c.fill()
+        # écran digital
+        lab = affiche if (affiche and up >= 0.999) else f"{v:.0f}/{maxi}"
+        c.new_path()
+        rrect(c, -118, R * 0.42, 236, 86, 12)
+        c.set_source_rgba(0.09, 0.09, 0.1, a)
+        c.fill_preserve()
+        c.set_source_rgba(0.35, 0.35, 0.38, a)
+        c.set_line_width(2)
+        c.stroke()
+        font(c, NUM, 62)
+        e = c.text_extents(lab)
+        c.move_to(-e.x_advance / 2, R * 0.42 + 66)
+        c.text_path(lab)
+        c.set_source_rgba(1, 1, 1, a)
+        c.fill()
+        # aiguille effilée
+        an = ang(v)
+        ca, sa = math.cos(an), math.sin(an)
+        px, py = -sa, ca
+        L, tail = R - 22, 46
+        c.move_to(-ca * tail + px * 9, -sa * tail + py * 9)
+        c.line_to(ca * L + px * 2.5, sa * L + py * 2.5)
+        c.line_to(ca * L - px * 2.5, sa * L - py * 2.5)
+        c.line_to(-ca * tail - px * 9, -sa * tail - py * 9)
+        c.close_path()
+        c.set_source_rgba(*NEEDLE, a)
+        c.fill()
+        # cache central
+        c.arc(0, 0, 30, 0, 2 * math.pi)
+        c.set_source_rgba(0.08, 0.08, 0.09, a)
+        c.fill_preserve()
+        c.set_source_rgba(0.55, 0.55, 0.58, a)
+        c.set_line_width(3)
+        c.stroke()
+        c.restore()
+    cv.draw(d)
+
+
+# ---------------------------------------------------------------- effets « manga » (demandés le 4 déc. 2026)
+def fx_manga_lignes(cv, t, cx=540, cy=600, vide=230, dur=1.0, n=90, couleur=(1, 1, 1)):
+    """Lignes de concentration (style manga) : traits qui partent des bords vers le sujet, en laissant un
+    ovale vide autour de lui. Les traits « bouillonnent » (redessinés toutes les 2 images), comme dessinés main."""
+    if t < 0 or t > dur:
+        return
+    rnd = np.random.default_rng(int(t * 15))
+
+    def d(c):
+        Rmax = 1400
+        for _ in range(n):
+            an = rnd.uniform(0, 2 * math.pi)
+            r0 = vide * rnd.uniform(1.0, 1.7)
+            w = rnd.uniform(4, 16)
+            ca, sa = math.cos(an), math.sin(an)
+            px, py = -sa, ca
+            c.move_to(cx + ca * r0, cy + sa * r0 * 1.25)
+            c.line_to(cx + ca * Rmax + px * w, cy + sa * Rmax * 1.25 + py * w)
+            c.line_to(cx + ca * Rmax - px * w, cy + sa * Rmax * 1.25 - py * w)
+            c.close_path()
+        c.set_source_rgba(*couleur, 0.9)
+        c.fill()
+    cv.draw(d)
+
+
+def bulle_choc(c, cx, cy, rx, ry, pointes=16, seed=0):
+    """Bulle « explosion » de manga (bord en étoile irrégulier)."""
+    rnd = np.random.default_rng(seed)
+    pts = []
+    for i in range(pointes * 2):
+        an = i * math.pi / pointes
+        k = 1.0 if i % 2 == 0 else rnd.uniform(0.72, 0.82)
+        k *= rnd.uniform(0.95, 1.08) if i % 2 == 0 else 1
+        pts.append((cx + rx * k * math.cos(an), cy + ry * k * math.sin(an)))
+    c.move_to(*pts[0])
+    for p_ in pts[1:]:
+        c.line_to(*p_)
+    c.close_path()
+
+
+def fx_manga_bulle(cv, t, mot="MA SÉANCE", cx=540, cy=1600, dur=1.1, rot=-7):
+    """Bulle explosion blanche à gros trait noir + mot en Anton noir penché (onomatopée de manga).
+    Arrive d'un coup (0,08 s, pas de rebond), tremble légèrement, disparaît sèchement."""
+    if t < 0 or t > dur:
+        return
+    sc = 0.75 + 0.25 * eo(t / 0.08)
+    rnd = np.random.default_rng(int(t * 15))
+    jx, jy = rnd.uniform(-4, 4), rnd.uniform(-4, 4)
+
+    def d(c):
+        c.save()
+        place(c, cx + jx, cy + jy, rot, sc)
+        font(c, NUM, 150)
+        tw_ = c.text_extents(mot).x_advance
+        k = min(1.0, 700 / tw_)
+        rx, ry = tw_ * k / 2 + 120, 150
+        bulle_choc(c, 0, 0, rx, ry, seed=3)
+        c.set_source_rgb(1, 1, 1)
+        c.fill_preserve()
+        c.set_source_rgb(0, 0, 0)
+        c.set_line_width(9)
+        c.set_line_join(cairo.LINE_JOIN_MITER)
+        c.stroke()
+        c.scale(k, k)
+        c.move_to(-tw_ / 2, 52)
+        c.text_path(mot)
+        c.set_source_rgb(0, 0, 0)
+        c.fill()
+        c.restore()
+    cv.draw(d)
+
+
+def fx_manga_encre(cv, t, dur=0.9, trame=9):
+    """Case de manga : l'image passe en noir et blanc « encre » (aplats noirs, blancs, trame de points pour
+    les gris, contours encrés) avec un cadre de case blanc + trait noir. Entrée et sortie franches."""
+    if t < 0 or t > dur:
+        return
+    f = cv.f
+    g = (0.299 * f[..., 0] + 0.587 * f[..., 1] + 0.114 * f[..., 2])
+    g = np.clip((g - 0.12) / 0.7, 0, 1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    dx = (xx % trame) - trame / 2 + 0.5
+    dy = (yy % trame) - trame / 2 + 0.5
+    rr = np.sqrt(dx * dx + dy * dy)
+    dots = rr < (trame * 0.62) * np.sqrt(np.clip(1 - g, 0, 1))
+    ink = np.where(g < 0.22, 0.0, np.where(g > 0.78, 1.0, np.where(dots, 0.0, 1.0)))
+    gx = np.abs(np.diff(g, axis=1, append=g[:, -1:]))
+    gy = np.abs(np.diff(g, axis=0, append=g[-1:, :]))
+    ink[(gx + gy) > 0.16] = 0.0
+    out = np.repeat(ink[..., None], 3, axis=2).astype(np.float32)
+    b = 26
+    out[:b], out[-b:], out[:, :b], out[:, -b:] = 1, 1, 1, 1
+    out[b:b + 7, b:-b] = 0
+    out[-b - 7:-b, b:-b] = 0
+    out[b:-b, b:b + 7] = 0
+    out[b:-b, -b - 7:-b] = 0
+    cv.f = out
+
+
 def fx_barre(cv, t, titre="Pour progresser", barres=("Plus de séances", "S'entraîner tous les jours"),
              juste="Mieux récupérer", dur=5.2, cy=1250):
     """Carte papier : des idées reçues se font barrer au feutre, la bonne réponse s'écrit à la main."""

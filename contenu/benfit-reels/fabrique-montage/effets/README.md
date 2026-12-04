@@ -119,3 +119,12 @@ Vus dans une capture de modèles CapCut que Bene aime. **À doser** : 1–2 par 
 - Liste « 17 effets » encore à voir en détail : *couch wall*, *ui world*, *frame break*, *green screen*, *cover story*.
 - Divers justyn.ai : bandes de couleurs de palette, étiquette « HELLO my name is », menu déroulant, mur de miniatures.
 - **Carrousels animés** (slides vidéo) : style « Liquid Glass » sombre et style éditorial crème + titres serif italiques.
+
+## Ajouts du 4 déc. 2026 (vlog « A day in my life » v3)
+| Effet | Fonction | Note |
+|---|---|---|
+| Compte-tours de sportive (RPE / difficulté) | `fx_compteur(valeur, affiche="8-9/10")` | **À utiliser pour toute notion de difficulté** (demande de Bene), à la place de `fx_cadran` |
+| Lignes de concentration manga | `fx_manga_lignes(cx, cy, vide, couleur)` | blanches sur image sombre, noires sur case encrée |
+| Bulle explosion manga + mot | `fx_manga_bulle(mot)` | Anton noir dans bulle blanche à gros trait |
+| Case de manga encrée | `fx_manga_encre()` | N&B, trame de points, contours, cadre de case ; ≤ 1 s |
+| ❌ à éviter | `fx_police`, notes au feutre type « pronosupination » | jugés « trop IA » par Bene |

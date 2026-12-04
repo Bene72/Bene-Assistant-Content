@@ -37,3 +37,13 @@ Photo d'origine, rien d'inventé. `PHOTO=… python thumb_selfie.py`.
   (`fx_cadran(..., affiche="8-9/10")`, nouveau paramètre) → remplace DÉBRIEF.
 - 46,05 s, coaching visio : « pronosupination » (ses mots) au feutre marine + flèche vers son bras (le mur est clair → marine, pas blanc).
 Liste `MOTION` dans `build_vlog.py`.
+
+## v3 (4 déc.) — retours de Bene
+- ✅ **Gardé et aimé** : le contour « sticker » de l'arraché (`fx_decoupe`).
+- ❌ Police qui change (« MA SÉANCE ») et note au feutre « pronosupination » : **« ça fait un peu trop IA »**.
+- Remplacés par des **effets manga** (il les a proposés) : lignes de concentration blanches + bulle explosion « MA SÉANCE »
+  (selfie, `fx_manga_lignes` + `fx_manga_bulle`) ; case de manga encrée N&B avec trame de points et lignes noires vers
+  son poing (coaching visio, `fx_manga_encre` + `fx_manga_lignes`, 0,9 s, entrée/sortie franches).
+- Difficulté / RPE → **compte-tours de voiture de sport** (demande : « compteur de tours » façon Supra MK4) : cadran noir,
+  chiffres blancs, zone rouge 8-10, aiguille rouge-orangé qui rebondit au rupteur, écran « 8-9/10 » (`fx_compteur`).
+  Aucun logo ni nom de marque dessiné.
