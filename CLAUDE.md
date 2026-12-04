@@ -42,6 +42,7 @@
 | Logos (BEN&FIT, Apocalypse) / intro logo animée | `contenu/logos/README.md` | `fabrique-montage/logo-anim/logo_anim.py` (5 s style clip de rap, sorties .mov transparent / .webm / fond vert) |
 | Inspirations | `contenu/da/references.md` | |
 | Hors BEN&FIT (Twin's League / Ultimate League) | `contenu/da/autres-marques.md` | |
+| **Gérer / créer des agents** (rôle « gestionnaire ») | `agent-telegram/PROMPT_GESTIONNAIRE.md` | tests : `bash agent-telegram/tests/run_all.sh` |
 | Agent Telegram (bots coach, BoxLog, Création) | `agent-telegram/README.md` | prompts coach (« Kairo ») et programmation dans `agent-telegram/agent/prompts/` |
 
 ## 4. Reels : règles fixes (déjà validées, ne pas redemander)
