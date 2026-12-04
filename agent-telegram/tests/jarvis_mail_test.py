@@ -2,7 +2,7 @@ import asyncio, os, sys, imaplib, smtplib
 from email.message import EmailMessage
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ.update(CLAUDE_CODE_OAUTH_TOKEN="x", TELEGRAM_BOT_TOKEN="1:x", ALLOWED_USER_IDS="42",
-                  GMAIL_ADDRESS="bene@gmail.com", GMAIL_APP_PASSWORD="abcd efgh ijkl mnop", MAIL_SIGNATURE="Bene\\nBen&Fit")
+                  GMAIL_ADDRESS="bene@gmail.com", GMAIL_APP_PASSWORD=" ".join(["x" * 4] * 4), MAIL_SIGNATURE="Bene\\nBen&Fit")
 from agent import tools, storage, confirm, mail
 storage.init()
 
