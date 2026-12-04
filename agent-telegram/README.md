@@ -192,6 +192,14 @@ Un bot Telegram séparé, sur le même code, pour la programmation de ta salle. 
 
 Installation : crée un nouveau bot chez @BotFather, puis double-clique sur **`installer_bot_boxlog.bat`** et colle les 3 valeurs demandées (token du bot, adresse et clé Supabase de BoxLog). Relance `start.bat` : il démarre les deux bots (le second dans une fenêtre réduite « Bot BoxLog »).
 
+## Troisième bot : le carnet Création
+
+Le carnet de ton **Agent Création** (Reels · motion design · stories · carrousels & miniatures). Envoie-lui n'importe quand une idée, un lien de Reel qui t'inspire ou un vocal : il la range dans le bon pôle de la boîte à idées `contenu/agent-creation/boite-a-idees.md` du dépôt Bene-Assistant-Content. Le studio (projet Claude « Agent Création ») la relit avant de créer. Il peut aussi t'écrire une accroche, un script, un plan de story ou une caption en suivant tes fiches de D.A.
+
+Il ne lit que le dossier `contenu/` du dépôt et n'écrit **que** dans la boîte à idées. Il ne monte pas de vidéo (pour ça : le projet Claude). Commandes : `/idees` (`/idees reel`…), `/diag`.
+
+Installation : crée un nouveau bot chez @BotFather, puis double-clique sur **`installer_bot_creation.bat`** et colle son token (il reprend ton compte Claude et ta clé GitHub). Relance `start.bat` : il démarre tes bots ensemble (fenêtre réduite « Bot Creation »).
+
 ## Changer une clé plus tard
 
 Double-clique sur **`modifier_cle.bat`** : il affiche la liste des clés (Telegram, Claude, Supabase, agenda, modèle, heure du brief…), tu choisis un numéro, tu colles la nouvelle valeur. Le reste du fichier `.env` n'est pas touché et une copie de l'ancien est gardée dans `.env.avant`. Relance `start.bat` ensuite.

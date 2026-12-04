@@ -94,6 +94,14 @@ async def refuse(update: Update):
 async def cmd_start(update: Update, _: ContextTypes.DEFAULT_TYPE):
     if not authorized(update):
         return await refuse(update)
+    if config.PROFILE == "creation":
+        return await update.message.reply_text(
+            f"Salut {config.OWNER_NAME}, ici le carnet de l'Agent Création 🎨\n\n"
+            "Envoie-moi n'importe quand une idée, un lien de Reel qui t'inspire ou un vocal : je le range "
+            "dans le bon pôle (🎬 Reel · ✨ Motion · 📱 Story · 🖼 Carrousel/miniature). Le studio "
+            "(projet Claude « Agent Création ») la retrouve ensuite.\n\n"
+            "Tu peux aussi me demander une accroche, un script, un plan de story ou une caption.\n\n"
+            "/idees : tes idées en attente\n/idees reel : celles d'un pôle\n/diag : vérifier la connexion")
     if config.PROFILE == "box":
         return await update.message.reply_text(
             f"Salut {config.OWNER_NAME}, ici le bot de la salle (BoxLog), en lecture seule.\n\n"
@@ -235,6 +243,14 @@ async def cmd_chronique(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await send(chat_id, "🎙️ " + text)
     else:
         await chronique.deliver(chat_id, send, force=True)
+
+
+async def cmd_idees(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not authorized(update):
+        return await refuse(update)
+    pole = " ".join(context.args or []).strip()
+    await answer(update, context, "Montre-moi mes idées en attente" + (f" du pôle {pole}" if pole else "")
+                 + " (idee_lister), groupées par pôle avec leur numéro, puis dis laquelle tu ferais en premier.")
 
 
 async def cmd_bilans(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -412,7 +428,7 @@ async def post_init(app: Application):
             asyncio.create_task(scheduler._run_task(task["id"]))
     for uid in config.ALLOWED_USER_IDS:
         try:
-            await app.bot.send_message(uid, "✅ Bot BoxLog démarré." if config.PROFILE == "box" else f"✅ {config.ASSISTANT_NAME} démarré.")
+            await app.bot.send_message(uid, {"box": "✅ Bot BoxLog démarré.", "creation": "✅ Carnet Création démarré."}.get(config.PROFILE, f"✅ {config.ASSISTANT_NAME} démarré."))
         except Exception:
             pass  # l'utilisateur n'a pas encore écrit au bot
 
@@ -441,6 +457,13 @@ def main():
     app.add_handler(CommandHandler("start", cmd_start))
     app.add_handler(CommandHandler("id", cmd_id))
     app.add_handler(CommandHandler("reset", cmd_reset))
+    if config.PROFILE == "creation":
+        app.add_handler(CommandHandler("idees", cmd_idees))
+        app.add_handler(CommandHandler("diag", cmd_diag))
+        app.add_handler(MessageHandler(filters.VOICE | filters.AUDIO, on_voice))
+        app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_message))
+        log.info("Bot Création en ligne. Ctrl+C pour arrêter.")
+        return app.run_polling(drop_pending_updates=False)
     if config.PROFILE == "box":
         app.add_handler(CommandHandler("prog", cmd_prog))
         app.add_handler(CommandHandler("mouvement", cmd_mouvement))

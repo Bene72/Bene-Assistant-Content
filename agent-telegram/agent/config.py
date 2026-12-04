@@ -5,7 +5,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
-# Deux bots possibles sur le même code : "coach" (.env, dossier data) et "box" (.env.box, data-box)
+# Trois bots sur le même code : "coach" (.env, data), "box" (.env.box, data-box),
+# "creation" (.env.creation, data-creation)
 PROFILE = (os.getenv("AGENT_PROFILE") or "coach").strip().lower()
 ENV_FILE = ROOT / (".env" if PROFILE == "coach" else f".env.{PROFILE}")
 load_dotenv(ENV_FILE)
@@ -55,6 +56,8 @@ SUPABASE_URL = _get("SUPABASE_URL").rstrip("/")
 SUPABASE_SERVICE_KEY = _get("SUPABASE_SERVICE_KEY")
 GITHUB_TOKEN = _get("GITHUB_TOKEN")
 GITHUB_OWNER = _get("GITHUB_OWNER", "Bene72")
+# Bot "creation" : dépôt du cerveau de création (boîte à idées, fiches de D.A.)
+CREATION_REPO = _get("CREATION_REPO", "Bene-Assistant-Content")
 WEB_SEARCH = _get("WEB_SEARCH", "true").lower() in ("1", "true", "yes", "oui")
 
 
