@@ -29,3 +29,11 @@ Selfie casque de Bene à la salle (t-shirt kawaii) : titre penché « A DAY IN �
 « MY LIFE » (#F24F9A, le rose du t-shirt, demandé par Bene à la place du bleu), petites étoiles blanc / rose clair, traits de vitesse.
 Photo d'origine, rien d'inventé. `PHOTO=… python thumb_selfie.py`.
 ❌ 1re version avec une étiquette japonaise « コーチの一日 » : refusée, « ça fait grave cliché » → **jamais d'écriture japonaise**.
+
+## v2 (4 déc.) — 4 motion designs ajoutés (demande de Bene)
+- 7,85 s, selfie : « MA SÉANCE » change de police à chaque temps (`fx_police`, pas derrière, y=1640) → remplace le mot-clé.
+- 10,3 s, 1er arraché : contour sticker blanc + gribouillis + « arraché » au feutre (`fx_decoupe`).
+- 34,15 s, Thomas (« RPE de dureté ? … 8-9 », audio un peu flou) : cadran RPE qui monte et affiche **8-9/10**
+  (`fx_cadran(..., affiche="8-9/10")`, nouveau paramètre) → remplace DÉBRIEF.
+- 46,05 s, coaching visio : « pronosupination » (ses mots) au feutre marine + flèche vers son bras (le mur est clair → marine, pas blanc).
+Liste `MOTION` dans `build_vlog.py`.
