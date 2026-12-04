@@ -767,8 +767,9 @@ def fx_macros(cv, t, kcal=2450, macros=(("Protéines", 160), ("Glucides", 280), 
     glass_card(cv, W / 2, cy + 40 * (1 - eo(t / 0.45)), w, h, 40, rot=-1.0, alpha=a, content=content)
 
 
-def fx_cadran(cv, t, label="RPE", valeur=8, maxi=10, gauche="FACILE", droite="MAX", dur=4.6, cy=1250):
-    """Cadran d'effort (molette) : l'aiguille tourne jusqu'à la valeur (ex. RPE 8/10)."""
+def fx_cadran(cv, t, label="RPE", valeur=8, maxi=10, gauche="FACILE", droite="MAX", dur=4.6, cy=1250, affiche=None):
+    """Cadran d'effort (molette) : l'aiguille tourne jusqu'à la valeur (ex. RPE 8/10).
+    affiche : texte final à la place du chiffre arrondi (ex. « 8-9/10 » pour une fourchette)."""
     a = env(t, dur)
     if a <= 0:
         return
@@ -813,7 +814,8 @@ def fx_cadran(cv, t, label="RPE", valeur=8, maxi=10, gauche="FACILE", droite="MA
         c.stroke()
         text(c, gauche, -R * 0.72, cy2 + R * 0.95, SANS_B, 24, BLUE_L, al, "c")
         text(c, droite, R * 0.72, cy2 + R * 0.95, SANS_B, 24, BLUE_L, al, "c")
-        text(c, f"{round(v)}/{maxi}", 0, cy2 + 150, NUM, 70, WHITE, al, "c")
+        lab = affiche if (affiche and p >= 0.999) else f"{round(v)}/{maxi}"
+        text(c, lab, 0, cy2 + 150, NUM, 70, WHITE, al, "c")
     glass_card(cv, W / 2, cy + 40 * (1 - eo(t / 0.45)), w, h, 48, rot=2.0, alpha=a, content=content)
 
 

@@ -41,7 +41,7 @@ Pour « démo haut / Bene bas » et « téléphone » : `media = E.charger_media
 | Contour découpé | `fx_decoupe(note, doodles)` | effet sticker : contour blanc autour de Bene + gribouillis qui tremblent + note au feutre ; moment perso ou drôle | 4,2 s | plein cadre |
 | Démo haut / Bene bas | `fx_split(media, mots)` | montrer un exercice, une app, un extrait pendant que Bene explique ; un mot-clé bleu sous la démo | 5 s | écran séparé |
 | Anneau macros | `fx_macros(kcal, macros)` | nutrition : anneau qui se remplit, kcal et grammes qui comptent | 5 s | bas du buste |
-| Cadran d'effort | `fx_cadran(label, valeur)` | intensité (RPE 8/10, zone cardio) : l'aiguille tourne. ⚠️ proche des « jauges » refusées en v2 : seulement si le Reel parle vraiment d'intensité | 4,6 s | bas du buste |
+| Cadran d'effort | `fx_cadran(label, valeur, affiche=None)` (affiche = « 8-9/10 » pour une fourchette) | intensité (RPE 8/10, zone cardio) : l'aiguille tourne. ⚠️ proche des « jauges » refusées en v2 : seulement si le Reel parle vraiment d'intensité | 4,6 s | bas du buste |
 | Carte barrée | `fx_barre(titre, barres, juste)` | idées reçues barrées au feutre, la bonne réponse écrite à la main (mythes) | 5,2 s | bas du buste |
 | Téléphone | `fx_telephone(media)` | téléphone qui monte dans le cadre et lit une vidéo (exercice, app BoxLog, Reel cité) | 4,6 s | à droite |
 | Calendrier | `fx_calendrier(seances, repos)` | semaine type : les séances se posent jour par jour, le repos est entouré | 5,4 s | bas du buste |

@@ -151,9 +151,45 @@ def titre(cv, t, dur):
 # (plan, décalage après le début du plan en s, durée, texte, y, derrière la personne ?)
 MOTS = [(2, 0.25, 1.45, "CAFÉ", 1660, False),
         (3, 0.25, 2.60, "EN ROUTE", 1620, False),
-        (5, 0.25, 1.15, "MA SÉANCE", 1700, False),
-        (15, 0.25, 1.40, "DÉBRIEF", 1720, False),
         (20, 0.30, 1.90, "COACHING", 560, True)]
+
+
+# Motion design (v2, 4 déc.) : (début dans le montage en s, durée, nom)
+MOTION = [(7.85, 1.30, "police"),     # selfie : « MA SÉANCE » change de police à chaque temps
+          (10.30, 1.38, "decoupe"),   # 1er arraché de Bene : contour sticker + gribouillis + « arraché » au feutre
+          (34.15, 4.25, "cadran"),    # Thomas : « RPE de dureté ? … 8-9 » → cadran RPE (aiguille au moment du « 8-9 »)
+          (46.05, 1.75, "note")]      # coaching visio : « pronosupination » (ses mots) au feutre + flèche vers son poing
+
+
+def note_feutre(cv, t, dur=1.75):
+    a = fx.env(t, dur, 0.1, 0.25)
+    if a <= 0:
+        return
+
+    def d(c):
+        c.save()
+        c.translate(690, 330)
+        c.rotate(math.radians(-5))
+        fx.text(c, "pronosupination", 0, 0, fx.HAND, 58, fx.NAVY, a * fx.eo(t / 0.25), "c")
+        c.restore()
+        fx.marker_arrow(c, 560, 390, 360, 740, fx.eo((t - 0.15) / 0.45), a, color=fx.NAVY, width=7)
+    cv.draw(d)
+
+
+def motion(cv, T):
+    for t0, dur, nom in MOTION:
+        t = T - t0
+        if not (0 <= t <= dur):
+            continue
+        if nom == "police":
+            fx.fx_police(cv, t, mot="MA SÉANCE", step=0.30, y=1640, derriere=False, dur=dur, max_size=230)
+        elif nom == "decoupe":
+            fx.fx_decoupe(cv, t, dur=dur, note="arraché")
+        elif nom == "cadran":
+            fx.fx_cadran(cv, t, label="RPE", valeur=8.5, affiche="8-9/10", gauche="FACILE", droite="MAX",
+                         dur=dur, cy=1250)
+        elif nom == "note":
+            note_feutre(cv, t, dur)
 
 
 def habille(f, g):
@@ -167,9 +203,10 @@ def habille(f, g):
         t = T - (ST[i] / FPS + d)
         if 0 <= t <= dur:
             todo.append(("mot", t, (txt, y, dur, behind)))
-    if not todo:
+    if not todo and not any(0 <= T - t0 <= d for t0, d, _ in MOTION):
         return f
     cv = fx.Canvas(f)
+    motion(cv, T)
     for kind, t, arg in todo:
         if kind == "titre":
             titre(cv, t, arg)
