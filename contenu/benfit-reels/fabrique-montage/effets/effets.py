@@ -1657,7 +1657,7 @@ def fx_clones(frame, mask, dx=300, n=1, alpha=0.9):
     return out.astype(np.uint8)
 
 
-def fx_texte_echo(cv, mask, t, mot="BEN&FIT", y=820, size=230, n=4, dur=3.0):
+def fx_texte_echo(cv, mask, t, mot="BEN&FIT", y=820, size=230, n=4, dur=3.0, color=WHITE):
     """Texte écho derrière Bene : le mot plein au centre + copies en contour au-dessus et en dessous,
     qui apparaissent l'une après l'autre ; Bene passe devant (masque)."""
     a = clamp(t / 0.25) * (1 - clamp((t - dur + 0.3) / 0.3))
@@ -1671,10 +1671,10 @@ def fx_texte_echo(cv, mask, t, mot="BEN&FIT", y=820, size=230, n=4, dur=3.0):
             c.move_to(W / 2 - w_ / 2, y + k * size * 0.86)
             c.text_path(mot)
             if k == 0:
-                c.set_source_rgba(1, 1, 1, ak)
+                c.set_source_rgba(*color, ak)
                 c.fill()
             else:
-                c.set_source_rgba(1, 1, 1, ak * 0.85)
+                c.set_source_rgba(*color, ak * 0.85)
                 c.set_line_width(4)
                 c.stroke()
     _behind_mask(cv, draw, mask)
