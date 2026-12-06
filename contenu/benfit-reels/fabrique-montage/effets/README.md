@@ -128,3 +128,6 @@ Vus dans une capture de modèles CapCut que Bene aime. **À doser** : 1–2 par 
 | Bulle explosion manga + mot | `fx_manga_bulle(mot)` | Anton noir dans bulle blanche à gros trait |
 | Case de manga encrée | `fx_manga_encre()` | N&B, trame de points, contours, cadre de case ; ≤ 1 s |
 | ❌ à éviter | `fx_police`, notes au feutre type « pronosupination » | jugés « trop IA » par Bene |
+
+## Ajout du 6 déc. 2026 (Reel #14 Morning Run)
+- `fx_texte_echo(..., color=NAVY)` : nouvelle option de couleur (blanc par défaut). En **marine** sur un ciel gris ou un mur clair, sinon le blanc ne se lit pas.

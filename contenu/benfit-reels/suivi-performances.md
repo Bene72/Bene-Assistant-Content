@@ -168,3 +168,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *un vlog « journée de coach » (coulisses, pas d'explication) crée plus de proximité : plus de partages et d'abonnements qu'un Reel de séance seul.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #14 — Morning Run (running du matin)
+- **Date de publication** : à compléter (prêt le 6 déc. 2026)
+- **Format** : 61 s monté par Bene (lit → bord du lit → lacets → échauffement dans la rue → parc → selfie en courant), sans voix. Ajouts : transitions sur chaque coupe (3 néons orange + 2 glissés + whooshs), 4 motion designs (titre « MORNING RUN » marine sur le mur, lignes manga + bulle « GO ! » quand il se lève, texte écho « WARM UP » marine derrière lui, contour sticker bras ouverts), mots-clés HYDRATATION / C'EST PARTI, vrai ralenti 0,5 quand il passe devant la caméra.
+- **Hypothèse testée** : *une routine « du lit au running » (format coulisses, sans explication) avec du motion design dosé retient autant qu'un vlog de coach (#13).*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
