@@ -22,4 +22,4 @@ Rush : `VID_20261207_145409.mp4` (téléphone, 178 s, 60 i/s). 2ᵉ angle `P1011
 ## v3 — version courte sous-titrée (7 déc. 2026) : `build_soustitres.py`
 - Repart de `court/v.mov` (2 angles + cartes). Sous-titres mot à mot (Coda blanc bord bleu, mots-clés en bloc bleu), ligne de base y = 1245 : sous le menton en plan serré, au-dessus des cartes (y ≥ 1300).
 - 3 animations sur la 1re moitié : « MUSCLE » texte écho marine derrière lui · liste + MUSCLE / + CALORIES / + RESSOURCES au rythme de sa phrase · « 1 À 2 SEMAINES » derrière lui (on remet la personne par-dessus avec le masque).
-- À faire valider : « psycho de full control » (entendu « free / flick control »).
+- « psycho de freaky control » confirmé par Bene.
