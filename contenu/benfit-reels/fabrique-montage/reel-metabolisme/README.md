@@ -18,3 +18,8 @@ Rush : `VID_20261207_145409.mp4` (téléphone, 178 s, 60 i/s). 2ᵉ angle `P1011
 - Angle choisi par détection de visage de face (OpenCV 4, Haar) sur la caméra : de face → FACE, sinon → PROFIL ; phrase coupée si le regard change ≥ 1 s.
 - Demandes de Bene : **pas d'effet de transition**, zooms (poussée lente 1,00→1,06 un plan sur deux, punch-ins), **1 carte de motion design toutes les 20–30 s** (cartes en bas de l'image, y = 1180).
 - Fichiers > 400–500 Mo : découpés sans réencodage (`-f segment`), recollables avec `ffmpeg -f concat -c copy`.
+
+## v3 — version courte sous-titrée (7 déc. 2026) : `build_soustitres.py`
+- Repart de `court/v.mov` (2 angles + cartes). Sous-titres mot à mot (Coda blanc bord bleu, mots-clés en bloc bleu), ligne de base y = 1245 : sous le menton en plan serré, au-dessus des cartes (y ≥ 1300).
+- 3 animations sur la 1re moitié : « MUSCLE » texte écho marine derrière lui · liste + MUSCLE / + CALORIES / + RESSOURCES au rythme de sa phrase · « 1 À 2 SEMAINES » derrière lui (on remet la personne par-dessus avec le masque).
+- À faire valider : « psycho de full control » (entendu « free / flick control »).
