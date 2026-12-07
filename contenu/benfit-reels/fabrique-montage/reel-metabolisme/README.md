@@ -9,3 +9,12 @@ Rush : `VID_20261207_145409.mp4` (téléphone, 178 s, 60 i/s). 2ᵉ angle `P1011
 - Cartes mots-clés : bloc marine + Anton blanc + trait bleu vif, sous-titre Coda marine (MUSCLE, MACROS, NEAT, 10 000 PAS, CARDIO, FATIGUE, SOMMEIL, STRESS, BILAN HORMONAL, PLAISIR).
 - Rendu morceau par morceau (`-ss` avant `-i`) : un seul graphe ffmpeg avec 40 `trim` dépasse 8 Go de mémoire.
 - Pas de sous-titres en v1 : passages douteux à valider (« flicky control », « la bonne tambour(ille) et la bonne sauce »).
+
+## v2 — 2 angles (7 déc. 2026, soir) : `build_multicam.py`
+- Face = caméra `P1011456.MP4` (4K, filmée couchée → `transpose=1`, fenêtre 9:16 sans l'ordinateur) ; profil = téléphone.
+- **Le micro de la caméra n'a rien enregistré (-75 dB)** → son du téléphone sur les 2 angles. Conseil donné : test de 5 s avant chaque prise.
+- Archive .rar en 5 parties ouverte avec libarchive (déjà sur la machine) via `archive_read_open_filenames`.
+- Synchro par le mouvement (pas par le son) : caméra = téléphone + 2,49 s.
+- Angle choisi par détection de visage de face (OpenCV 4, Haar) sur la caméra : de face → FACE, sinon → PROFIL ; phrase coupée si le regard change ≥ 1 s.
+- Demandes de Bene : **pas d'effet de transition**, zooms (poussée lente 1,00→1,06 un plan sur deux, punch-ins), **1 carte de motion design toutes les 20–30 s** (cartes en bas de l'image, y = 1180).
+- Fichiers > 400–500 Mo : découpés sans réencodage (`-f segment`), recollables avec `ffmpeg -f concat -c copy`.
