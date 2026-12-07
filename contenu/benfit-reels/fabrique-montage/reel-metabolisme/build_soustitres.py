@@ -3,7 +3,7 @@
 Part de court/v.mov de build_multicam.py (images + cartes + son, avant réglage du volume).
   - Sous-titres : ses mots exacts (orthographe corrigée), Coda blanc bord bleu, mots-clés dans un bloc bleu #2E6BFF,
     3–4 mots par ligne, ligne de base à y = 1245 (sous le menton, au-dessus des cartes du bas).
-    Passage douteux : « psycho de full control » (Parakeet entend « free / flick control ») → à faire valider par Bene.
+    « psycho de freaky control » (confirmé par Bene ; Parakeet entendait « free / flick »).
   - Animations (1re moitié) :
       A. « MUSCLE » en texte écho marine derrière lui (« une base de muscles solide »)
       B. liste qui se remplit au rythme de sa phrase : + MUSCLE / + CALORIES / + RESSOURCES
@@ -39,7 +39,7 @@ MOTS = [("Mais", 0.06), ("avant", 0.44), ("de", 0.82), ("perdre", 1.05), ("du", 
         ("donc", 17.17), ("calculer,", 17.47), ("forcément,", 18.00), ("ses", 18.38), ("*macros.", 18.61),
         ("Je", 19.07), ("sais", 19.22), ("que", 19.37), ("c'est", 19.45), ("pas", 19.60), ("toujours", 19.76),
         ("fun,", 19.98), ("qu'on", 20.44), ("peut", 20.67), ("rentrer", 20.82), ("dans", 21.13), ("une", 21.28),
-        ("phase", 21.36), ("un", 21.66), ("peu", 21.81), ("psycho", 22.04), ("de", 23.04), ("full", 23.35),
+        ("phase", 21.36), ("un", 21.66), ("peu", 21.81), ("psycho", 22.04), ("de", 23.04), ("freaky", 23.35),
         ("control,", 23.96), ("mais", 24.63), ("il", 25.02), ("le", 25.47), ("faut", 25.63), ("au", 26.01),
         ("moins", 26.16), ("pendant", 26.39), ("une", 26.62), ("à", 26.77), ("deux", 26.92), ("semaines", 27.07),
         ("pour", 27.38), ("faire", 27.53), ("une", 27.68), ("moyenne,", 27.83), ("se", 28.29), ("rendre", 28.44),
