@@ -3,6 +3,7 @@
 Une ligne par création livrée ou par apprentissage : `date · pôle · quoi · ce qui a plu / déplu`.
 Sert à voir ce qui marche et à ne pas refaire une erreur. Les règles durables vont dans les fiches `contenu/da/`.
 
+- 2026-12-07 · Reels · Perte de gras (#15) v1 : face caméra canapé, bloc complet 2 min 18 + version 78,6 s, coupes sur les pauses, punch-ins, cartes mots-clés marine ; 2ᵉ angle caméra (P1011456) en attente.
 - 2026-12-06 · Reels · Morning Run (#14) : montage de Bene gardé, 3 néons + 2 glissés, 4 motion designs (titre marine sur le mur, manga « GO ! », texte écho « WARM UP » marine, sticker), mots-clés, ralenti 0,5 ; textes en marine sur fond clair (mur blanc, ciel gris).
 - 2026-12-04 · Tous · Création de l'Agent Création (studio = projet Claude, carnet = bot Telegram) ; 4 pôles séparés : Reels, Motion design, Stories, Carrousels & miniatures.
 - 2026-12-04 · Motion · Vlog « A day in my life » v3 : sticker découpé sur l'arraché aimé, effets manga ouverts, RPE en compte-tours de sportive ; police qui change + note au feutre jugées « trop IA ».

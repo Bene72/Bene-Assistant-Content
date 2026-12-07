@@ -175,3 +175,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *une routine « du lit au running » (format coulisses, sans explication) avec du motion design dosé retient autant qu'un vlog de coach (#13).*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #15 — Perte de gras : les piliers (face caméra canapé)
+- **Date de publication** : à compléter (v1 prête le 7 déc. 2026)
+- **Format** : face caméra assis, 2 versions : bloc complet 2 min 18 et version courte 78,6 s (muscle → macros → NEAT → cardio basse intensité → sommeil → stress → résultat). Punch-ins alternés, cartes mots-clés marine, pas de sous-titres en v1. 2ᵉ angle caméra à ajouter.
+- **Hypothèse testée** : *un format « explication posée » plus long (≈ 80 s) avec cartes mots-clés retient autant que les Reels courts.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
