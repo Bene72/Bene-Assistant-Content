@@ -29,6 +29,7 @@ OFF = 2.49
 W, H, FPS, SPEED = B.W, B.H, B.FPS, B.SPEED
 # caméra 3840×2160 filmée couchée → rotation 90° horaire (2160×3840), fenêtre 9:16 qui exclut l'ordinateur en bas
 CAM_CROP = (1500, 2667, 222, 0)
+CAM_VF = "transpose=1,"   # "" si la vidéo caméra est déjà verticale
 FACE_CAM = (540, 580)
 FACE_TEL = B.FACE
 # une carte toutes les 20–30 s (temps source, mot, sous-titre, durée, version)
@@ -43,10 +44,11 @@ CARD_Y = 1180   # cartes dans le bas de l'image (le visage de face est haut dans
 def gaze():
     import cv2
     casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(OFF), "-i", CAM, "-vf",
-                        "transpose=1,fps=4,scale=360:640,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(max(0.0, OFF)), "-i", CAM, "-vf",
+                        f"{CAM_VF}fps=4,scale=360:640,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
     C = np.frombuffer(r, np.uint8).reshape(-1, 640, 360)
-    sc = [int(len(casc.detectMultiScale(f, 1.1, 6, minSize=(30, 30))) > 0) for f in C]
+    sc = [1] * int(round(max(0.0, -OFF) * 4))      # caméra lancée après le téléphone
+    sc += [int(len(casc.detectMultiScale(f, 1.1, 6, minSize=(30, 30))) > 0) for f in C]
     json.dump(sc, open(GAZE, "w"))
 
 
@@ -105,7 +107,7 @@ def render(version):
             ze = f"{z}"
         if ang == "F":
             cw, ch, cx0, cy0 = CAM_CROP
-            pre = f"transpose=1,crop={cw}:{ch}:{cx0}:{cy0},scale={W}:{H}:flags=lanczos,fps=60,"
+            pre = f"{CAM_VF}crop={cw}:{ch}:{cx0}:{cy0},scale={W}:{H}:flags=lanczos,fps=60,"
             src, ss, (fx, fy) = CAM, a + OFF, FACE_CAM
         else:
             pre, src, ss, (fx, fy) = "", TEL, a, FACE_TEL

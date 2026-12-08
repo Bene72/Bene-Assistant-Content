@@ -182,3 +182,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *un format « explication posée » plus long (≈ 80 s) avec cartes mots-clés retient autant que les Reels courts.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #16 — Mon physique va-t-il changer selon le sport ? (HYROX / CrossFit)
+- **Date de publication** : à compléter (prêt le 8 déc. 2026)
+- **Format** : face caméra canapé, 2 angles (face / profil selon le regard), version courte 76 s sous-titrée + 3 animations, version longue 2 min 28.
+- **Hypothèse testée** : *une question que ses athlètes lui posent souvent (« je veux garder mes fessiers / pecs ») accroche plus qu'un sujet général.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
