@@ -35,3 +35,12 @@ La charte commune (`README.md`) et la règle d'or « créateur humain, pas IA »
 3. Le coder dans `effets.py`, recoloré BEN&FIT, tester sur un rush, ajouter l'aperçu dans `effets/apercus/`.
 4. Ajouter la ligne au catalogue (`effets/README.md`) avec « quand l'utiliser », une ligne dans `agent-creation/journal.md`, et mettre à jour cette fiche si ça change une règle.
 5. Ce qui ne peut pas se faire ici (IA vidéo, suivi des mains…) va dans « Vus mais pas encore reproduits » du catalogue.
+
+## Sound design (demande de Bene, 9 déc. 2026) — **par défaut sur les Reels d'entraînement et les vlogs**
+Bene veut du **sound design en plus du motion design**. Ce n'est pas de la musique (il ajoute toujours son son tendance sur Insta) : ce sont des bruitages qui donnent du relief.
+- **Chaque motion design a son son** : texte qui arrive = whoosh court ou « swipe » ; carte / bloc qui s'ouvre = clic ou « pop » sec ; texte écho = léger « tchk » répété ; sticker / contour = « snap » ; compte-tours (RPE) = montée de régime moteur ; effets manga = impact sec.
+- **Transitions** : whoosh à chaque coupe de lieu, impact grave sur les néons (déjà validé).
+- **Entraînement** : renforcer les vrais sons du rush sur les temps forts (barre qui retombe, disques, souffle, corde, pas de course) plutôt que d'inventer ; « hit » grave sur la répétition clé ; ralenti = son étiré plus grave.
+- **Vlog** : ambiances discrètes (rue, réveil, porte, café…) sous les plans qui en manquent, toujours sous la voix ou le son du plan.
+- **Dosage** : bruitages 8–12 dB sous la voix / le son principal, jamais par-dessus une parole, rien de « cartoon » ; le tout reste à -14 LUFS.
+- Outils : `whoosh`, `impact` (`reel-weightlifting/build_weightlifting.py`) ; sons générés en code ou banques libres de droits uniquement.

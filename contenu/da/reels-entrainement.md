@@ -34,3 +34,12 @@ cuts bizarres ». Son montage, à reproduire **par défaut** sur les Reels de s�
 - Les effets (bibliothèque) se gardent pour **1 ou 2 temps forts** maximum, et seulement s'il les demande.
 - Transitions validées pour le côté vlog : **néon orange** (filet de lumière qui balaie) + bruitages (whoosh, impact), **3 max** — Bene adore, on garde (27 nov.). L'orange reste **interdit sur les titres et textes** (c'est ça qu'il n'aimait pas).
 - **Jamais de repères / titres de chapitres** sur ses vidéos de séance (« je trouve ça horrible »), ni de texte s'il ne le demande pas.
+
+## Sound design (demande de Bene, 9 déc. 2026) — **par défaut sur les Reels d'entraînement et les vlogs**
+Bene veut du **sound design en plus du motion design**. Ce n'est pas de la musique (il ajoute toujours son son tendance sur Insta) : ce sont des bruitages qui donnent du relief.
+- **Chaque motion design a son son** : texte qui arrive = whoosh court ou « swipe » ; carte / bloc qui s'ouvre = clic ou « pop » sec ; texte écho = léger « tchk » répété ; sticker / contour = « snap » ; compte-tours (RPE) = montée de régime moteur ; effets manga = impact sec.
+- **Transitions** : whoosh à chaque coupe de lieu, impact grave sur les néons (déjà validé).
+- **Entraînement** : renforcer les vrais sons du rush sur les temps forts (barre qui retombe, disques, souffle, corde, pas de course) plutôt que d'inventer ; « hit » grave sur la répétition clé ; ralenti = son étiré plus grave.
+- **Vlog** : ambiances discrètes (rue, réveil, porte, café…) sous les plans qui en manquent, toujours sous la voix ou le son du plan.
+- **Dosage** : bruitages 8–12 dB sous la voix / le son principal, jamais par-dessus une parole, rien de « cartoon » ; le tout reste à -14 LUFS.
+- Outils : `whoosh`, `impact` (`reel-weightlifting/build_weightlifting.py`) ; sons générés en code ou banques libres de droits uniquement.
