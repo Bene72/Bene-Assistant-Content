@@ -6,7 +6,7 @@ Pôles : Reel · Motion · Story · Carrousel. Le studio pioche ici quand Bene d
 
 ## Reel
 - [ ] #1 · 2026-12-04 · Reel · « Pourquoi tu finis tes WOD explosé ? » (pacing)
-- [ ] #2 · 2026-12-04 · Reel · Verre d'eau infini (effet, filet d'eau en boucle)
+- [x] #2 · 2026-12-04 · Reel · Verre d'eau infini (fait le 9 déc. → reel-verre-infini/) (effet, filet d'eau en boucle)
 - [ ] #3 · 2026-12-04 · Reel · Clip 3D de l'épaulé-jeté
 
 ## Motion

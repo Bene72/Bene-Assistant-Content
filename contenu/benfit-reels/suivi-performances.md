@@ -189,3 +189,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *une question que ses athlètes lui posent souvent (« je veux garder mes fessiers / pecs ») accroche plus qu'un sujet général.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #17 — Verre d'eau infini (effets gestes)
+- **Date de publication** : à compléter (prêt le 9 déc. 2026)
+- **Format** : 21,5 s, POV humour, sans parole ; filet d'eau infini, sauts dans le temps, sound design.
+- **Hypothèse testée** : *un Reel humour très court et sans parole (format effets gestes, adoré) se partage plus qu'un face caméra.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
