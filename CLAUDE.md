@@ -21,6 +21,7 @@
 5. **Photos de Bene** (« Optimise cette photo ») : plus lumineuse, nette, en relief, **sans rien inventer** (pas d'IA qui ajoute muscles/veines). Script : `contenu/photos/optimise_photo.py`. Exception seulement s'il demande explicitement de « tricher ».
 6. **La demande du jour l'emporte** sur les fiches. Quand il valide/refuse un style durablement → mettre à jour la fiche concernée (`contenu/da/…`) + ce fichier, via PR fusionnée.
 7. Outils : pas de musique dans les Reels (il ajoute un son tendance sur Insta). **5 hashtags max** (limite Instagram 2026).
+8. **Sound design** (9 déc.) : sur les Reels d'**entraînement** et les **vlogs**, chaque motion design et chaque transition a son bruitage (whoosh, clic, impact, sons du rush renforcés), discret sous la voix — détails dans `contenu/da/reels-entrainement.md`. Ce n'est pas de la musique.
 
 ## 3. Pour chaque tâche, lire ça (et seulement ça)
 | Tâche | Lire d'abord | Base de scripts / outils |

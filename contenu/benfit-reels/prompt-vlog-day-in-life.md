@@ -45,3 +45,5 @@ TOUJOURS
 ```
 
 Astuce : ajouter la liste de ce qui a été filmé, dans l'ordre (« réveil, café, coaching 7 h, ma séance, bilans clients au bureau… »).
+
+> **Sound design (9 déc. 2026)** : en plus du motion design, bruitage sur chaque animation et ambiances discrètes — détails dans `contenu/da/reels-entrainement.md` (section « Sound design »).
