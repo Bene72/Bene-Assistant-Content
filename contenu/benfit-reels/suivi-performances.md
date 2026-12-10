@@ -196,3 +196,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *un Reel humour très court et sans parole (format effets gestes, adoré) se partage plus qu'un face caméra.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #18 — Snatch Day (séance arraché + épaules)
+- **Date de publication** : à compléter (prêt le 10 déc. 2026)
+- **Format** : Reel de séance 75 s, monté par Claude à partir du rush de Bene (2 min 53) : arrachés entiers à vitesse réelle, tirages et curls du pote, développé haltères, élévations latérales, machine. Le raté (« oh sh*t ») gardé. 3 néons orange + glissés, 4 motion designs (titre « SNATCH DAY » derrière lui, compte-tours RPE 9/10, manga « OH SH*T ! » sur le raté, contour sticker au développé), sound design sur chaque effet.
+- **Hypothèse testée** : *montrer un raté et la complicité dans la séance (côté humain) retient mieux qu'une séance « parfaite ».*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
