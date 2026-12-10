@@ -1,4 +1,4 @@
-"""Miniature « SNATCH DAY » (Reel #18, 10 déc. 2026).
+"""Miniature « TRAINING » (Reel #18, 10 déc. 2026).
 Photo réelle : Bene debout barre au-dessus de la tête après son arraché lourd (rush à 81,3 s), couleurs d'origine BT.709, rien d'inventé.
 Titre Anton blanc bord marine EN BAS, sur le plateau en bois (le haut est occupé par la barre), dans la zone 3:4 (y ≤ 1680).
   python thumb_seance_arrache.py      ($SRC = rush, $WORK = sortie)
@@ -29,7 +29,7 @@ cv = E.Canvas(img)
 
 
 def deco(c):
-    for txt, y, size in (("SNATCH", 1470, 230), ("DAY", 1660, 190)):
+    for txt, y, size in (("TRAINING", 1600, 260),):
         E.font(c, E.NUM, size)
         tw = c.text_extents(txt).x_advance
         s = min(1.0, 980 / tw)
@@ -68,6 +68,6 @@ cv.draw(deco)
 if LOGO:
     cv.draw(logo)
 os.makedirs(WORK, exist_ok=True)
-out = os.path.join(WORK, "BENFIT_snatch_day_miniature" + ("_logo" if LOGO else "") + ".png")
+out = os.path.join(WORK, "BENFIT_training_miniature" + ("_logo" if LOGO else "") + ".png")
 Image.fromarray(cv.out()).save(out, optimize=True)
 print("ok", out)

@@ -5,7 +5,7 @@ Montage à la Bene (DA reels-entrainement) : répétitions entières à vitesse 
 aucun zoom / ralenti / flou. Le raté (« oh sh*t ») et les échanges avec le pote sont gardés : c'est ce qui fait humain.
   - Transitions : néon orange + whoosh + impact sur les 3 grands changements (Bene → le pote, haltéro → épaules, → biceps du pote),
     glissé + whoosh sur les changements de plan, coupe sèche entre deux reps du même plan.
-  - 4 motion designs : titre « SNATCH DAY » derrière Bene (placement) · compte-tours RPE sur l'arraché lourd ·
+  - 4 motion designs : titre « TRAINING » derrière Bene (« SNATCH DAY » en v1 : Bene préfère « Training », c'est une séance complète) (placement) · compte-tours RPE sur l'arraché lourd ·
     lignes manga + bulle « OH SH*T ! » sur le raté (ses mots) · contour sticker blanc sur le développé haltères.
   - v2 (10 déc., 22 h, demande de Bene) : **double / clones en canon** sur le développé haltères (2 copies nettes décalées,
     0,27 s et 0,53 s de retard, haltères compris grâce à une plaque vide du même plan), swish + clic.
@@ -37,8 +37,8 @@ SEG_S = [(11.00, 16.40, None),      # 0 arraché n°1 (titre pendant la mise en 
          (44.60, 50.00, "glisse"),  # 3 le pote de profil (« you do it »)
          (54.45, 60.00, "glisse"),  # 4 arraché, autre angle
          (66.00, 71.00, "sec"),     # 5 arraché suivant
-         (77.60, 83.50, "glisse"),  # 6 arraché lourd, 3e angle → compte-tours RPE
-         (90.00, 95.05, "sec"),     # 7 le raté + « oh sh*t »
+         (78.20, 82.40, "glisse"),  # 6 arraché lourd (raccourci le 10 déc.), 3e angle → compte-tours RPE
+         (90.25, 95.05, "sec"),     # 7 le raté + « oh sh*t »
          (95.30, 102.00, "neon"),   # 8 développé haltères → sticker
          (114.00, 122.00, "glisse"),# 9 élévations latérales
          (138.00, 143.50, "glisse"),# 10 machine
@@ -127,7 +127,7 @@ def _masque(k, f):
 
 # (temps montage, durée, nom)
 MOTION = [(at(0, 11.05), 2.55, "titre"),
-          (at(6, 79.45), 3.70, "compteur"),
+          (at(6, 79.45), 2.80, "compteur"),
           (at(7, 92.80), 1.20, "manga"),
           (at(8, 98.70), 1.60, "sticker")]
 
@@ -139,7 +139,7 @@ def habille(f, T):
     cv = fx.Canvas(f)
     for t, d, n in act:
         if n == "titre":
-            fx.fx_derriere(cv, t, lignes=("SNATCH", "DAY"), face=fx.NUM, y=960, interligne=1.0,
+            fx.fx_derriere(cv, t, lignes=("TRAINING",), face=fx.NUM, y=900, interligne=1.0,
                            dur=d, step=0.25, color=fx.WHITE, max_size=330)
         elif n == "compteur":
             fx.fx_compteur(cv, t, valeur=9, affiche="9/10", label="RPE", dur=d, cx=265, cy=1220, R=215)
@@ -281,7 +281,7 @@ def video():
         wr.stdin.write(np.ascontiguousarray(f).tobytes())
     wr.stdin.close()
     wr.wait()
-    final = os.path.join(WORK, "BENFIT_snatch_day.mp4")
+    final = os.path.join(WORK, "BENFIT_training.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", v, "-i", audio(), "-c:v", "copy", "-c:a", "aac", "-b:a", "320k",
                     "-shortest", "-movflags", "+faststart", final], check=True)
     print("ok", final, TOTAL / FPS, "s")
