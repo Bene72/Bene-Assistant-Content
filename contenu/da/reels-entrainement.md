@@ -50,3 +50,5 @@ Bene veut du **sound design en plus du motion design**. Ce n'est pas de la musiq
 - **Transitions par passage devant l'objectif** (main, corps, poids collé à la caméra) à la place des néons sur certaines coupes :
   à prévoir **au tournage** (bouchon de fin de plan / début du suivant) ; `tr_passage` en secours.
 - Gros plans de matériel (disque, haltère au sol, main qui serre la barre) intercalés entre les plans larges.
+
+- **Double / clones en canon** (demandé le 10 déc. 2026) : 2 copies nettes de lui à gauche et à droite qui font le même mouvement avec un léger retard (`fx_double`). Au tournage : caméra fixe et **2–3 s de plan vide** avant ou après la série (sert de plaque).

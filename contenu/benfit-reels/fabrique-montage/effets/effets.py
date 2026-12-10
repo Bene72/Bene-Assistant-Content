@@ -1826,3 +1826,47 @@ def tr_passage(a, b, p, direction=-1):
     flou = _cv2.GaussianBlur(base, (0, 0), 40)
     teinte = flou * 0.16 + np.array([20, 15, 13], np.float32)         # tissu / peau très sombre, flou
     return np.clip(base * (1 - m) + teinte * m, 0, 255).astype(np.uint8)
+
+
+def masque_plaque(frame, plaque, boite=None, seuil=0.13, person=None, rayon=90):
+    """Masque de tout ce qui n'est PAS dans la plaque (image du même plan, caméra fixe, sans Bene) :
+    Bene + ce qu'il tient (haltères, barre), que le détourage seul oublie. boite = (x0, y0, x1, y1) pour ignorer
+    les gens qui bougent au fond. person = masque de détourage à ajouter (union), conseillé (t-shirt noir sur fond noir)."""
+    a = _cv2.GaussianBlur(frame.astype(np.float32), (0, 0), 3)
+    b = _cv2.GaussianBlur(plaque.astype(np.float32), (0, 0), 3)
+    d = (np.abs(a - b).max(axis=2) / 255 > seuil).astype(np.uint8)
+    if boite is not None:
+        x0, y0, x1, y1 = boite
+        z = np.zeros_like(d)
+        z[y0:y1, x0:x1] = d[y0:y1, x0:x1]
+        d = z
+    k = _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (9, 9))
+    d = _cv2.morphologyEx(d, _cv2.MORPH_OPEN, k)
+    d = _cv2.morphologyEx(d, _cv2.MORPH_CLOSE, _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (25, 25)))
+    m = d.astype(np.float32)
+    if person is not None:
+        pm = (person > 0.5).astype(np.uint8)
+        pres = _cv2.dilate(pm, _cv2.getStructuringElement(_cv2.MORPH_ELLIPSE, (2 * rayon + 1, 2 * rayon + 1)))
+        m = np.maximum(m * pres, pm.astype(np.float32))      # différences seulement près de lui (ce qu'il tient)
+    n, lab, st, _ = _cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8))   # garder les gros morceaux
+    keep = np.zeros_like(m)
+    for i in range(1, n):
+        if st[i, 4] > 4000:
+            keep[lab == i] = 1
+    cs, _ = _cv2.findContours(keep.astype(np.uint8), _cv2.RETR_EXTERNAL, _cv2.CHAIN_APPROX_SIMPLE)   # boucher les trous
+    keep = _cv2.drawContours(np.zeros(keep.shape, np.uint8), cs, -1, 1, -1).astype(np.float32)
+    return _cv2.GaussianBlur(keep, (0, 0), 1.5)
+
+
+def fx_double(frame, mask, clones):
+    """Double / clones « en canon » (demande du 10 déc. 2026) : copies NETTES de Bene (pas des fantômes), décalées sur
+    le côté, chacune prise un peu plus tôt dans le plan → elles font le même mouvement avec un temps de retard.
+    Le vrai Bene reste devant. clones = [(image_retard, masque_retard, dx), …] (masques de `masque_plaque`).
+    Apparaissent / disparaissent sur une coupe (bruitage : « swish » + clic), caméra fixe obligatoire."""
+    out = frame.astype(np.float32)
+    for img, m, dx in sorted(clones, key=lambda c: -abs(c[2])):
+        M = np.float32([[1, 0, dx], [0, 1, 0]])
+        cl = _cv2.warpAffine(img, M, (W, H))
+        cm = _cv2.warpAffine(m, M, (W, H)) * (1 - mask)
+        out = out * (1 - cm[..., None]) + cl.astype(np.float32) * cm[..., None]
+    return np.clip(out, 0, 255).astype(np.uint8)
