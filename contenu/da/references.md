@@ -19,3 +19,5 @@
 - **thesenuka** : cartes interface (scores, agenda de la semaine, classement en barres) — à recolorer en BEN&FIT.
 - **corbinsylk** : carrousels animés (slides vidéo) — style « Liquid Glass » sombre (cartes en verre, liste focus, compteur) et style éditorial crème avec titres serif italiques + « GitHub repo » annoté au feutre. Idée à recolorer BEN&FIT.
 - **@theprepdad** : méthode d'analyse « analyser → hypothèse → tester → ajuster » (appliquée dans `suivi-performances.md`).
+
+- **@babyenyen — « PUSH DAY »** (10 déc. 2026) : titre gravé sur le mur derrière elle, transitions par passage devant l'objectif, gros plans de matériel. Effets : `fx_titre_mur`, `tr_passage`, `trouve_obstruction`.
