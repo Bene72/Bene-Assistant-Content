@@ -1756,3 +1756,73 @@ def fx_titre_sol(frame, mask, t, mot="BEN&FIT", y_sol=1380, hauteur=260, dur=3.0
         alpha = alpha * (1 - mask)
     out = frame.astype(np.float32) * (1 - alpha[..., None]) + txt.astype(np.float32) * alpha[..., None]
     return out.astype(np.uint8)
+
+
+# ======================================================================================
+# Ajouts du 10 déc. 2026 — Reel « PUSH DAY » (@babyenyen) envoyé par Bene : « des effets comme ça, c'est trop stylé »
+# ======================================================================================
+def fx_titre_mur(cv, t, lignes=("SNATCH", "DAY"), dur=3.0, y=None, opacite=0.82, gris=0.86, face=NUM,
+                 interligne=0.84, marge=30, cut=True):
+    """Titre géant « imprimé sur le mur », DERRIÈRE la personne (réf. « PUSH DAY » de @babyenyen) :
+    lettres gris clair un peu transparentes qui prennent la lumière du décor, toutes à la même taille (la plus longue
+    ligne remplit la largeur), immobiles. Apparaît / disparaît sur une coupe (cut=True) : aucune animation, c'est ce qui
+    fait « vrai ». y = centre vertical du bloc (None = tiers haut). Bruitage : aucun, ou un « thump » grave sur la coupe."""
+    if t < 0 or t > dur:
+        return
+    a = 1.0 if cut else env(t, dur, 0.12, 0.2)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c = cairo.Context(s)
+    size = 1200
+    while max(tw(c, ln, face, size) for ln in lignes) > W - 2 * marge and size > 60:
+        size -= 6
+    cap = size * 0.74                                   # hauteur des capitales (Anton)
+    pas = size * interligne
+    tot = cap + pas * (len(lignes) - 1)
+    yy = (y if y is not None else H * 0.33) - tot / 2 + cap
+    for ln in lignes:
+        text(c, ln, W / 2 - tw(c, ln, face, size) / 2, yy, face, size, (1, 1, 1), 1.0)
+        yy += pas
+    s.flush()
+    m = np.ndarray((H, W, 4), np.uint8, s.get_data())[..., 3].astype(np.float32) / 255.0
+    # la luminance locale (floutée) module le gris : les lettres « prennent » l'éclairage du mur
+    lum = cv.blurred(18).mean(axis=2)
+    lum = np.clip(lum / (np.percentile(lum, 90) + 1e-6), 0, 1.2)
+    col = np.clip(gris * (0.70 + 0.30 * lum), 0, 1)[..., None]
+    k = (m * opacite * a * (1 - cv.person()))[..., None]
+    cv.f = cv.f * (1 - k) + col * k
+
+
+def score_obstruction(frame):
+    """0..1 : à quel point l'image est « bouchée » (main, corps, objet collé à l'objectif → flou, peu de détails,
+    grande zone uniforme). Sert à trouver l'image où couper pour une transition « passage devant l'objectif »."""
+    g = _cv2.cvtColor(np.ascontiguousarray(frame), _cv2.COLOR_RGB2GRAY)
+    g = _cv2.resize(g, (270, 480), interpolation=_cv2.INTER_AREA)
+    nett = _cv2.Laplacian(g, _cv2.CV_32F).var()
+    bords = (_cv2.Canny(g, 40, 110) > 0).mean()
+    return float(np.clip(1 - nett / 400, 0, 1) * 0.5 + np.clip(1 - bords / 0.06, 0, 1) * 0.5)
+
+
+def trouve_obstruction(frames, debut=True, fenetre=0.5, fps=30):
+    """Indice de l'image la plus bouchée dans la 1re (debut=True) ou la dernière demi-seconde d'un plan.
+    Plan A : chercher à la FIN (la main arrive) ; plan B : au DÉBUT (la main s'en va). Retourne (indice, score)."""
+    n = len(frames)
+    k = max(1, int(fenetre * fps))
+    rng = range(0, min(k, n)) if debut else range(max(0, n - k), n)
+    best = max(rng, key=lambda i: score_obstruction(frames[i]))
+    return best, score_obstruction(frames[best])
+
+
+def tr_passage(a, b, p, direction=-1):
+    """Transition « passage devant l'objectif » de SECOURS quand le rush n'a pas de vraie obstruction :
+    une grande forme sombre hors mise au point (comme un corps qui passe collé à l'objectif) traverse l'écran
+    en ≈ 0,3 s ; la coupe A → B se fait quand elle couvre tout. p : 0 → 1. direction -1 = de droite à gauche.
+    À préférer : la vraie, au tournage (voir README). Bruitage : whoosh court + frottement de tissu."""
+    yy, xx = np.mgrid[0:H:4, 0:W:4].astype(np.float32)
+    cx = (1.45 - 1.9 * p) * W if direction < 0 else (-0.45 + 1.9 * p) * W
+    d = ((xx - cx) / (W * 0.80)) ** 2 + ((yy - H * 0.5) / (H * 0.95)) ** 2
+    m = np.clip((1.0 - d) / 0.35, 0, 1)
+    m = _cv2.resize(m * m * (3 - 2 * m), (W, H))[..., None]
+    base = (a if p < 0.5 else b).astype(np.float32)
+    flou = _cv2.GaussianBlur(base, (0, 0), 40)
+    teinte = flou * 0.16 + np.array([20, 15, 13], np.float32)         # tissu / peau très sombre, flou
+    return np.clip(base * (1 - m) + teinte * m, 0, 255).astype(np.uint8)

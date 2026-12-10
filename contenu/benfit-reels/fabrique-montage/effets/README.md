@@ -101,6 +101,9 @@ Vus dans une capture de modèles CapCut que Bene aime. **À doser** : 1–2 par 
 | Texte écho derrière | `fx_texte_echo(cv, mask, t, mot)` | mot répété en contours derrière Bene |
 | Titre géant dans le décor | `fx_titre_sol(frame, mask, t, mot)` | titre en perspective posé dans la salle (« SMILE ») |
 | Mosaïque inclinée | `fx_mosaique(medias, t)` | mur de vidéos penché qui défile (intro / fin) |
+| Titre gravé sur le mur (réf. « PUSH DAY ») | `fx_titre_mur(cv, t, lignes, y)` | lettres gris clair un peu transparentes qui prennent la lumière du mur, toute la largeur, derrière la personne ; **immobile, arrive sur une coupe** (pas d'animation). Aperçu `apercus/pushday_titre_mur_passage.png` |
+| Passage devant l'objectif (secours) | `tr_passage(a, b, p)` | grande forme sombre floue qui traverse l'écran en 0,3 s, coupe cachée dessous ; whoosh + frottement |
+| Trouver la vraie obstruction | `trouve_obstruction(frames, debut)`, `score_obstruction(f)` | image où une main / un corps bouche l'objectif → y couper (fin du plan A, début du plan B) |
 Écartés (trop « IA ») : particules, contours néon, halos de couleur, éclairage rose.
 
 ## Vus mais pas encore reproduits (à apprendre)
@@ -131,3 +134,14 @@ Vus dans une capture de modèles CapCut que Bene aime. **À doser** : 1–2 par 
 
 ## Ajout du 6 déc. 2026 (Reel #14 Morning Run)
 - `fx_texte_echo(..., color=NAVY)` : nouvelle option de couleur (blanc par défaut). En **marine** sur un ciel gris ou un mur clair, sinon le blanc ne se lit pas.
+
+
+## Ajouts du 10 déc. 2026 — Reel « PUSH DAY » (@babyenyen), envoyé par Bene (« trop stylé »)
+Vu en capture d'écran du fil Instagram (seule la bande centrale 16:9 était visible). Ce qui fait le style :
+1. **Titre gravé sur le mur** derrière la personne (« PUSH DAY »), gris clair, très grand, immobile, déjà là à la coupe → `fx_titre_mur`.
+2. **Transitions « passage devant l'objectif »** : une main, un corps, une machine ou un poids passe collé à la caméra et la coupe
+   se cache dessous (bras → plan suivant, ventre → banc, machine noire → plan large). **À filmer** : à la fin de chaque plan, passer la
+   main / le corps à 10 cm de l'objectif ; au début du plan suivant, partir de l'objectif bouché. Au montage : `trouve_obstruction`.
+   Sans vraie obstruction : `tr_passage` (secours). Démo : `demo_pushday.py`.
+3. Rythme : gros plans très serrés (disque « 5 kg », haltère au sol, main sur la barre) entre les plans larges, reps entières,
+   lumière chaude et sombre de la salle, pas de texte en dehors du titre.

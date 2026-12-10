@@ -43,3 +43,10 @@ Bene veut du **sound design en plus du motion design**. Ce n'est pas de la musiq
 - **Vlog** : ambiances discrètes (rue, réveil, porte, café…) sous les plans qui en manquent, toujours sous la voix ou le son du plan.
 - **Dosage** : bruitages 8–12 dB sous la voix / le son principal, jamais par-dessus une parole, rien de « cartoon » ; le tout reste à -14 LUFS.
 - Outils : `whoosh`, `impact` (`reel-weightlifting/build_weightlifting.py`) ; sons générés en code ou banques libres de droits uniquement.
+
+
+## Style « PUSH DAY » (vu le 10 déc. 2026, adoré : « trop stylé »)
+- Titre de séance **gravé sur le mur derrière lui** (`fx_titre_mur`), immobile, arrive sur une coupe, gris clair.
+- **Transitions par passage devant l'objectif** (main, corps, poids collé à la caméra) à la place des néons sur certaines coupes :
+  à prévoir **au tournage** (bouchon de fin de plan / début du suivant) ; `tr_passage` en secours.
+- Gros plans de matériel (disque, haltère au sol, main qui serre la barre) intercalés entre les plans larges.
