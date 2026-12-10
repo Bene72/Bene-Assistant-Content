@@ -7,6 +7,8 @@ aucun zoom / ralenti / flou. Le raté (« oh sh*t ») et les échanges avec le p
     glissé + whoosh sur les changements de plan, coupe sèche entre deux reps du même plan.
   - 4 motion designs : titre « SNATCH DAY » derrière Bene (placement) · compte-tours RPE sur l'arraché lourd ·
     lignes manga + bulle « OH SH*T ! » sur le raté (ses mots) · contour sticker blanc sur le développé haltères.
+  - v2 (10 déc., 22 h, demande de Bene) : **double / clones en canon** sur le développé haltères (2 copies nettes décalées,
+    0,27 s et 0,53 s de retard, haltères compris grâce à une plaque vide du même plan), swish + clic.
   - Sound design : chaque animation a son son (whoosh titre, régime moteur, impact manga, « snap » sticker), « hit » grave sur
     la réception lourde, sons d'origine ramenés au même niveau, -14 LUFS, pas de musique.
   python build_seance_arrache.py plan | stills T… | (rien) → vidéo        ($SRC, $WORK)
@@ -108,6 +110,21 @@ def one(idx):
     return next(stream(idx, idx + 2))
 
 
+# Double / clones en canon sur le développé haltères (demande du 10 déc., 22 h) : caméra fixe, plaque vide à 113,3 s
+CLONE = (at(8, 96.0), at(8, 98.45))
+CLONE_RETARDS = [(8, -330), (16, 330)]           # (retard en images à 30 i/s, décalage en px)
+_masques = {}
+
+
+def _masque(k, f):
+    if k not in _masques:
+        import segmentation
+        if "plaque" not in _masques:
+            _masques["plaque"] = one(int(round(113.3 * SFPS)))
+        _masques[k] = fx.masque_plaque(f, _masques["plaque"], (240, 150, 840, 1560), person=segmentation.mask(f))
+    return _masques[k]
+
+
 # (temps montage, durée, nom)
 MOTION = [(at(0, 11.05), 2.55, "titre"),
           (at(6, 79.45), 3.70, "compteur"),
@@ -146,8 +163,12 @@ def render(only=None):
             continue
         nxt0 = one(SEG[i + 1][0]) if nk == "glisse" else None
         last = None
+        hist = []
         for k, f in enumerate(stream(a, b)):
             last = f
+            hist.append(f)
+            if i == 8 and CLONE[0] <= (ST[i] + k) / FPS < CLONE[1] and (only is None or any(abs((ST[i] + k) / FPS - x) < 0.5 / FPS for x in only)):
+                f = fx.fx_double(f, _masque(k, f), [(hist[k - r], _masque(k - r, hist[k - r]), dx) for r, dx in CLONE_RETARDS])
             g = ST[i] + k
             T = g / FPS
             if only is not None and not any(abs(T - x) < 0.5 / FPS for x in only):
@@ -227,7 +248,10 @@ def audio():
     put(impact(SR), at(6, 79.85), 0.22)                               # hit grave : réception de l'arraché lourd
     put(impact(SR), t0["manga"], 0.24)                                # manga : impact sec
     put(snap(SR), t0["manga"] + 0.02, 0.10)
-    put(snap(SR), t0["sticker"] + 0.05, 0.14)                         # sticker : « snap »
+    put(snap(SR), t0["sticker"] + 0.05, 0.14)
+    put(whoosh(SR, 0.30, seed=41), CLONE[0] - 0.12, 0.16)                 # double : « swish » à l'apparition
+    put(snap(SR), CLONE[0], 0.10)
+    put(snap(SR), CLONE[1], 0.10)                                          # … et clic quand ils disparaissent                         # sticker : « snap »
     buf = buf[:int(TOTAL / FPS * SR)]
     tmp = os.path.join(WORK, "seance_raw.wav")
     with wave.open(tmp, "w") as w_:

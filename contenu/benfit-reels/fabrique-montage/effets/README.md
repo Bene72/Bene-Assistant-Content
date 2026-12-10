@@ -98,6 +98,7 @@ Vus dans une capture de modèles CapCut que Bene aime. **À doser** : 1–2 par 
 | Fond noir | `fx_fond_noir(frame, mask, p)` | Bene seul, décor éteint (temps fort, intro) |
 | Écho fantôme | `fx_echo(frames, masks)` | traînée des positions précédentes (mouvement rapide) |
 | Clones | `fx_clones(frame, mask, dx)` | Bene dupliqué à gauche et à droite |
+| **Double / clones en canon** (10 déc., demandé) | `fx_double(frame, mask, [(img_retard, masque, dx)…])` + `masque_plaque(frame, plaque, boite, person=…)` | copies NETTES décalées de ±330 px, prises 0,27 s / 0,53 s plus tôt → même mouvement en décalé ; caméra fixe + une **image vide du même plan** (plaque) pour garder haltères / barre ; swish + clic. Exemple : Reel #18, développé haltères |
 | Texte écho derrière | `fx_texte_echo(cv, mask, t, mot)` | mot répété en contours derrière Bene |
 | Titre géant dans le décor | `fx_titre_sol(frame, mask, t, mot)` | titre en perspective posé dans la salle (« SMILE ») |
 | Mosaïque inclinée | `fx_mosaique(medias, t)` | mur de vidéos penché qui défile (intro / fin) |
