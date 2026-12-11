@@ -21,3 +21,4 @@
 - **@theprepdad** : méthode d'analyse « analyser → hypothèse → tester → ajuster » (appliquée dans `suivi-performances.md`).
 
 - **@babyenyen — « PUSH DAY »** (10 déc. 2026) : titre gravé sur le mur derrière elle, transitions par passage devant l'objectif, gros plans de matériel. Effets : `fx_titre_mur`, `tr_passage`, `trouve_obstruction`.
+- **Modèles CapCut @Hạ Nguyễn et @XARN** (11 déc. 2026) : montage « simple et efficace » — salle sombre, plans courts sur le rythme, mots blancs sur fond noir, écran partagé, fondus au noir. Détails : `da/reels-entrainement.md`.

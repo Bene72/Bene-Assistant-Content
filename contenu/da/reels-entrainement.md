@@ -52,3 +52,14 @@ Bene veut du **sound design en plus du motion design**. Ce n'est pas de la musiq
 - Gros plans de matériel (disque, haltère au sol, main qui serre la barre) intercalés entre les plans larges.
 
 - **Double / clones en canon** (demandé le 10 déc. 2026) : 2 copies nettes de lui à gauche et à droite qui font le même mouvement avec un léger retard (`fx_double`). Au tournage : caméra fixe et **2–3 s de plan vide** avant ou après la série (sert de plaque).
+
+
+## Style « simple et efficace » (modèles CapCut, ajouté aux préférences le 11 déc. 2026)
+Réf. : modèles CapCut de @Hạ Nguyễn (18 s) et @XARN (15 s, 8 plans), envoyés en captures d'écran. Bene : « j'aime bien ce genre de montage, simples et efficaces ».
+- **Ambiance sombre, cinéma** : salle peu éclairée, noirs profonds, couleurs désaturées, contre-jours (néons, spots). Étalonnage : baisser les ombres, désaturer un peu, rien de « poussé ».
+- **Plans courts coupés sur le rythme** : 1,3 à 2,5 s par plan, une seule action par plan (un tirage, une curl, une squat), cadrages variés (large, profil, contre-plongée, dos).
+- **Mots sur fond noir entre les plans** (modèle Hạ Nguyễn) : écran noir, un mot à la fois en gros texte blanc (Anton), calé sur la voix ou le son, le dernier mot du groupe avec un léger écho ; ~2 s de texte ↔ ~2 s de plan. Textes : ses propres mots ou une phrase courte à lui, jamais les paroles d'une chanson (droits).
+- **Écran partagé haut / bas** pour l'ouverture (2 plans en même temps), puis plein écran.
+- **Fondu au noir** en entrée et en sortie ; une transition floue au maximum ; le reste en coupes sèches.
+- **Pas de motion design chargé** : pas de cartes, compteurs, stickers, néons dans ce format. Court : 15–20 s.
+- Quand l'utiliser : Reel « ambiance » de séance, teaser, story. Les formats plus riches (néons, compte-tours, manga, clones) restent pour les Reels de séance longs.
