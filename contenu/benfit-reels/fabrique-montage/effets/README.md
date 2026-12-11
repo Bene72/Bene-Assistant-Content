@@ -146,3 +146,11 @@ Vu en capture d'écran du fil Instagram (seule la bande centrale 16:9 était vis
    Sans vraie obstruction : `tr_passage` (secours). Démo : `demo_pushday.py`.
 3. Rythme : gros plans très serrés (disque « 5 kg », haltère au sol, main sur la barre) entre les plans larges, reps entières,
    lumière chaude et sombre de la salle, pas de texte en dehors du titre.
+
+
+## Floutage des têtes des inconnus (11 déc. 2026, demandé par Bene)
+`floutage.py` → `FloutageTetes(garde_hauteur=0.33, garder=[zones]).appliquer(images_du_plan)`.
+- Personnes : YOLOX (opencv_zoo) sur l'image entière + 2 tuiles carrées (petits au fond) ; visages : YuNet pour placer le flou pile sur la tête.
+- Restent nets : le plus grand (Bene), les grandes silhouettes, et les zones `garder` (ex. le pote assis derrière). Près des bras / haltères du sujet, on ne floute que s'il y a un vrai visage.
+- Modèles téléchargés une fois dans `~/.cache/benfit/` (depuis media.githubusercontent.com ; raw.githubusercontent ne donne que le pointeur LFS).
+- Coût : ≈ 1 s par image analysée (1 sur 3) → ~4 min pour 20 s de plans. Vérifier sur une planche : une tête peut échapper si elle est cachée à moitié.
