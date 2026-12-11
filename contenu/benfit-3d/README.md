@@ -31,6 +31,10 @@ Inspiré d'un Reel d'exercices en 3D (athlète « statue » clair, spot au-dessu
   `python3 scripts/rig3.py move=boxjump|wallball|arrache out=work/v3/<mouvement>/f_ [frames=15-112]`
   puis `bash scripts/compose_test.sh work/v3/<mouvement> sortie.mp4 [première image]`.
 - Test rapide : `res=400 samples=4 blur=0`.
+- **Haltérophilie sans vidéo** (`scripts/haltero.py`) : tall_snatch, snatch_balance, muscle_snatch, hang_power_snatch,
+  muscle_clean, hang_power_clean, push_jerk, split_jerk, clean_and_jerk. La barre est accrochée au corps (sol, bras tendus,
+  poitrine, rack, trapèzes, au-dessus de la tête) et passe de l'un à l'autre en fondu : elle reste toujours à portée de mains.
+  Tout rendre (reprend après une coupure) : `bash scripts/run_all.sh`.
 
 ## Fabrication, étape par étape (v2)
 
