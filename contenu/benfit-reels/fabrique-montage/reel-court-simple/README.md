@@ -1,0 +1,6 @@
+# Reel court « simple et efficace » — Training en 18 s (11 déc. 2026)
+
+Version courte de la séance du 10 déc. (Reel #18) dans le style des modèles CapCut aimés par Bene (@Hạ Nguyễn, @XARN).
+Écran partagé (2 arrachés) → « ONE / MORE / REP » → 4 plans courts → « EVERY / SINGLE / DAY » → tirages du pote → le raté (entrée floue) → squat bras tendus, fondu au noir.
+Grille de 0,5 s (son tendance ≈ 120 BPM ajouté par Bene), étalonnage salle sombre (`cinema()`), sons du rush à -20 LUFS + « tic » sur chaque mot.
+`python build_court.py` (~1 min 20). Pour un autre rush : changer `PLAN` et les mots (ses mots, pas des paroles de chanson).
