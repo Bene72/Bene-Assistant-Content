@@ -145,7 +145,7 @@ if MOVE == "arrache":
                 G = B + X * REST[side]["s"] * GRIP_HW
                 sh[side] = shoulder(side, Xt, a, G); arms[side] = arm(side, sh[side][1], G)
             res = dict(ft=ft, p=p.copy(), Xp=Xt, Xs=Xt, Xc=Xt, ac=a, B=B, arms=arms, sh=sh, on_floor=on_floor,
-                       b=SIG["head"][i], curl=1.0)
+                       b=SIG["head"][i], curl=1.6)
             moved = False
             dfc = max(arms[s]["deficit"] for s in "lr")
             if dfc > 1e-4 and p_fixed is None:
@@ -259,7 +259,12 @@ _ao.inputs["Color"].default_value = (0.42, 0.42, 0.43, 1); _mx = _n.new("ShaderN
 _mx.inputs["Factor"].default_value = 0.85; _mx.inputs[6].default_value = (0.42, 0.42, 0.43, 1)
 SKIN.node_tree.links.new(_ao.outputs["AO"], _mx.inputs[7])
 if args.get("ao","1") == "1": SKIN.node_tree.links.new(_mx.outputs[2], _n["Principled BSDF"].inputs["Base Color"])
-SHORT = mat("short", BLUE, 0.72, sheen=0.35)
+SHORT = mat("short", (0.8, 0.02, 0.02, 1) if args.get("dbgred") else BLUE, 0.72, sheen=0.35)
+# le short ne renvoie presque pas de lumière bleue sur la peau (sinon ventre bleuté en squat)
+_t = SHORT.node_tree; _out = _t.nodes["Material Output"]; _pb = _t.nodes["Principled BSDF"]
+_lp = _t.nodes.new("ShaderNodeLightPath"); _df = _t.nodes.new("ShaderNodeBsdfDiffuse"); _df.inputs["Color"].default_value = (0.03, 0.035, 0.05, 1)
+_ms = _t.nodes.new("ShaderNodeMixShader"); _t.links.new(_lp.outputs["Is Diffuse Ray"], _ms.inputs[0])
+_t.links.new(_pb.outputs[0], _ms.inputs[1]); _t.links.new(_df.outputs[0], _ms.inputs[2]); _t.links.new(_ms.outputs[0], _out.inputs["Surface"])
 WHITE = mat("white", (0.82, 0.82, 0.84, 1), 0.5); SOLE = mat("sole", BLUE, 0.55)
 BELT = WHITE if MOVE == "arrache" else SHORT
 STEEL = mat("steel", (0.75, 0.76, 0.78, 1), 0.22, metal=1.0)
@@ -342,6 +347,24 @@ bpy.ops.object.mode_set(mode="OBJECT")
 bpy.ops.object.select_all(action="DESELECT"); body.select_set(True); rig.select_set(True)
 bpy.context.view_layer.objects.active = rig
 bpy.ops.object.parent_set(type="ARMATURE_AUTO")
+# bassin : le haut du short suit le bassin, pas les cuisses (sinon il remonte sur le ventre en squat profond)
+_vg = {g.name: g for g in body.vertex_groups}
+for v in body.data.vertices:
+    z = v.co.z
+    if z < 0.84 or abs(v.co.x) > 0.24: continue
+    keep = 1.0 - smoothstep(0.86, 0.99, z)
+    moved = 0.0
+    for gg in list(v.groups):
+        nm = body.vertex_groups[gg.group].name
+        if nm.startswith("thigh_"):
+            nw = gg.weight * keep; moved += gg.weight - nw; _vg[nm].add([v.index], nw, "REPLACE")
+    if moved > 0: _vg["hips"].add([v.index], moved, "ADD")
+if args.get("debug"):
+    cnt = {g.name: 0 for g in body.vertex_groups}
+    for v in body.data.vertices:
+        for gg in v.groups:
+            if gg.weight > 0.3: cnt[body.vertex_groups[gg.group].name] += 1
+    print("GROUPS", cnt); sys.exit(0)
 # l'armature doit passer avant le gonflement du short
 body.modifiers.move(body.modifiers.find("Armature"), 0)
 sub = body.modifiers.new("sub", "SUBSURF"); sub.levels = 1; sub.render_levels = int(args.get("subd","2"))
@@ -380,6 +403,7 @@ if MOVE == "arrache":
         acc = 0.0
         for i, (w, r, m) in enumerate([(0.065, PLATE_R, PLATE_B), (0.045, PLATE_R, PLATE_W), (0.03, 0.17, PLATE_B)]):
             p = cyl(f"plate{sgn}_{i}", m, r, w, 64, sgn * (0.82 + acc + w / 2)); p.data.transform(RY); p.parent = bar; acc += w
+            p.visible_diffuse = args.get("pd", "0") == "1"; p.visible_glossy = args.get("pg", "1") == "1"
             hub = cyl(f"hub{sgn}_{i}", STEEL, 0.05, w + 0.004, 32, sgn * (0.82 + acc - w / 2)); hub.data.transform(RY); hub.parent = bar
         sl = cyl(f"sleeve{sgn}", STEEL, 0.025, 0.42, 24, sgn * 0.88); sl.data.transform(RY); sl.parent = bar
         c = cyl(f"collar{sgn}", STEEL, 0.04, 0.04, 24, sgn * 0.79); c.data.transform(RY); c.parent = bar
@@ -426,7 +450,7 @@ for i, s in enumerate(SOL):
         Xh = ar["Xh"]; key_pb(f"hand_{side}", Xh, fr)
         Xf = Xh
         for j in range(3):
-            Xf = Xf @ rot_about(r["k"][j], r["third0"], CURL[j] * s["curl"]); key_pb(f"f{j + 1}_{side}", Xf, fr)
+            Xf = Xf @ rot_about(r["k"][j], r["third0"], CURL[j] * s["curl"] * float(args.get("curlmul", "1"))); key_pb(f"f{j + 1}_{side}", Xf, fr)
         Hj = Xp @ r["H0"]; A = s["ft"][side]["A"]; v = A - Hj; d = min(v.length, (L1 + L2) * 0.9995); n = v.normalized()
         pole = s["ft"][side]["fwd"].copy(); pole = (pole - n * pole.dot(n)).normalized()
         aa = (L1 * L1 - L2 * L2 + d * d) / (2 * d); h = math.sqrt(max(L1 * L1 - aa * aa, 0)); K = Hj + n * aa + pole * h
@@ -467,6 +491,8 @@ cam_d = bpy.data.cameras.new("cam"); cam_d.lens = LENS
 cam = link(bpy.data.objects.new("cam", cam_d)); sc.camera = cam
 tgt = Vector((0, ctr.y, TZ))
 cam.location = (-DIST * math.cos(az), -DIST * math.sin(az) + ctr.y, float(args.get("cz", "0.95")))
+if "tgt" in args:   # gros plan de contrôle
+    tgt = Vector(map(float, args["tgt"].split(","))); cam.location = Vector(map(float, args["camloc"].split(","))); cam_d.lens = float(args.get("lens", "85"))
 cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = (tgt - cam.location).to_track_quat("-Z", "Y")
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 1; sc.cycles.transmission_bounces = 0

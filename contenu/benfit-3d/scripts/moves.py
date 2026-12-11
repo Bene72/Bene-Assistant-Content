@@ -33,7 +33,7 @@ def boxjump(n=64):
     for i in range(n):
         frames.append(dict(hz=T["hz"][i], hy=T["hy"][i], a=T["a"][i], d=T["d"][i], b=T["head"][i],
                            arm=T["arm"][i], elb=T["elb"][i], fy=T["fy"][i], fz=T["fz"][i], heel=T["heel"][i],
-                           w=T["w"][i], to=np.radians(10), hands="free", curl=.85))
+                           w=T["w"][i], to=np.radians(10), hands="free", curl=.6))
     return frames
 
 
