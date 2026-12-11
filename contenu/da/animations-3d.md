@@ -12,7 +12,7 @@ Fabrique et exemple de référence : [`contenu/benfit-3d/`](../benfit-3d/) (`exe
 ## v3 en test (11 déc. 2026)
 Bene trouvait le mannequin et la fluidité d'un Reel concurrent meilleurs (athlète « statue » clair, IA vidéo probable).
 Test v3 : corps musclé clair torse nu, short bleu vif, spot au-dessus, fond noir, sol réfléchissant, flou de mouvement,
-buste articulé. Tests livrés : box jump, wall ball, arraché. **En attente de son avis** avant de remplacer le style v2.
+buste articulé. Tests livrés : box jump, wall ball, arraché. **Validé par Bene le 11 déc. (« J'aime beaucoup ») : la v3 devient le style de référence** (`scripts/rig3.py`), la v2 est archivée.
 Pour égaler le réalisme d'une IA vidéo : notre rendu peut servir de guide de mouvement dans un outil payant (Runway, Kling…), côté Bene.
 
 ## Prochains mouvements envisagés

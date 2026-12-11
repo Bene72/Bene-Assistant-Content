@@ -38,7 +38,7 @@
 | Carrousel | `contenu/da/carrousels-storytelling.md` ou `carrousels-briefing.md`, `publications-instagram.md` | export **carré 1080×1080, PNG légers, pas de 2x** |
 | Reel « effets gestes » (carrousel au doigt, claquement, mur au clap, tornade multivers) — **format adoré** | `contenu/da/reels-effets-gestes.md` (style, tournage, idées), `fabrique-montage/reel-canape/README.md` | `reel-canape/build_canape.py` (flux optique + son, détourage rembg) |
 | Effets à apprendre (il envoie des Reels d'autres créateurs) ; lot « modèles CapCut » (zoom flou, RVB, éclats, cadres, fond noir, écho, clones, texte écho, titre dans le décor, mosaïque) | `fabrique-montage/effets/README.md` | `effets/effets.py` ; but = enregistrer le savoir-faire, pas livrer une vidéo |
-| Clip 3D d'athlète | `contenu/da/animations-3d.md` | `contenu/benfit-3d/` (référence : arraché v2) |
+| Clip 3D d'athlète | `contenu/da/animations-3d.md` | `contenu/benfit-3d/` (référence : **v3** validée le 11 déc., `rig3.py` : mannequin musclé clair, short bleu vif, spot, sol miroir ; exemples dans `exemples/v3/`) |
 | Plan de contenu / audit profil / analyse concurrents | `contenu/methodes-claude/*.md` | skills du même nom |
 | Suivi des Reels (stats, hypothèses) | `contenu/benfit-reels/suivi-performances.md` | ajouter une fiche à chaque Reel livré |
 | Logos (BEN&FIT, Apocalypse) / intro logo animée | `contenu/logos/README.md` | `fabrique-montage/logo-anim/logo_anim.py` (5 s style clip de rap, sorties .mov transparent / .webm / fond vert) |
