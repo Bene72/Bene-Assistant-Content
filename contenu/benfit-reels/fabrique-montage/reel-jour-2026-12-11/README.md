@@ -1,0 +1,7 @@
+# Reel #19 — séance du 11 déc. 2026 (19,5 s)
+Rush : `VID_20261211_063226_117_bsl.mp4` (1 min 45, 60 i/s, envoyé dans le chat) : squat lourd au rack, SkiErg, arraché haltère, toes-to-bar, il marche vers la caméra.
+Style « simple et efficace » (`reel-court-simple/`) + motion design demandé par Bene (« stylé comme ceux que je t'ai fait voir ») :
+écran partagé squat / SkiErg → « NO DAYS OFF » → squat avec **TRAINING gravé sur le mur** puis **compte-tours RPE 9/10** → SkiErg →
+**passage devant l'objectif** → arraché haltère → « KEEP GOING » → **néon orange** → toes-to-bar → il marche vers la caméra avec
+**BEN&FIT vertical lumineux** (réf. zain_en5), fondu au noir. Bruitages sur chaque effet ; têtes des inconnus floutées.
+`python build_jour.py` (~4 min). Pour une autre séance : copier ce dossier et changer `PLAN` + `habille()`.
