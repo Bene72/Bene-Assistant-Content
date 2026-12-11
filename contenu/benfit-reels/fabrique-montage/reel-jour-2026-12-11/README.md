@@ -7,3 +7,4 @@ Style « simple et efficace » (`reel-court-simple/`) + motion design demandé p
 `python build_jour.py` (~4 min). Pour une autre séance : copier ce dossier et changer `PLAN` + `habille()`.
 
 - **v2 (11 déc., 16 h)** : 20,5 s. Toes-to-bar +1 s (3 reps) avec contour sticker + numéro de rep « 1 / 2 / 3 » au sommet de chaque rep (clic + impact) ; **clones en canon** sur l'arraché haltère (plaque vide reconstituée à partir de plusieurs images, `plaque_db()`), swish à l'apparition.
+- **v3 (11 déc., 16 h 40)** : numéros de rep retirés sur les toes-to-bar (Bene : « enlève le décompte et ce sera parfait ») ; le contour sticker reste. **Version validée.**

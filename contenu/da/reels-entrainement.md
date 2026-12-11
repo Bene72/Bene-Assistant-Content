@@ -66,3 +66,5 @@ Réf. : modèles CapCut de @Hạ Nguyễn (18 s) et @XARN (15 s, 8 plans), envoy
 - Quand l'utiliser : Reel « ambiance » de séance, teaser, story. Les formats plus riches (néons, compte-tours, manga, clones) restent pour les Reels de séance longs.
 
 - **Têtes des inconnus floutées** (demandé le 11 déc. 2026) : sur les plans de salle où des gens passent au fond, flouter leur tête (`effets/floutage.py`) ; Bene et ses partenaires restent nets.
+
+- Pas de **numéros de rep / décompte** à l'écran sur ses Reels de séance (retiré à sa demande le 11 déc. 2026) ; le contour sticker au sommet de la rep, oui.
