@@ -204,8 +204,8 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
 
-### #18 bis — Training, version courte 18 s (« simple et efficace »)
+### #18 bis — Training, version courte 22 s (« simple et efficace »)
 - **Date de publication** : à compléter (prêt le 11 déc. 2026)
-- **Format** : 18 s, style modèles CapCut (salle sombre, plans courts sur le rythme, mots sur fond noir, écran partagé, fondus au noir), sans motion design.
+- **Format** : 22 s (v2 : + développé debout et élévations latérales), style modèles CapCut (salle sombre, plans courts sur le rythme, mots sur fond noir, écran partagé, fondus au noir), sans motion design.
 - **Hypothèse testée** : *un Reel court et sobre calé sur un son tendance est plus regardé jusqu'au bout (rejoué) que la version longue de 73 s.*
 - **J+2** : à compléter · **J+7** : à compléter

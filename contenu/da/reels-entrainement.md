@@ -62,4 +62,5 @@ Réf. : modèles CapCut de @Hạ Nguyễn (18 s) et @XARN (15 s, 8 plans), envoy
 - **Écran partagé haut / bas** pour l'ouverture (2 plans en même temps), puis plein écran.
 - **Fondu au noir** en entrée et en sortie ; une transition floue au maximum ; le reste en coupes sèches.
 - **Pas de motion design chargé** : pas de cartes, compteurs, stickers, néons dans ce format. Court : 15–20 s.
+- **Préféré par Bene** (11 déc. : « je préfère carrément ce style de production ») : le proposer en premier pour les Reels de séance ; 20–25 s, chaque exercice clé avec 2–3 reps entières (3–4 s), pas que de l'haltéro.
 - Quand l'utiliser : Reel « ambiance » de séance, teaser, story. Les formats plus riches (néons, compte-tours, manga, clones) restent pour les Reels de séance longs.
