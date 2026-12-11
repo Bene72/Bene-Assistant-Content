@@ -21,14 +21,14 @@ W, H, FPS = 1080, 1920, 30
 # (type, durée s, contenu) — grille de 0,5 s
 PLAN = [("split", 2.5, (13.25, 78.70)),        # arraché (haut) + arraché lourd (bas)
         ("mots", 1.5, ["ONE", "MORE", "REP"]),
-        ("clip", 2.0, 54.90),                   # arraché, 2e angle
-        ("clip", 1.5, 96.40),                   # développé haltères
-        ("clip", 1.5, 116.00),                  # élévations latérales
-        ("clip", 1.5, 158.80),                  # curls du pote
+        ("clip", 4.0, 96.30),                   # développé debout haltères, 3 reps (v2 : demandé par Bene)
+        ("clip", 4.0, 115.80),                  # élévations latérales, 3 reps (v2)
         ("mots", 1.5, ["EVERY", "SINGLE", "DAY"]),
+        ("clip", 2.0, 158.80),                  # curls du pote
         ("clip", 2.0, 37.40),                   # tirages du pote
         ("clip", 2.0, 91.90, "flou"),           # le raté (entrée en flou)
-        ("clip", 2.0, 23.90)]                   # squat bras tendus, fondu au noir
+        ("clip", 2.5, 23.90)]                   # squat bras tendus, fondu au noir
+# v2 (11 déc.) : 22 s ; un arraché retiré (2e angle) pour laisser la place au développé et aux élévations
 
 
 def lire(t0, dur, h=H, crop=None):
