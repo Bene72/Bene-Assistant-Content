@@ -13,3 +13,4 @@ Sert à voir ce qui marche et à ne pas refaire une erreur. Les règles durables
 - déc. 2026 · Miniature · Étiquette en japonais refusée (« cliché raciste ») : pas d'écriture japonaise ni de clichés culturels.
 
 - 2026-12-11 · Reels : version courte 18 s « simple et efficace » de la séance Training (`reel-court-simple/`). Stories : nouveau format « avant / après néon binaire » (réf. @zain_en5, adoré) → `story-avant-apres/`, fiche `da/stories.md`.
+- 2026-12-11 · Motion / 3D · Fabrique 3D v3 en test (réf. Reel d'exercices 3D de tufayel_24) : mannequin musclé clair, spot, sol réfléchissant, flou de mouvement, buste articulé ; tests box jump, wall ball, arraché (`benfit-3d/scripts/rig3.py`). Avis de Bene attendu.
