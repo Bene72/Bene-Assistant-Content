@@ -34,7 +34,7 @@ PLAN = [("split", 2.5, (27.20, 41.00), None),      # squat lourd (haut) + SkiErg
         ("clip", 2.5, 46.00, None),                # SkiErg
         ("clip", 3.0, 75.20, "passage"),           # arraché haltère — v2 : clones en canon
         ("mots", 1.5, ["KEEP", "GOING"], None),
-        ("clip", 4.0, 95.10, "neon"),              # toes-to-bar, 3 reps (v2 : +1 s) — sticker + compteur de reps
+        ("clip", 4.0, 95.10, "neon"),              # toes-to-bar, 3 reps (v2 : +1 s) — contour sticker au sommet de chaque rep
         ("clip", 2.5, 101.30, None)]               # il marche vers la caméra + BEN&FIT vertical, fondu au noir
 TR = 9                                             # 0,3 s de transition
 
@@ -108,8 +108,7 @@ def habille(i, k, f):
             if 0 <= t - pic <= 0.55:
                 cv = fx.Canvas(f)
                 fx.fx_decoupe(cv, t - pic, dur=0.55, note="", doodles=False, dim=0.30)
-                f = cv.out()
-                return compteur_rep(f, r + 1, t - pic)
+                return cv.out()                      # v3 : plus de numéro de rep (Bene : « enlève le décompte »)
         return f
     if i == 7:
         return vertical(f, t, PLAN[7][1])
