@@ -9,5 +9,11 @@ Fabrique et exemple de référence : [`contenu/benfit-3d/`](../benfit-3d/) (`exe
 - **Décor** : plateforme d'haltéro bois/caoutchouc avec **liseré bleu lumineux**, studio sombre, caméra fixe de trois quarts.
 - **Format** : 9:16, ~12 s, à mettre en boucle = mouvement à vitesse réelle **sans texte** (pour couper au montage), puis **ralenti annoté** : titre « ARRACHÉ / au ralenti », phases numérotées en bloc bleu marine + consigne technique, police Coda.
 
+## v3 en test (11 déc. 2026)
+Bene trouvait le mannequin et la fluidité d'un Reel concurrent meilleurs (athlète « statue » clair, IA vidéo probable).
+Test v3 : corps musclé clair torse nu, short bleu vif, spot au-dessus, fond noir, sol réfléchissant, flou de mouvement,
+buste articulé. Tests livrés : box jump, wall ball, arraché. **En attente de son avis** avant de remplacer le style v2.
+Pour égaler le réalisme d'une IA vidéo : notre rendu peut servir de guide de mouvement dans un outil payant (Runway, Kling…), côté Bene.
+
 ## Prochains mouvements envisagés
 Épaulé-jeté.

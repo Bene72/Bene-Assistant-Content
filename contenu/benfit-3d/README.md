@@ -17,7 +17,22 @@ Toute nouvelle animation doit être au moins à ce niveau.
   2. le même mouvement au ralenti (×2) avec arrêts sur image, titre en haut,
      phases numérotées dans un bloc bleu marine et une consigne technique en dessous (police Coda).
 
-## Fabrication, étape par étape
+## v3 (test du 11 déc. 2026) : mannequin sculpté + fluidité
+Inspiré d'un Reel d'exercices en 3D (athlète « statue » clair, spot au-dessus, fond noir).
+- **Corps** : MakeHuman musclé (cibles CC0 : musculature max, V du dos, pectoraux, bras, jambes), torse nu,
+  peau gris clair satinée + occlusion dans les creux pour faire ressortir les muscles.
+- **Tenue** : short bleu vif `#2E6BFF` (seule couleur d'accent), chaussures blanches semelle bleue ; disques bleu vif / blancs.
+- **Décor** : fond noir, tache de lumière douce derrière, sol noir brillant qui reflète, spot unique au-dessus + 2 contre-jours.
+  Plus de liseré lumineux ni de plateforme bois.
+- **Fluidité** : lissage plus fort des signaux (sauf la barre), buste en 3 segments (bassin / lombaires / poitrine),
+  flou de mouvement, ralenti avec images intermédiaires calculées.
+- **Mouvements sans vidéo** : `scripts/moves.py` (box jump, wall ball) = images-clés interpolées sans à-coups.
+- Commandes (environ 30 s par image) :
+  `python3 scripts/rig3.py move=boxjump|wallball|arrache out=work/v3/<mouvement>/f_ [frames=15-112]`
+  puis `bash scripts/compose_test.sh work/v3/<mouvement> sortie.mp4 [première image]`.
+- Test rapide : `res=400 samples=4 blur=0`.
+
+## Fabrication, étape par étape (v2)
 
 1. `bash contenu/benfit-3d/setup.sh` — installe tout et prépare le corps 3D.
 2. Vidéo source : un seul mouvement, une seule personne, entière dans le cadre, caméra fixe.
