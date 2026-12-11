@@ -1,4 +1,5 @@
-"""Reel du 11 déc. 2026 (VID_20261211_063226_117_bsl.mp4, 1 min 45) — 19,5 s, style « simple et efficace »
+"""Reel du 11 déc. 2026 — v2 : T2B +1 s avec sticker + numéro de rep, clones en canon sur l'arraché haltère.
+ (VID_20261211_063226_117_bsl.mp4, 1 min 45) — 19,5 s, style « simple et efficace »
 + motion design et transitions des références aimées (demande de Bene : « motions design, effets de transitions, stylé
 comme ceux que je t'ai fait voir »).
 Base : `reel-court-simple/build_court.py` (salle sombre, mots sur fond noir, écran partagé, fondus, têtes floutées).
@@ -31,9 +32,9 @@ PLAN = [("split", 2.5, (27.20, 41.00), None),      # squat lourd (haut) + SkiErg
         ("mots", 1.5, ["NO", "DAYS", "OFF"], None),
         ("clip", 3.0, 22.80, None),                # squat : titre sur le mur puis compte-tours
         ("clip", 2.5, 46.00, None),                # SkiErg
-        ("clip", 3.0, 75.20, "passage"),           # arraché haltère
+        ("clip", 3.0, 75.20, "passage"),           # arraché haltère — v2 : clones en canon
         ("mots", 1.5, ["KEEP", "GOING"], None),
-        ("clip", 3.0, 94.80, "neon"),              # toes-to-bar
+        ("clip", 4.0, 95.10, "neon"),              # toes-to-bar, 3 reps (v2 : +1 s) — sticker + compteur de reps
         ("clip", 2.5, 101.30, None)]               # il marche vers la caméra + BEN&FIT vertical, fondu au noir
 TR = 9                                             # 0,3 s de transition
 
@@ -102,9 +103,52 @@ def habille(i, k, f):
         cv = fx.Canvas(f)
         fx.fx_compteur(cv, t - 1.4, valeur=9, affiche="9/10", label="RPE", dur=1.6, cx=250, cy=1330, R=200)
         return cv.out()
+    if i == 6:                                      # toes-to-bar : sticker + numéro de rep au sommet de chaque rep
+        for r, pic in enumerate(PICS_T2B):
+            if 0 <= t - pic <= 0.55:
+                cv = fx.Canvas(f)
+                fx.fx_decoupe(cv, t - pic, dur=0.55, note="", doodles=False, dim=0.30)
+                f = cv.out()
+                return compteur_rep(f, r + 1, t - pic)
+        return f
     if i == 7:
         return vertical(f, t, PLAN[7][1])
     return f
+
+
+PICS_T2B = [0.28, 2.02, 3.45]                       # sommets des reps (95,4 / 97,1 / 98,6 s), sticker 0,55 s
+
+
+def compteur_rep(f, n, t):
+    """Numéro de la rep en grand (Anton blanc, contour marine), à droite de lui, arrive en 0,08 s."""
+    im = Image.fromarray(f)
+    d = ImageDraw.Draw(im)
+    ft = ImageFont.truetype(bc.FONT, int(330 * min(1.0, 0.85 + t / 0.5)))
+    txt = f"{n}"
+    w_ = d.textlength(txt, font=ft)
+    d.text((W - 170 - w_ / 2, 760), txt, font=ft, fill=(255, 255, 255), stroke_width=10, stroke_fill=(10, 32, 107))
+    return np.asarray(im)
+
+
+# ---------- clones en canon sur l'arraché haltère (v2) ----------
+CLONE_RETARDS = [(8, -330), (16, 330)]            # (retard en images, décalage px)
+
+
+def plaque_db():
+    """Image vide du plan haltères : pour chaque pixel, la 1re image où Bene n'y est pas (il entre par la droite)."""
+    import segmentation
+    import cv2
+    plaque, reste = None, None
+    for t in (73.0, 71.5, 72.0, 72.5, 76.5, 79.5):
+        f = bc._lire(t, 0.04)[0]
+        m = cv2.dilate((segmentation.mask(f) > 0.3).astype(np.uint8), np.ones((41, 41), np.uint8)).astype(bool)
+        if plaque is None:
+            plaque, reste = f.copy(), m
+        else:
+            prend = reste & ~m
+            plaque[prend] = f[prend]
+            reste &= m
+    return plaque
 
 
 def plan_frames(i):
@@ -126,6 +170,8 @@ def plan_frames(i):
                 f = (f * (k / 12)).astype(np.uint8)
             out.append(f)
         return out
+    if i == 4:
+        return clones_db(p, n)
     c = bc.lire(p[2], dur)
     out = []
     for k in range(n):
@@ -134,6 +180,27 @@ def plan_frames(i):
         if i == len(PLAN) - 1 and k >= n - 18:
             f = (f * ((n - k) / 18)).astype(np.uint8)
         out.append(f)
+    return out
+
+
+def clones_db(p, n):
+    import segmentation
+    avance = max(r for r, _ in CLONE_RETARDS)
+    c = bc.lire(p[2] - avance / FPS, p[1] + avance / FPS)
+    plaque = plaque_db()
+    cache = {}
+
+    def m(j):
+        if j not in cache:
+            cache[j] = fx.masque_plaque(c[j], plaque, None, person=segmentation.mask(c[j]))
+        return cache[j]
+    out = []
+    for k in range(n):
+        j = min(k + avance, len(c) - 1)
+        f = c[j]
+        if k >= 6:                                       # les clones arrivent juste après le passage
+            f = fx.fx_double(f, m(j), [(c[j - r], m(j - r), dx) for r, dx in CLONE_RETARDS])
+        out.append(bc.cinema(f))
     return out
 
 
@@ -217,6 +284,10 @@ def audio():
     put(impact(SR), ST[2], 0.15)                       # titre sur le mur : « thump » sur la coupe
     put(clic(SR), ST[2] + 1.4, 0.25)                   # compte-tours
     put(moteur(SR), ST[2] + 1.45, 0.10)
+    put(whoosh(SR, 0.3, seed=12), ST[4] + 6 / FPS - 0.12, 0.15)   # clones : swish à l'apparition
+    for pic in PICS_T2B:                               # toes-to-bar : clic + impact léger à chaque sommet
+        put(clic(SR), ST[6] + pic, 0.3)
+        put(impact(SR), ST[6] + pic, 0.08)
     put(clic(SR), ST[7], 0.3)                          # BEN&FIT vertical
     put(whoosh(SR, 0.3, seed=9), ST[7] - 0.1, 0.12)
     buf = buf[:int(TOTAL * SR)]
