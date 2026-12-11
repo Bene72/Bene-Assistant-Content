@@ -55,6 +55,7 @@
 - **Couleurs** : style « naturel » (étalonnage léger) par défaut ; s'il dit « ne touche pas à la colorimétrie » → couleurs d'origine, aucun grain. Toujours lire/écrire en **BT.709** (`in_color_matrix=bt709` / `out_color_matrix=bt709` + tags), sinon ffmpeg décale les teintes.
 - **Sous-titres** : Coda blanc, bords bleus, mots-clés dans un bloc bleu `#2E6BFF` ; ligne ≤ 920 px (réduire la police sinon) ; jamais sur le visage.
 - **Son** : voix légèrement nettoyée, **une seule chaîne** (jamais voix nettoyée + voix d'origine mélangées = écho métallique). Il veut la voix **« moins isolée »** : réglage validé le 21 nov. = coupe-bas 65 Hz, `afftdn nr=6.4`, présence +1,2 dB, compresseur 2:1. **-14 LUFS** mesuré sur la voix ; mono → stéréo à **-3 dB** (sinon +3 LU). Pas de musique ; le son des plans de salle contient souvent la musique de la salle → le couper ou le baisser.
+- **Inconnus au fond** : flouter leur tête (`effets/floutage.py`, demandé le 11 déc.) ; Bene et ses partenaires restent nets.
 - **Export** : 1080×1920, 30 i/s, H.264 CRF 12 preset slow, AAC 320k, qualité max. Si trop lourd pour l'envoi : 2 fichiers séparés en haute qualité (pas de réencodage pour réduire).
 - **Vérifier** : planches d'images (cadrage, sous-titres), retranscrire l'audio monté (mot coupé ?), mesurer les LUFS. Dire qu'on ne peut pas écouter.
 - **Livrer** : vidéo + miniature + caption (accroche, points, question de fin) + **5 hashtags** ; fiche dans `suivi-performances.md` ; script dans `fabrique-montage/reel-<sujet>/` via PR fusionnée.

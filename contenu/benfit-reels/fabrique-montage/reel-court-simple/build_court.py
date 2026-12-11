@@ -12,6 +12,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "reel-weightlifting"))
 from build_weightlifting import whoosh  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "effets"))
+from floutage import FloutageTetes  # noqa: E402
+
+# têtes des inconnus au fond floutées (v3, 11 déc.) ; le partenaire assis derrière aux élévations reste net
+FLOU = FloutageTetes(garde_hauteur=0.33)
+GARDER = {115.80: [(100, 900, 450, 1700)]}       # zone du partenaire assis (élévations latérales), par plan
 
 SRC = os.environ.get("SRC", "/home/claude/reel/src.mp4")
 WORK = os.environ.get("WORK", "/home/claude/reel/court")
@@ -32,6 +38,16 @@ PLAN = [("split", 2.5, (13.25, 78.70)),        # arraché (haut) + arraché lour
 
 
 def lire(t0, dur, h=H, crop=None):
+    """Plan lu en pleine image, têtes des inconnus floutées, puis recadré si besoin (écran partagé)."""
+    fr = _lire(t0, dur)
+    FLOU.garder = GARDER.get(t0, [])
+    fr = FLOU.appliquer(list(fr))
+    if crop is not None:
+        fr = [f[crop:crop + h] for f in fr]
+    return fr
+
+
+def _lire(t0, dur, h=H, crop=None):
     vf = f"fps={FPS},scale={W}:{H}:in_color_matrix=bt709"
     if crop:
         vf += f",crop={W}:{h}:0:{crop}"
