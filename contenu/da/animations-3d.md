@@ -17,3 +17,6 @@ Pour égaler le réalisme d'une IA vidéo : notre rendu peut servir de guide de 
 
 ## Prochains mouvements envisagés
 Épaulé-jeté.
+
+## Bibliothèque haltéro v3 (12 déc. 2026)
+Tall snatch, snatch balance, muscle snatch, hang power snatch, muscle clean, hang power clean, push jerk, split jerk, épaulé-jeté : clips dans `contenu/benfit-3d/exemples/haltero/` (construits image par image, sans vidéo source).
