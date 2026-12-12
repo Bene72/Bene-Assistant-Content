@@ -243,7 +243,7 @@ else:
         yh = min(Sm.y - 0.02, Hm.y - 0.13); hang = Vector((0, yh, Sm.z - vert(yh - Sm.y, 0.975)))
         yo = (Am.y - 0.06) * 0.6 + (Sm.y + 0.03) * 0.4; yo = max(Sm.y - 0.12, min(Sm.y + 0.12, yo))
         over = Vector((0, yo, Sm.z + vert(yo - Sm.y, 0.975)))
-        return dict(floor=Vector((0, Am.y - 0.07, PLATE_R)), hang=hang, hp=Xc @ Vector((0, -0.21, 1.30)),
+        return dict(floor=Vector((0, Am.y - 0.07, PLATE_R)), hang=hang, hp=Xc @ Vector((0, -0.21, 1.30)), chp=Xc @ Vector((0, -0.20, 1.10)),
                     rack=Xc @ Vector((0, -0.16, 1.44)), back=Xc @ Vector((0, 0.09, 1.50)), over=over)
 
     def solve_b(i):
@@ -260,11 +260,11 @@ else:
                     p.z -= (Hj.z - A.z) - math.sqrt(lm * lm - hxy * hxy); moved = True
             AN = bar_anchors(f, Xp, Xc, Am)
             B = sum((AN[k] * w for k, w in W.items()), Vector()); B.z = max(B.z, PLATE_R)
-            ac = a - d; kr = W["rack"]; kb = W["back"]
+            ac = a - d; kr = min(1.0, W["rack"] + 1.0 * W.get("chp", 0.0)); kb = W["back"]   # épaulé : les coudes passent devant tôt
             arms = {}; sh = {}
             for side in "lr":
                 sg = REST[side]["s"]; G = B + X * sg * f["grip"]
-                pole = X * sg * (1 - kr - kb) + (-Y * 1.0 + X * sg * 0.25 - Z * 0.1) * kr + (Y * 0.3 - Z * 0.8 + X * sg * 0.5) * kb
+                kc = W.get("chp", 0.0); pole = X * sg * (1 - kr - kb) + (-Y * 1.0 + X * sg * 0.25 - Z * 0.1) * (kr - kc) + (-Y * 1.0 + X * sg * 0.2 - Z * 0.3) * kc + (Y * 0.3 - Z * 0.8 + X * sg * 0.5) * kb
                 sh[side] = shoulder(side, Xc, ac, G)
                 arms[side] = arm(side, sh[side][1], G, pole=pole, krack=kr)
             dfc = max(arms[k]["deficit"] for k in "lr")
