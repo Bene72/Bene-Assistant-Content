@@ -7,7 +7,7 @@ import numpy as np
 from moves import track
 
 SNATCH, CLEAN = 0.42, 0.25          # demi-largeur de prise (m)
-ANCH = ("floor", "hang", "hp", "rack", "back", "over")
+ANCH = ("floor", "hang", "hp", "chp", "rack", "back", "over")   # chp = passage de la barre au ventre (épaulé : coudes vers l'avant, pas de tirage menton)
 
 # positions de corps réutilisables : (hz, hy, a, d)
 STAND = (.86, .02, .04, .04)
@@ -88,14 +88,14 @@ def hang_power_snatch():
 
 def muscle_clean():
     body = body_keys(_pull_to_hang() + [(30, EXT), (34, (.89, .02, .0, .08)), (40, STAND), (66, STAND)])
-    bar = [(0, "hang"), (30, "hang"), (35, "hp"), (41, "rack"), (66, "rack")]
+    bar = [(0, "hang"), (30, "hang"), (34, "chp"), (39, "rack"), (66, "rack")]
     ex = dict(heel=[(0, 0), (24, 0), (30, .5), (35, .1), (38, 0)], head=[(0, 0), (20, .25), (30, -.15), (42, 0)])
     return build(67, body, bar, CLEAN, ex)
 
 
 def hang_power_clean():
     body = body_keys(_pull_to_hang() + [(29, EXT), (35, POWER), (45, POWER), (58, STAND), (72, STAND)])
-    bar = [(0, "hang"), (29, "hang"), (32, "hp"), (35, "rack"), (72, "rack")]
+    bar = [(0, "hang"), (29, "hang"), (31, "chp"), (35, "rack"), (72, "rack")]
     ex = dict(heel=[(0, 0), (23, 0), (29, .5), (32, .1), (34, 0)], lift=[(0, 0), (30, 0), (32, .05), (35, 0)],
               w=[(0, .14), (30, .14), (35, .19), (72, .19)], to=[(0, 10), (30, 10), (35, 17)],
               head=[(0, 0), (20, .25), (29, -.15), (36, 0)])
@@ -145,7 +145,7 @@ def clean_and_jerk():
     # épaulé (du sol, réception en squat complet) puis jeté fendu
     body = body_keys([(0, FLOOR), (10, FLOOR), (24, KNEE), (32, HANG), (38, EXT), (46, FSQUAT), (52, FSQUAT),
                       (76, STAND)] + _jerk_body(92, "split") + [(162, STAND)])
-    bar = [(0, "floor"), (10, "floor"), (16, "hang"), (38, "hang"), (41, "hp"), (45, "rack"), (113, "rack"), (122, "over"), (162, "over")]
+    bar = [(0, "floor"), (10, "floor"), (16, "hang"), (38, "hang"), (40, "chp"), (45, "rack"), (113, "rack"), (122, "over"), (162, "over")]
     ex = dict(heel_l=[(0, 0), (32, 0), (38, .5), (41, .1), (44, 0)], heel_r=[(0, 0), (32, 0), (38, .5), (41, .1), (44, 0)],
               lift=[(0, 0), (39, 0), (41, .04), (44, 0)], w=[(0, .15), (39, .15), (44, .19), (80, .19), (90, .15)],
               to=[(0, 12), (39, 12), (44, 18), (80, 18), (90, 12)], head=[(0, .2), (30, .25), (38, -.15), (46, 0)])
