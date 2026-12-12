@@ -2,7 +2,7 @@
 # rend les 17 prochaines images manquantes (un mouvement à la fois), monte le clip quand il est complet
 cd /home/claude
 N=${1:-17}
-for m in tall_snatch snatch_balance muscle_snatch hang_power_snatch muscle_clean hang_power_clean push_jerk split_jerk clean_and_jerk; do
+for m in muscle_clean hang_power_clean push_jerk split_jerk clean_and_jerk tall_snatch snatch_balance muscle_snatch hang_power_snatch; do
   [ -f work/v3/out/${m}_v3.mp4 ] && continue
   T=$(python3 -c "import sys;sys.path.insert(0,'scripts');import haltero;print(len(haltero.MOVES['$m']()))")
   MISS=$(python3 -c "import os;print(','.join([str(f) for f in range(1,$T+1) if not os.path.exists('work/v3/$m/f_%04d.png'%f)][:$N]))")

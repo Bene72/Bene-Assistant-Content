@@ -77,7 +77,9 @@ def arm(side, S, G, palm="bar", pole=None, krack=0.0):
             hd = f; pn = -X * s
         R = Fr(hd, pn) @ Fr(r["dir0"], r["n0"]).transposed()
         if krack > 1e-3:   # barre en rack : doigts vers l'arrière, paume vers le haut
-            Rr = Fr((Y * 0.85 + Z * 0.5).normalized(), Z - Y * 0.3) @ Fr(r["dir0"], r["n0"]).transposed()
+            # vraie position de rack : main cassée en arrière, doigts vers le bas sous la barre,
+            # poignet au-dessus de l'épaule -> les coudes peuvent passer DEVANT la barre
+            Rr = Fr((Y * 0.1 - Z * 0.98).normalized(), Y) @ Fr(r["dir0"], r["n0"]).transposed()
             R = R.to_quaternion().slerp(Rr.to_quaternion(), krack).to_matrix()
         Xh = rigid(G, R, r["C0"]); W = Xh @ r["W0"]; f = (W - S).normalized()
     d_full = (W - S).length; lmax = (r["l1"] + r["l2"]) * 0.9985
@@ -244,7 +246,7 @@ else:
         yo = (Am.y - 0.06) * 0.6 + (Sm.y + 0.03) * 0.4; yo = max(Sm.y - 0.12, min(Sm.y + 0.12, yo))
         over = Vector((0, yo, Sm.z + vert(yo - Sm.y, 0.975)))
         return dict(floor=Vector((0, Am.y - 0.07, PLATE_R)), hang=hang, hp=Xc @ Vector((0, -0.21, 1.30)), chp=Xc @ Vector((0, -0.20, 1.10)),
-                    rack=Xc @ Vector((0, -0.16, 1.44)), back=Xc @ Vector((0, 0.09, 1.50)), over=over)
+                    rack=Xc @ Vector((0, -0.10, 1.52)), back=Xc @ Vector((0, 0.09, 1.50)), over=over)
 
     def solve_b(i):
         f = FRS[i]
@@ -264,13 +266,15 @@ else:
             arms = {}; sh = {}
             for side in "lr":
                 sg = REST[side]["s"]; G = B + X * sg * f["grip"]
-                kc = W.get("chp", 0.0); pole = X * sg * (1 - kr - kb) + (-Y * 1.0 + X * sg * 0.25 - Z * 0.1) * (kr - kc) + (-Y * 1.0 + X * sg * 0.2 - Z * 0.3) * kc + (Y * 0.3 - Z * 0.8 + X * sg * 0.5) * kb
+                kc = W.get("chp", 0.0); pole = X * sg * (1 - kr - kb) + (-Y * 1.0 + Z * 0.05 + X * sg * 0.05) * (kr - kc) + (-Y * 1.0 + X * sg * 0.2 - Z * 0.3) * kc + (Y * 0.3 - Z * 0.8 + X * sg * 0.5) * kb
                 sh[side] = shoulder(side, Xc, ac, G)
                 arms[side] = arm(side, sh[side][1], G, pole=pole, krack=kr)
             dfc = max(arms[k]["deficit"] for k in "lr")
             if dfc > 1e-3 and W["floor"] > 0.3:     # bras trop courts pour la barre au sol : le bassin descend vers la barre
                 Sm = Xc @ S0m; dv = B - Sm; dv.x = 0; p += dv.normalized() * dfc; moved = True
             if not moved: break
+        if args.get("dbg_arm") and i == int(args["dbg_arm"]):
+            ar = arms["l"]; S = sh["l"][1]; print("DBG S", tuple(round(v,3) for v in S), "E", tuple(round(v,3) for v in ar["E"]), "W", tuple(round(v,3) for v in ar["W"]), "B", tuple(round(v,3) for v in B))
         return dict(ft=ft, p=p, Xp=Xp, Xs=Xs, Xc=Xc, ac=ac, arms=arms, sh=sh, b=float(f["b"]), curl=1.6, ball=None, B=B)
 
     SOL = [solve_b(i) if BARBELL else solve_p(i) for i in range(T)]
