@@ -17,7 +17,7 @@ X = Vector((1, 0, 0)); Y = Vector((0, 1, 0)); Z = Vector((0, 0, 1))
 J = {k: Vector(v) for k, v in MH["joints"].items()}
 ARM_S = 1.10; PLATE_R = 0.225; GRIP_HW = 0.42; BALL = 0.13; ANK_H = 0.092
 CAMS = {"arrache": (35, 5.9, 1.08, 55), "boxjump": (28, 5.7, 1.2, 50), "wallball": (8, 6.3, 1.75, 50)}
-AZ, DIST, TZ, LENS = CAMS[MOVE]
+AZ, DIST, TZ, LENS = CAMS.get(MOVE, (35, 5.9, 1.08, 55))
 AZ = float(args.get("az", AZ))
 
 def smoothstep(a, b, x):
@@ -64,7 +64,7 @@ def chain(p, a, d):
     Xc = Xs @ rot_about(SP1, X, -d)
     return Xp, Xs, Xc
 
-def arm(side, S, G, palm="bar", pole=None):
+def arm(side, S, G, palm="bar", pole=None, krack=0.0):
     r = REST[side]; f = (G - S).normalized(); fp_prev = Z; s = r["s"]
     for _ in range(3):
         if palm == "bar":
@@ -76,6 +76,9 @@ def arm(side, S, G, palm="bar", pole=None):
         else:   # paume vers l'intérieur (balle, bras libres)
             hd = f; pn = -X * s
         R = Fr(hd, pn) @ Fr(r["dir0"], r["n0"]).transposed()
+        if krack > 1e-3:   # barre en rack : doigts vers l'arrière, paume vers le haut
+            Rr = Fr((Y * 0.85 + Z * 0.5).normalized(), Z - Y * 0.3) @ Fr(r["dir0"], r["n0"]).transposed()
+            R = R.to_quaternion().slerp(Rr.to_quaternion(), krack).to_matrix()
         Xh = rigid(G, R, r["C0"]); W = Xh @ r["W0"]; f = (W - S).normalized()
     d_full = (W - S).length; lmax = (r["l1"] + r["l2"]) * 0.9985
     d = min(d_full, lmax); n = (W - S).normalized()
@@ -171,8 +174,9 @@ if MOVE == "arrache":
 
 # ------------------------------------------------------------------ motion: procedural
 else:
-    import moves
-    FRS = moves.boxjump() if MOVE == "boxjump" else moves.wallball()
+    import moves, haltero
+    BARBELL = MOVE in haltero.MOVES
+    FRS = haltero.MOVES[MOVE]() if BARBELL else moves.boxjump() if MOVE == "boxjump" else moves.wallball()
     T = len(FRS)
     CHEST_BALL = Vector((0, -0.35, 1.33))   # balle tenue devant la poitrine (repère du buste au repos)
 
@@ -230,7 +234,50 @@ else:
         return dict(ft=ft, p=p, Xp=Xp, Xs=Xs, Xc=Xc, ac=ac, arms=arms, sh=sh, b=float(f["b"]) + ac * 0.0,
                     curl=float(f["curl"]), ball=ball, B=None)
 
-    SOL = [solve_p(i) for i in range(T)]
+    S0m = (REST["l"]["S0"] + REST["r"]["S0"]) / 2
+    RFULL = REST["l"]["l1"] + REST["l"]["l2"] + (REST["l"]["C0"] - REST["l"]["W0"]).length
+
+    def bar_anchors(f, Xp, Xc, Am):
+        Sm = Xc @ S0m; Hm = Xp @ HM0; lat = max(0.0, f["grip"] - abs(REST["l"]["S0"].x))
+        def vert(dy, k): return math.sqrt(max((RFULL * k) ** 2 - lat * lat - dy * dy, 0.0))
+        yh = min(Sm.y - 0.02, Hm.y - 0.13); hang = Vector((0, yh, Sm.z - vert(yh - Sm.y, 0.975)))
+        yo = (Am.y - 0.06) * 0.6 + (Sm.y + 0.03) * 0.4; yo = max(Sm.y - 0.12, min(Sm.y + 0.12, yo))
+        over = Vector((0, yo, Sm.z + vert(yo - Sm.y, 0.975)))
+        return dict(floor=Vector((0, Am.y - 0.07, PLATE_R)), hang=hang, hp=Xc @ Vector((0, -0.21, 1.30)),
+                    rack=Xc @ Vector((0, -0.16, 1.44)), back=Xc @ Vector((0, 0.09, 1.50)), over=over)
+
+    def solve_b(i):
+        f = FRS[i]
+        ft = {sd: mk_foot(sd, f["w"], f["fy_" + sd], f["lift"], f["to"], f["heel_" + sd]) for sd in "lr"}
+        Am = (ft["l"]["A"] + ft["r"]["A"]) / 2
+        p = Vector((0, Am.y + f["hy"], Am.z + f["hz"])); a, d = float(f["a"]), float(f["d"]); W = f["anchors"]
+        for it in range(8):
+            Xp, Xs, Xc = chain(p, a, d); moved = False
+            for side in "lr":
+                Hj = Xp @ REST[side]["H0"]; A = ft[side]["A"]
+                hxy = math.hypot(Hj.x - A.x, Hj.y - A.y); lm = (L1 + L2) * 0.995
+                if (Hj - A).length > lm and hxy < lm:
+                    p.z -= (Hj.z - A.z) - math.sqrt(lm * lm - hxy * hxy); moved = True
+            AN = bar_anchors(f, Xp, Xc, Am)
+            B = sum((AN[k] * w for k, w in W.items()), Vector()); B.z = max(B.z, PLATE_R)
+            ac = a - d; kr = W["rack"]; kb = W["back"]
+            arms = {}; sh = {}
+            for side in "lr":
+                sg = REST[side]["s"]; G = B + X * sg * f["grip"]
+                pole = X * sg * (1 - kr - kb) + (-Y * 1.0 + X * sg * 0.25 - Z * 0.1) * kr + (Y * 0.3 - Z * 0.8 + X * sg * 0.5) * kb
+                sh[side] = shoulder(side, Xc, ac, G)
+                arms[side] = arm(side, sh[side][1], G, pole=pole, krack=kr)
+            dfc = max(arms[k]["deficit"] for k in "lr")
+            if dfc > 1e-3 and W["floor"] > 0.3:     # bras trop courts pour la barre au sol : le bassin descend vers la barre
+                Sm = Xc @ S0m; dv = B - Sm; dv.x = 0; p += dv.normalized() * dfc; moved = True
+            if not moved: break
+        return dict(ft=ft, p=p, Xp=Xp, Xs=Xs, Xc=Xc, ac=ac, arms=arms, sh=sh, b=float(f["b"]), curl=1.6, ball=None, B=B)
+
+    SOL = [solve_b(i) if BARBELL else solve_p(i) for i in range(T)]
+    if BARBELL:   # léger lissage du bassin après correction (évite les à-coups)
+        P = [s["p"] for s in SOL]
+        for _ in range(2):
+            P = [P[i] if i in (0, T - 1) else (P[i - 1] + 2 * P[i] + P[i + 1]) / 4 for i in range(T)]
 print("images", T, "déficit bras max", round(max(max(s["arms"][k]["deficit"] for k in "lr") for s in SOL), 3))
 
 # ------------------------------------------------------------------ scene
@@ -397,7 +444,7 @@ for side in "lr":
 # ---- accessoires
 RY = Matrix.Rotation(math.pi / 2, 4, "Y")
 bar = ball = None
-if MOVE == "arrache":
+if MOVE == "arrache" or MOVE not in ("boxjump", "wallball"):
     bar = cyl("bar", STEEL, 0.014, 2.2, 24); bar.data.transform(RY)
     for sgn in (-1, 1):
         acc = 0.0
@@ -477,7 +524,7 @@ def light(kind, name, loc, target, power, size=1.0, color=(1, 1, 1), spot=None, 
     if name != "key": o.visible_glossy = False   # pas de reflet des lampes dans le sol
 cam_dir = Vector((-math.cos(az), -math.sin(az), 0))        # de l'athlète vers la caméra
 side_dir = Vector((-cam_dir.y, cam_dir.x, 0))
-ctr = Vector((0, -0.3 if MOVE != "arrache" else 0, 0))
+ctr = Vector((0, -0.3 if MOVE in ("boxjump", "wallball") else 0, 0))
 light("SPOT", "key", ctr + Vector((0, 0, 6.2)) + cam_dir * 1.1, ctr + Vector((0, 0, 0.9)), float(args.get("key","5200")), size=0.22, spot=40, blend=0.8, color=(1, 0.98, 0.95))
 light("AREA", "rimL", ctr - cam_dir * 3.0 + side_dir * 2.6 + Vector((0, 0, 2.6)), ctr + Vector((0, 0, 1.2)), float(args.get("rim","380")), 1.0, (0.85, 0.9, 1.0))
 light("AREA", "rimR", ctr - cam_dir * 3.0 - side_dir * 2.6 + Vector((0, 0, 2.4)), ctr + Vector((0, 0, 1.2)), float(args.get("rim","380"))*0.7, 1.0, (0.85, 0.9, 1.0))
@@ -507,5 +554,6 @@ sc.render.image_settings.file_format = "PNG"; sc.frame_start, sc.frame_end = 1, 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 frames = range(1, T + 1) if FRAMES == "all" else [int(x) for x in FRAMES.split(",")] if "," in FRAMES or "-" not in FRAMES else range(int(FRAMES.split("-")[0]), int(FRAMES.split("-")[1]) + 1)
 for f in frames:
+    if args.get("skip", "1") == "1" and os.path.exists(f"{OUT}{f:04d}.png"): continue   # reprise après coupure
     t = time.time(); sc.frame_set(f, subframe=SUB); sc.render.filepath = f"{OUT}{f:04d}.png"
     bpy.ops.render.render(write_still=True); print("frame", f, round(time.time() - t, 1), "s", flush=True)
