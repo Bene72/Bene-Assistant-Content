@@ -45,6 +45,8 @@ Effets « verre » prêts à l'emploi : `contenu/benfit-reels/fabrique-montage/e
 - Effets de corbinsylk et justyn.ai (19 nov. 2026) : Bene veut que Claude sache tous les faire → 24 effets et outils recolorés BEN&FIT dans `fabrique-montage/effets/` (catalogue dans son README, liste de ceux qui restent à apprendre).
 
 ## Refusé
+- **Mot géant isolé derrière lui et titre gravé sur le mur** (Reel #20 v2, 14 déc. 2026) : « ça fait un peu fond vert ». Seule incrustation gardée : **la liste de mots qui s'allument en marine quand il les dit puis s'éteignent en blanc** (voir `benfit-reels/prompt-reel-face-camera.md`).
+- **Captions avec liste numérotée 01 / 02 / 03** : « ça fait GPT » → texte écrit comme il parle.
 - **Cartes en verre dépoli + interrupteurs façon iPhone** (Reel #20, 14 déc. 2026) : « on dirait les premières vidéos », trop « IA ». À la place : **mots en Anton marine incrustés derrière lui** (texte derrière, qui s'allume / s'éteint), **aplats marine nets** (sans flou ni ombre), compte-tours et titre sur le mur gardés.
 - Le tout premier Reel (« Tu peux être fort… ») : trop « IA ».
 - Look coloré/solaire poussé de la v1, volets bleus plein écran, jauges, barres de progression, écrans partagés type tableau de bord.

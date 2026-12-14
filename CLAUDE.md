@@ -22,7 +22,8 @@
 6. **La demande du jour l'emporte** sur les fiches. Quand il valide/refuse un style durablement → mettre à jour la fiche concernée (`contenu/da/…`) + ce fichier, via PR fusionnée.
 7. Outils : pas de musique dans les Reels (il ajoute un son tendance sur Insta). **5 hashtags max** (limite Instagram 2026).
 8. **Sound design** (9 déc.) : sur les Reels d'**entraînement** et les **vlogs**, chaque motion design et chaque transition a son bruitage (whoosh, clic, impact, sons du rush renforcés), discret sous la voix — détails dans `contenu/da/reels-entrainement.md`. Ce n'est pas de la musique.
-9. **Méthode de rendu** (14 déc.) : (1) **brouillon d'abord** — rendu rapide (720p, `preset veryfast`, CRF ~23) avec tout le montage, envoyé vite pour validation ; (2) **un seul rendu final** en qualité max une fois validé — coupes + cartes + sous-titres + animations dans **une seule passe** (pas 3 réencodages). Les effets de détourage (texte derrière lui, texte écho, sticker) : il les aime, **on les garde**.
+9. **Incrustations en face caméra** (14 déc.) : une seule, la **liste de mots qui s'allument en marine quand il les dit puis s'éteignent en blanc** (#20) ; plus de mot géant seul derrière lui ni de titre sur le mur (« fond vert »). **Captions** écrites comme il parle, sans liste numérotée (« ça fait GPT »).
+10. **Méthode de rendu** (14 déc.) : (1) **brouillon d'abord** — rendu rapide (720p, `preset veryfast`, CRF ~23) avec tout le montage, envoyé vite pour validation ; (2) **un seul rendu final** en qualité max une fois validé — coupes + cartes + sous-titres + animations dans **une seule passe** (pas 3 réencodages). Les effets de détourage (texte derrière lui, texte écho, sticker) : il les aime, **on les garde**.
 
 ## 3. Pour chaque tâche, lire ça (et seulement ça)
 | Tâche | Lire d'abord | Base de scripts / outils |
@@ -30,7 +31,7 @@
 | **Toute création visuelle** (Agent Création : 4 pôles Reels · Motion · Stories · Carrousels & miniatures) | `contenu/agent-creation/README.md` (aiguillage + « nourrir l'agent ») ; idées de Bene : `contenu/agent-creation/boite-a-idees.md` | à la fin : ligne dans `contenu/agent-creation/journal.md` |
 | Story Instagram | `contenu/da/stories.md` | `reel-weightlifting/build_story.py` ; avant / après néon binaire (adoré 11 déc.) : `story-avant-apres/story_avant_apres.py` |
 | Motion design / logo animé | `contenu/da/motion-design.md` | `fabrique-montage/effets/`, `logo-anim/` |
-| Reel face caméra | `contenu/da/reels-face-camera.md`, `contenu/benfit-reels/design-system-v2.md` | `contenu/benfit-reels/fabrique-montage/` (le plus récent : `reel-zone2-hyrox/build_zone2.py`) + skill `monteur-reels-benfit` |
+| Reel face caméra | **`contenu/benfit-reels/prompt-reel-face-camera.md`** (prompt prêt + recette), `contenu/da/reels-face-camera.md`, `contenu/benfit-reels/design-system-v2.md` | `contenu/benfit-reels/fabrique-montage/` (le plus récent : `reel-zone2-hyrox/build_zone2.py`) + skill `monteur-reels-benfit` |
 | Vlog « A day in my life » | `contenu/benfit-reels/prompt-vlog-day-in-life.md` (prompt prêt) | `reel-weightlifting/build_final.py` (transitions sur chaque coupe), `build_story.py` |
 | Reel d’entraînement / collab | `contenu/da/reels-entrainement.md`, `contenu/benfit-reels/prompt-reel-entrainement.md` | `reel-semaine-entrainement/build_semaine.py` (voix off + montage + ralentis 60 i/s + photo de fin), `reel-seance-apocalypse/build_seance.py` (séance longue ~1 min 20 : chapitres animés, rampes de vitesse, écran partagé ; **pas de barre de progression**, zooms ≤ 1,45×), `reel-apocalypse/` (collab) |
 | Reel court « simple et efficace » (15–20 s, mots sur fond noir) | `contenu/da/reels-entrainement.md` | `reel-court-simple/build_court.py` |
