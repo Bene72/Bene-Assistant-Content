@@ -37,12 +37,15 @@ Méthode de montage : `contenu/methodes-claude/monteur-reels-benfit.md` · scrip
 Effets « verre » prêts à l'emploi : `contenu/benfit-reels/fabrique-montage/effets/` (catalogue, aperçus, code).
 
 ## Validé / aimé
+- **L'angle suit son regard** (2 caméras, 14 déc. 2026) : il regarde la caméra de face → plan de face ; il regarde le téléphone → plan de profil. Détection YuNet, 1 s minimum par angle, changement calé entre deux mots (`reel-qualites-en-meme-temps/regard.py`).
+- **Mots-clés incrustés derrière lui** : 1 à 2 par Reel en plus du titre sur le mur (« PRIORITÉS », « DU TEMPS »).
 - Reel « 4 qualités » v2 : motion design + GIFs drôles.
 - Cartes interface (réf. Théo Parisi, Project Orange), typographie mixte gras + *italique serif*.
 - Titre qui s'enflamme puis redevient net (réf. pierre_lesr), encart vidéo flottant sur le buste (réf. amaury.bodin).
 - Effets de corbinsylk et justyn.ai (19 nov. 2026) : Bene veut que Claude sache tous les faire → 24 effets et outils recolorés BEN&FIT dans `fabrique-montage/effets/` (catalogue dans son README, liste de ceux qui restent à apprendre).
 
 ## Refusé
+- **Cartes en verre dépoli + interrupteurs façon iPhone** (Reel #20, 14 déc. 2026) : « on dirait les premières vidéos », trop « IA ». À la place : **mots en Anton marine incrustés derrière lui** (texte derrière, qui s'allume / s'éteint), **aplats marine nets** (sans flou ni ombre), compte-tours et titre sur le mur gardés.
 - Le tout premier Reel (« Tu peux être fort… ») : trop « IA ».
 - Look coloré/solaire poussé de la v1, volets bleus plein écran, jauges, barres de progression, écrans partagés type tableau de bord.
 - Sous-titres jaunes (ressortent mal sur le t-shirt vert).

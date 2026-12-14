@@ -111,3 +111,7 @@ Règle : un seul élément à l'écran à la fois, 3 à 5 moments graphiques for
 
 ## Formats à alterner dans une vidéo
 Plein cadre + sous-titres · encart flottant (vraie vidéo) · polaroid avec légende · chiffres empilés · carte de barres · carte interface (agenda, fiche, frise, mur d'athlètes) · mot géant · sticker GIF réaction (sans personnage de film/animé).
+
+## Mise à jour du 14 déc. 2026 (Reel #20)
+- Les **cartes en verre dépoli** (interrupteurs, graphe en verre) font « IA » pour Bene : ne plus les utiliser en face caméra. Préférer les **aplats marine nets** (bord vif, liseré bleu vif, pas de flou ni d'ombre, entrée en volet sec) et les **mots Anton marine derrière lui** (`md_qualites`, `md_derriere` dans `reel-qualites-en-meme-temps/build_qualites.py`).
+- En 2 caméras : **l'angle suit son regard** (`regard.py`).
