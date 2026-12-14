@@ -18,6 +18,7 @@ Le carnet écrit dans [`boite-a-idees.md`](boite-a-idees.md). Le studio la lit a
 > Respecte toujours la charte et la règle d'or « créateur humain, pas IA ». À la fin, **nourris le cerveau**
 > (section « Nourrir l'agent ») via une branche + PR que tu fusionnes toi-même. Français simple, réponses
 > courtes : Bene lit sur mobile.
+> Vidéos : **brouillon rapide d'abord** pour validation, puis **un seul rendu final** en qualité max (section « Méthode de rendu »).
 
 ## Aiguillage : un pôle = un besoin
 
@@ -30,6 +31,12 @@ Le carnet écrit dans [`boite-a-idees.md`](boite-a-idees.md). Le studio la lit a
 
 Une demande qui touche deux pôles (ex. Reel + miniature) : faire le pôle principal, puis l'autre, chacun avec sa fiche.
 Hors pôles : clip 3D (`contenu/da/animations-3d.md`), photo (`optimise-photo-benfit`), plan de contenu / audit / concurrents (`contenu/methodes-claude/`).
+
+## Méthode de rendu (règle de Bene, 14 déc. 2026) — toutes les vidéos (Reels, motion, stories)
+1. **Brouillon d'abord** : tout le montage (coupes, angles, cartes, sous-titres, animations, sound design) en rendu rapide — 720p, `preset veryfast`, CRF ~23 — envoyé en quelques minutes. Bene valide ou corrige.
+2. **Un seul rendu final** après sa validation : 1080×1920, CRF 12, preset slow, en **une seule passe** (pas « coupes → cartes → sous-titres » en 3 réencodages).
+3. Les **effets de détourage** (texte derrière lui, texte écho, sticker) **restent** : il les aime. Calculer les masques une fois et les réutiliser entre brouillon et final.
+4. Corrections : sur des images de contrôle (`-ss` avant `-i`), puis réencoder une seule fois.
 
 ## Nourrir l'agent (à chaque création)
 L'agent progresse parce qu'on écrit ce qu'on apprend, au bon endroit, tout de suite :
