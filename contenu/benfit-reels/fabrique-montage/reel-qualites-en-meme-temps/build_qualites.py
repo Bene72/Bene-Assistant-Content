@@ -28,7 +28,10 @@ WAV = os.environ.get("WAV", "/home/claude/work/a_070625_091.wav")
 W, H, FPS = 1080, 1920, 30
 SP = plan.SPEED
 GRADE = "eq=contrast=1.04:saturation=1.04:brightness=0.02:gamma=1.07,colorbalance=rm=0.012:bm=-0.012"
-GRADE_TEL = "eq=contrast=1.04:saturation=0.97:brightness=-0.01:gamma=1.0,colorbalance=rm=0.0:bm=0.0"
+# profil (téléphone) : retouche très légère demandée le 14 déc. (« pas propre au niveau des lumières ») —
+# hautes lumières adoucies (t-shirt / mur blanc moins brûlés), image un peu plus dense, teinte rapprochée de la face.
+GRADE_TEL = ("curves=all='0/0 0.25/0.23 0.5/0.48 0.75/0.72 1/0.94',eq=contrast=1.03:saturation=1.02:gamma=0.96,"
+             "colorbalance=rh=-0.015:bh=0.01:rm=0.01")
 DRAFT = os.environ.get("DRAFT") == "1"                # brouillon rapide à valider, puis UN rendu final qualité max
 FINAL_VF = "unsharp=5:5:0.25"   # piqué léger ; pas de grain ajouté : les rushs ont déjà le leur (avec grain : 1,5 Go)
 os.makedirs(WORK, exist_ok=True)
@@ -608,7 +611,7 @@ def habille(f, g):
         cv = fx.Canvas(np.ascontiguousarray(f))
         serre = t >= tout(13, PUNCH[13][0][0])
         fx.fx_titre_mur(cv, 0.5, lignes=mur, dur=10, y=MUR_Y[serre], opacite=0.80, couleur=fx.NAVY)
-    for md in (md_qualites, md_derriere, md_graphe, md_compteur):
+    for md in (md_qualites, md_derriere, md_graphe):   # compte-tours retiré à la demande de Bene (v2)
         if not md_actif(md, t):
             continue
         c2 = cv if cv is not None else fx.Canvas(np.ascontiguousarray(f))
@@ -766,10 +769,7 @@ def son():
     put(whoosh(SR, 0.35, seed=5), tw(7, "si") - 0.25, 0.6)
     for k in range(4):
         put(tick(SR), tw(7, "Donc") + 2.4 * (k + 0.5) / 4, 0.5)
-    # MD3 compte-tours : clic, montée en régime, puis descente
-    put(clic(SR), tw(10, "grosse") - 0.3, 1.0)
-    put(moteur(SR, 1.4), tw(10, "grosse") - 0.05, 0.45)
-    put(moteur(SR, 1.1, descente=True), tw(10, "light") - 0.1, 0.35)
+    # (compte-tours retiré en v2 : plus de bruitage moteur)
     # MD4 titre gravé sur le mur : « thump » grave sur chaque coupe
     put(impact(SR), seg_start(13), 0.8)
     put(impact(SR), tout(13, PUNCH[13][0][0]), 0.8)

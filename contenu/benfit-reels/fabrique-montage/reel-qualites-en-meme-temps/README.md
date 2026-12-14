@@ -10,6 +10,7 @@ Face caméra canapé, 2 angles, 84,7 s (82,8 s de parole + 1,9 s de carte de fin
 ## v2 (14 déc., retours de Bene)
 - **L'angle suit son regard** : `regard.py` mesure sur les 2 caméras si son visage est de face (YuNet : décalage du nez / milieu des yeux). Caméra de face > −0,24 → face ; < −0,30 → profil (entre les deux : on garde). 1 s minimum par angle, changement recalé sur le point calme à ±0,35 s. Modèle : `face_detection_yunet_2023mar.onnx` via `media.githubusercontent.com` (le lien GitHub « raw » renvoie un pointeur LFS).
 - Motion designs « moins IA » : les 4 qualités en Anton marine **derrière lui** qui s'allument puis s'éteignent (grésillement), graphe en **aplat marine net**, + 2 mots-clés derrière lui (« PRIORITÉS », « DU TEMPS »).
+- Après le brouillon (validé, « j'adore ») : **compte-tours retiré**, et retouche très légère du **profil seulement** (« pas propre au niveau des lumières ») : courbe qui adoucit les hautes lumières, image un peu plus dense, teinte rapprochée de la face. La face n'est pas retouchée davantage.
 - `DRAFT=1 python build_qualites.py final` → brouillon rapide (CRF 24) à valider, puis un seul rendu final qualité max.
 
 ## Étapes
