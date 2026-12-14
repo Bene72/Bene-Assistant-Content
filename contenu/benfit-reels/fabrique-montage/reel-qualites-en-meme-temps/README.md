@@ -7,8 +7,15 @@ Face caméra canapé, 2 angles, 84,7 s (82,8 s de parole + 1,9 s de carte de fin
 - Téléphone de profil (1080x1920) : `VID_20261214_071037_757_bsl.mp4` — même prise, **téléphone = caméra + 2,214 s** (corrélation du son, stable du début à la fin).
 - Envoyés dans la conversation (pas dans la Release « rushs »).
 
+## v2 (14 déc., retours de Bene)
+- **L'angle suit son regard** : `regard.py` mesure sur les 2 caméras si son visage est de face (YuNet : décalage du nez / milieu des yeux). Caméra de face > −0,24 → face ; < −0,30 → profil (entre les deux : on garde). 1 s minimum par angle, changement recalé sur le point calme à ±0,35 s. Modèle : `face_detection_yunet_2023mar.onnx` via `media.githubusercontent.com` (le lien GitHub « raw » renvoie un pointeur LFS).
+- Motion designs « moins IA » : les 4 qualités en Anton marine **derrière lui** qui s'allument puis s'éteignent (grésillement), graphe en **aplat marine net**, + 2 mots-clés derrière lui (« PRIORITÉS », « DU TEMPS »).
+- Après le brouillon (validé, « j'adore ») : **compte-tours retiré**, et retouche très légère du **profil seulement** (« pas propre au niveau des lumières ») : courbe qui adoucit les hautes lumières, image un peu plus dense, teinte rapprochée de la face. La face n'est pas retouchée davantage.
+- `DRAFT=1 python build_qualites.py final` → brouillon rapide (CRF 24) à valider, puis un seul rendu final qualité max.
+
 ## Étapes
 ```
+python regard.py                     # regard.json : où il regarde, sur les 2 caméras
 python plan.py                       # plan de coupe (temps caméra) recalé au point le plus calme (±30 ms)
 python align.py                      # mots.json : Parakeet sur chaque morceau, aligné sur le TEXTE EXACT du plan
 python build_qualites.py base        # base.mkv : angles, punch-ins, étalonnage naturel, ×1,05

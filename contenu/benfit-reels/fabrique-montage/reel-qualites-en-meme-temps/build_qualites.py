@@ -28,7 +28,11 @@ WAV = os.environ.get("WAV", "/home/claude/work/a_070625_091.wav")
 W, H, FPS = 1080, 1920, 30
 SP = plan.SPEED
 GRADE = "eq=contrast=1.04:saturation=1.04:brightness=0.02:gamma=1.07,colorbalance=rm=0.012:bm=-0.012"
-GRADE_TEL = "eq=contrast=1.04:saturation=0.97:brightness=-0.01:gamma=1.0,colorbalance=rm=0.0:bm=0.0"
+# profil (téléphone) : retouche très légère demandée le 14 déc. (« pas propre au niveau des lumières ») —
+# hautes lumières adoucies (t-shirt / mur blanc moins brûlés), image un peu plus dense, teinte rapprochée de la face.
+GRADE_TEL = ("curves=all='0/0 0.25/0.23 0.5/0.48 0.75/0.72 1/0.94',eq=contrast=1.03:saturation=1.02:gamma=0.96,"
+             "colorbalance=rh=-0.015:bh=0.01:rm=0.01")
+DRAFT = os.environ.get("DRAFT") == "1"                # brouillon rapide à valider, puis UN rendu final qualité max
 FINAL_VF = "unsharp=5:5:0.25"   # piqué léger ; pas de grain ajouté : les rushs ont déjà le leur (avec grain : 1,5 Go)
 os.makedirs(WORK, exist_ok=True)
 
@@ -88,18 +92,32 @@ PUNCH = {
 ZMIN_TEL = 1.10                      # profil : toujours un peu recadré pour centrer Bene
 
 
-def zoom_at(i, ts):
+def zoom_at(i, ts, ang=None):
     z = P[i][3]
     for t0, z1 in PUNCH.get(i, []):
         if ts >= t0:
             z = z1
-    if P[i][2] == "P":
+    if (ang or P[i][2]) == "P":
         z = max(z, ZMIN_TEL)
     return z
 
 
-def src(i):
-    a, b, ang = P[i][:3]
+import regard  # noqa: E402
+_E = plan.energie(WAV)
+ANGLES = {i: regard.angles(i, _E) for i in range(N)}     # l'angle suit son regard (regard.py)
+
+
+def angle_at(i, ts):
+    ang = ANGLES[i][0][1]
+    for t0, a in ANGLES[i]:
+        if ts >= t0:
+            ang = a
+    return ang
+
+
+def src(i, ang=None):
+    a, b = P[i][:2]
+    ang = ang or P[i][2]
     if ang == "F":
         return plan.CAM, a, 1440, 2560, GRADE
     return plan.TEL, a + plan.OFF_TEL, 1080, 1920, GRADE_TEL
@@ -112,14 +130,15 @@ def read_frame(path, t, w, h, grade):
     return np.frombuffer(raw, np.uint8).reshape(h, w, 3)
 
 
-def tete(i):
+def tete(i, ang=None):
     """Centre de la tête (fraction de l'image source) au milieu du plan i, par détourage (cache tetes.json)."""
     cache = os.path.join(WORK, "tetes.json")
     d = json.load(open(cache)) if os.path.exists(cache) else {}
-    key = f"{i}:{P[i][0]:.3f}"
+    ang = ang or P[i][2]
+    key = f"{i}:{P[i][0]:.3f}:{ang}"
     if key not in d:
         import segmentation
-        path, s0, w, h, grade = src(i)
+        path, s0, w, h, grade = src(i, ang)
         f = read_frame(path, s0 + (P[i][1] - P[i][0]) / 2, w, h, grade)
         m = segmentation.mask(cv2.resize(f, (540, 960), interpolation=cv2.INTER_AREA)) > 0.5
         rows = np.where(m.any(1))[0]
@@ -151,27 +170,31 @@ def base():
                             "-pix_fmt", "yuv444p", out], stdin=subprocess.PIPE)
     sz_last = None
     for i in range(N):
-        path, s0, w, h, grade = src(i)
-        cx, cy = tete(i)
         dur = (P[i][1] - P[i][0]) + 0.2
-        dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{dur:.3f}", "-i", path,
-                                "-vf", f"setpts=(PTS-STARTPTS)/{SP},fps={FPS},{grade},format=rgb24",
-                                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-        sz = w * h * 3
-        last = None
+        decs = {}
+        for ang in ("F", "P"):                               # les 2 angles décodés en parallèle
+            path, s0, w, h, grade = src(i, ang)
+            decs[ang] = [subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s0:.3f}", "-t", f"{dur:.3f}", "-i", path,
+                                           "-vf", f"setpts=(PTS-STARTPTS)/{SP},fps={FPS},{grade},format=rgb24",
+                                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE),
+                         w * h * 3, (h, w, 3), None, tete(i, ang)]
         for k in range(NF[i]):
-            buf = dec.stdout.read(sz)
-            if len(buf) == sz:
-                last = np.frombuffer(buf, np.uint8).reshape(h, w, 3)
+            for ang, dd in decs.items():
+                buf = dd[0].stdout.read(dd[1])
+                if len(buf) == dd[1]:
+                    dd[3] = np.frombuffer(buf, np.uint8).reshape(dd[2])
             ts = P[i][0] + k / FPS * SP
-            fr = crop(last, zoom_at(i, ts), cx, cy)
+            ang = angle_at(i, ts)
+            last, (cx, cy) = decs[ang][3], decs[ang][4]
+            fr = crop(last, zoom_at(i, ts, ang), cx, cy)
             enc.stdin.write(np.ascontiguousarray(fr).tobytes())
             if k == 0:
                 cv2.imwrite(os.path.join(WORK, f"first_{i:02d}.png"), fr[..., ::-1])
             sz_last = fr
         cv2.imwrite(os.path.join(WORK, f"last_{i:02d}.png"), sz_last[..., ::-1])
-        dec.stdout.close()
-        dec.kill()
+        for dd in decs.values():
+            dd[0].stdout.close()
+            dd[0].kill()
         print("plan", i, NF[i], "images", flush=True)
     for _ in range(FIN_F):                                   # carte de fin : dernière image figée
         enc.stdin.write(np.ascontiguousarray(sz_last).tobytes())
@@ -327,13 +350,11 @@ def draw_sub(c, t):
 def ecr_events():
     return [
         dict(items=[(tw(3, "T'en"), "T'EN CHOISIS"), (tw(3, "un"), "UN."), (tw(3, "t'es"), "T'ES FOCUS.")],
-             fin=seg_start(4) + 0.9, x=64, y0=330, size=104, souligne=2),
+             fin=seg_end(3) - 0.02, x=64, y0=330, size=104, souligne=2),
         dict(items=[(tw(6, "prioriser"), "PRIORISER"), (tw(6, "cycler"), "& CYCLER")],
              fin=seg_end(6), x=64, y0=330, size=112, souligne=0),
         dict(items=[(tw(8, "24"), "24 H"), (tw(8, "48"), "48 H"), (tw(8, "72"), "72 H")],
              fin=seg_end(8), x=64, y0=330, size=112, souligne=2),
-        dict(items=[(tw(11, "priorités"), "PRIORITÉS"), (tw(11, "objectifs"), "OBJECTIFS")],
-             fin=seg_end(11), x=64, y0=330, size=112, souligne=0),
         dict(items=[(tw(14, "deux"), "2 MOIS"), (tw(14, "trois"), "3 MOIS"), (tw(14, "six"), "6 MOIS"),
                     (tw(14, "années") - 0.05, "DES ANNÉES.")],
              fin=seg_start(15) + 1.0, x=64, y0=330, size=104, souligne=3, barre=tw(14, "Ça")),
@@ -380,73 +401,112 @@ def draw_ecr(c, t, ev):
                 c.stroke()
 
 
-# --- MD1 : interrupteurs des qualités physiques (s'allument, puis s'éteignent)
+# --- MD1 : les 4 qualités en grand DERRIÈRE Bene (marine sur le mur blanc), qui s'allument une à une dans l'accroche
+# puis « s'éteignent » une à une sur « tu t'y perds, tu es mauvais ». Remplace les cartes en verre (jugées « IA », 14 déc.).
 QUAL = ("FORCE", "VITESSE", "ENDURANCE", "EXPLOSIVITÉ")
 MD_CY, MD_CX = 1425, 515
+PALE = (0.80, 0.82, 0.86)
 
 
-def md_tuiles(cv, t):
-    def phase():
-        t1, t2 = seg_start(0), seg_end(0) - 0.05
-        if t1 <= t <= t2:
-            ons = [tw(0, "fort"), tw(0, "rapide"), tw(0, "endurant"), tw(0, "explosif")]
-            return t - t1, t2 - t1, [eo_on(t, x) for x in ons], 0.0
-        t1, t2 = tw(4, "à") - 0.1, seg_end(4) + 0.25
-        if t1 <= t <= t2:
-            offs = [tw(4, "t'y"), tw(4, "perds"), tw(4, "es"), tw(4, "mauvais")]
-            return t - t1, t2 - t1, [1 - eo_on(t, x) for x in offs], fx.eo((t - offs[-1] - 0.25) / 0.4)
-        return None
-    ph = phase()
-    if ph is None:
+def qual_etat(t):
+    """(liste des 4 états 0..1 : 1 = allumé marine, 0 = éteint/absent, visibles?) ou None."""
+    t1, t2 = seg_start(0), seg_end(0) - 0.02
+    if t1 <= t <= t2:
+        ons = [tw(0, "fort"), tw(0, "rapide"), tw(0, "endurant"), tw(0, "explosif")]
+        return [1.0 if t >= x - 0.03 else None for x in ons]
+    t1, t2 = tw(4, "à") - 0.1, seg_end(4) - 0.02
+    if t1 <= t <= t2:
+        offs = [tw(4, "t'y"), tw(4, "perds"), tw(4, "es"), tw(4, "mauvais")]
+        out = []
+        for x in offs:
+            u = t - x
+            if u < 0:
+                out.append(1.0)
+            elif u < 0.16:                                   # petit grésillement d'ampoule qui lâche
+                out.append(0.25 if int(u / 0.04) % 2 == 0 else 0.85)
+            else:
+                out.append(0.0)
+        return out
+    return None
+
+
+def md_qualites(cv, t):
+    etats = qual_etat(t)
+    if etats is None:
         return False
-    lt, dur, ons, dim = ph
-    a = fx.env(lt, dur, 0.3, 0.3)
-    tw_, th, gx, gy = 418, 112, 24, 22
-    for k, nom in enumerate(QUAL):
-        cx = MD_CX + (k % 2 - 0.5) * (tw_ + gx)
-        cy = MD_CY + (k // 2 - 0.5) * (th + gy) + 30 * (1 - fx.eo(lt / 0.4))
-        on = ons[k]
+    marge, cy = 40, 600
 
-        def content(c, al, nom=nom, on=on):
-            fx.text(c, nom, -tw_ / 2 + 30, 14, fx.SANS_B, 38, fx.WHITE, al * (0.45 + 0.55 * on) * (1 - 0.3 * dim))
-            fx.toggle(c, tw_ / 2 - 30 - 84, -24, on, al)
-        fx.glass_card(cv, cx, cy, tw_, th, 30, rot=0.0, alpha=a * (1 - 0.25 * dim), content=content,
-                      tint=0.32 + 0.25 * (1 - on))
+    def d(c):
+        size = 400
+        while max(fx.tw(c, q, fx.NUM, size) for q in QUAL) > W - 2 * marge:
+            size -= 4
+        pas = size * 0.86
+        y = cy - pas * 1.5 + size * 0.37
+        for q, e in zip(QUAL, etats):
+            if e is not None:
+                col = tuple(fx.NAVY[k] * e + PALE[k] * (1 - e) for k in range(3))
+                fx.text(c, q, W / 2 - fx.tw(c, q, fx.NUM, size) / 2, y, fx.NUM, size, col, 0.93)
+            y += pas
+    fx._behind(cv, d)
     return True
 
 
-def eo_on(t, t0):
-    return fx.eo((t - t0) / 0.2)
+# --- mots-clés incrustés DERRIÈRE Bene (demandés le 14 déc.) : marine sur le mur, apparition sur une coupe, sans animation
+def derriere_events():
+    return [(tw(11, "priorités") - 0.03, seg_end(11) - 0.02, "PRIORITÉS"),
+            (tw(17, "temps") - 0.05, seg_end(17) - 0.02, "DU TEMPS")]
 
 
-# --- MD2 : graphe « tout en même temps » (stagne) vs « par priorités » (monte par blocs)
+def md_derriere(cv, t):
+    for t0, t1, mot in derriere_events():
+        if t0 <= t <= t1:
+            def d(c, mot=mot):
+                size = 400
+                while fx.tw(c, mot, fx.NUM, size) > W - 80:
+                    size -= 4
+                fx.text(c, mot, W / 2 - fx.tw(c, mot, fx.NUM, size) / 2, 560 + size * 0.37, fx.NUM, size, fx.NAVY, 0.93)
+            fx._behind(cv, d)
+            return True
+    return False
+
+
+# --- MD2 : graphe en aplat marine net (sans verre, sans ombre) : « tout en même temps » stagne, « par priorités » monte
 def md_graphe(cv, t):
     t1, t2 = tw(7, "si") - 0.1, seg_end(7) - 0.05
     if not t1 <= t <= t2:
         return False
     lt = t - t1
-    a = fx.env(lt, t2 - t1, 0.35, 0.3)
+    rev = fx.eio(lt / 0.3) * (1 - fx.eio((t - (t2 - 0.2)) / 0.2))          # volet net gauche → droite, puis sortie
     p1 = fx.eio((t - tw(7, "si")) / max(0.5, tw(7, "monter") + 0.3 - tw(7, "si")))
     p2 = fx.eio((t - tw(7, "Donc")) / 2.4)
-    w, h = 800, 360
+    w, h = 820, 380
+    x0, y0 = MD_CX - w / 2, MD_CY + 20 - h / 2
     zig = [0.10, 0.34, 0.16, 0.38, 0.14, 0.36, 0.18, 0.37, 0.15, 0.35, 0.17]
     stairs = []
-    for k in range(4):                                       # 4 blocs : palier qui monte puis se maintient
-        y = 0.12 + 0.22 * k
-        stairs += [(k / 4, y), ((k + 1) / 4, y + 0.20)]
+    for k in range(4):
+        yy = 0.12 + 0.22 * k
+        stairs += [(k / 4, yy), ((k + 1) / 4, yy + 0.20)]
 
-    def content(c, al):
-        gx0, gx1, gy0, gy1 = -w / 2 + 44, w / 2 - 44, h / 2 - 40, -h / 2 + 96
-        fx.text(c, "TOUT EN MÊME TEMPS", -w / 2 + 44, -h / 2 + 56, fx.SANS_B, 28, fx.WHITE, al * 0.8)
+    def d(c):
+        c.rectangle(x0, y0, w * rev, h)
+        c.clip()
+        c.rectangle(x0, y0, w, h)
+        c.set_source_rgba(*fx.NAVY, 0.95)
+        c.fill()
+        c.rectangle(x0, y0, 10, h)                               # liseré bleu vif à gauche
+        c.set_source_rgba(*fx.BLUE, 1)
+        c.fill()
+        fx.text(c, "TOUT EN MÊME TEMPS", x0 + 44, y0 + 62, fx.NUM, 40, fx.WHITE, 0.9)
         if p2 > 0:
-            fx.text(c, "PAR PRIORITÉS", w / 2 - 44, -h / 2 + 56, fx.SANS_B, 28, fx.BLUE_L, al * min(1, p2 * 3), "r")
+            fx.text(c, "PAR PRIORITÉS", x0 + w - 40, y0 + 62, fx.NUM, 40, fx.BLUE_L, min(1, p2 * 3), "r")
+        gx0, gx1, gy0, gy1 = x0 + 44, x0 + w - 40, y0 + h - 44, y0 + 100
         c.move_to(gx0, gy0)
         c.line_to(gx1, gy0)
-        c.set_source_rgba(1, 1, 1, 0.25 * al)
+        c.set_source_rgba(1, 1, 1, 0.35)
         c.set_line_width(2)
         c.stroke()
 
-        def poly(pts, prog, col, lw, dash=None):
+        def poly(pts, prog, col, lw):
             P_ = [(gx0 + (gx1 - gx0) * x, gy0 + (gy1 - gy0) * y) for x, y in pts]
             tot = (len(P_) - 1) * prog
             k = int(tot)
@@ -454,29 +514,25 @@ def md_graphe(cv, t):
             if k < len(P_) - 1:
                 fr = tot - k
                 path.append((P_[k][0] + (P_[k + 1][0] - P_[k][0]) * fr, P_[k][1] + (P_[k + 1][1] - P_[k][1]) * fr))
-            c.set_line_join(cairo.LINE_JOIN_ROUND)
-            c.set_line_cap(cairo.LINE_CAP_ROUND)
-            if dash:
-                c.set_dash(dash)
+            c.set_line_join(cairo.LINE_JOIN_MITER)
+            c.set_line_cap(cairo.LINE_CAP_BUTT)
             c.move_to(*path[0])
             for q in path[1:]:
                 c.line_to(*q)
-            c.set_source_rgba(*col, al)
+            c.set_source_rgba(*col, 1)
             c.set_line_width(lw)
             c.stroke()
-            c.set_dash([])
             return path[-1]
         if p1 > 0:
-            hx, hy = poly([(k / (len(zig) - 1), v) for k, v in enumerate(zig)], p1, (1, 1, 1), 6)
+            hx, hy = poly([(k / (len(zig) - 1), v) for k, v in enumerate(zig)], p1, (1, 1, 1), 5)
             if p1 >= 1:
-                fx.text(c, "ça stagne", hx - 6, hy - 22, fx.SANS_B, 26, fx.WHITE, al * 0.75, "r")
+                fx.text(c, "ÇA STAGNE", hx, hy - 20, fx.NUM, 30, fx.WHITE, 0.8, "r")
         if p2 > 0:
-            hx, hy = poly(stairs, p2, fx.BLUE, 8)
-            c.arc(hx, hy, 12, 0, 2 * math.pi)
-            c.set_source_rgba(1, 1, 1, al)
+            hx, hy = poly(stairs, p2, fx.BLUE, 9)
+            c.rectangle(hx - 9, hy - 9, 18, 18)
+            c.set_source_rgba(1, 1, 1, 1)
             c.fill()
-    fx.glass_card(cv, MD_CX, MD_CY + 20 + 40 * (1 - fx.eo(lt / 0.45)), w, h, 36, rot=-1.0, alpha=a,
-                  content=content)
+    cv.draw(d)
     return True
 
 
@@ -555,7 +611,7 @@ def habille(f, g):
         cv = fx.Canvas(np.ascontiguousarray(f))
         serre = t >= tout(13, PUNCH[13][0][0])
         fx.fx_titre_mur(cv, 0.5, lignes=mur, dur=10, y=MUR_Y[serre], opacite=0.80, couleur=fx.NAVY)
-    for md in (md_tuiles, md_graphe, md_compteur):
+    for md in (md_qualites, md_derriere, md_graphe):   # compte-tours retiré à la demande de Bene (v2)
         if not md_actif(md, t):
             continue
         c2 = cv if cv is not None else fx.Canvas(np.ascontiguousarray(f))
@@ -571,8 +627,10 @@ def habille(f, g):
 
 
 def md_actif(md, t):
-    if md is md_tuiles:
-        return seg_start(0) <= t <= seg_end(0) or tw(4, "à") - 0.1 <= t <= seg_end(4) + 0.25
+    if md is md_qualites:
+        return qual_etat(t) is not None
+    if md is md_derriere:
+        return any(t0 <= t <= t1 for t0, t1, _ in derriere_events())
     if md is md_graphe:
         return tw(7, "si") - 0.1 <= t <= seg_end(7)
     if md is md_compteur:
@@ -711,10 +769,7 @@ def son():
     put(whoosh(SR, 0.35, seed=5), tw(7, "si") - 0.25, 0.6)
     for k in range(4):
         put(tick(SR), tw(7, "Donc") + 2.4 * (k + 0.5) / 4, 0.5)
-    # MD3 compte-tours : clic, montée en régime, puis descente
-    put(clic(SR), tw(10, "grosse") - 0.3, 1.0)
-    put(moteur(SR, 1.4), tw(10, "grosse") - 0.05, 0.45)
-    put(moteur(SR, 1.1, descente=True), tw(10, "light") - 0.1, 0.35)
+    # (compte-tours retiré en v2 : plus de bruitage moteur)
     # MD4 titre gravé sur le mur : « thump » grave sur chaque coupe
     put(impact(SR), seg_start(13), 0.8)
     put(impact(SR), tout(13, PUNCH[13][0][0]), 0.8)
@@ -724,6 +779,8 @@ def son():
             put(tick(SR), t0, 0.35)
         if ev.get("barre"):
             put(whoosh(SR, 0.2, seed=11), ev["barre"], 0.35)
+    for t0, _, _ in derriere_events():                      # mots derrière : « thump » grave à l'apparition
+        put(impact(SR), t0, 0.7)
     # carte de fin
     put(whoosh(SR, 0.4, seed=30), F0[-1] / FPS - 0.15, 0.6)
     put(clic(SR), F0[-1] / FPS + 0.35, 1.0)
@@ -755,12 +812,13 @@ def final(stills=None):
             Image.fromarray(habille(f, g)).save(os.path.join(WORK, "stills", f"s_{T:06.2f}.png"))
         return
     mix = os.path.join(WORK, "mix.wav")
-    out = os.path.join(WORK, "BENFIT_qualites_en_meme_temps.mp4")
+    out = os.path.join(WORK, "BROUILLON_qualites_en_meme_temps.mp4" if DRAFT else "BENFIT_qualites_en_meme_temps.mp4")
     rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", basef, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                           stdout=subprocess.PIPE)
     wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-i", mix, "-map", "0:v", "-map", "1:a",
-                           "-vf", FINAL_VF + ",format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
+                           "-vf", FINAL_VF + ",format=yuv420p", "-c:v", "libx264", "-preset", "veryfast" if DRAFT else "slow",
+                           "-crf", "24" if DRAFT else "12",
                            "-profile:v", "high", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-colorspace", "bt709", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart",
                            "-shortest", out], stdin=subprocess.PIPE)
