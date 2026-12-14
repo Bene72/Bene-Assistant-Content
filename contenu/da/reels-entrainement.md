@@ -68,3 +68,8 @@ Réf. : modèles CapCut de @Hạ Nguyễn (18 s) et @XARN (15 s, 8 plans), envoy
 - **Têtes des inconnus floutées** (demandé le 11 déc. 2026) : sur les plans de salle où des gens passent au fond, flouter leur tête (`effets/floutage.py`) ; Bene et ses partenaires restent nets.
 
 - Pas de **numéros de rep / décompte** à l'écran sur ses Reels de séance (retiré à sa demande le 11 déc. 2026) ; le contour sticker au sommet de la rep, oui.
+
+## Méthode de rendu (demande de Bene, 14 déc. 2026) — vaut pour tous les Reels
+1. **Brouillon d'abord** : tout le montage (coupes, angles, cartes, sous-titres, animations, son) en rendu rapide 720p `preset veryfast` CRF ~23 → envoyé pour validation en quelques minutes.
+2. **Un seul rendu final** en qualité max (1080×1920, CRF 12, preset slow) après validation, en **une seule passe** : ne plus enchaîner « coupes → cartes → sous-titres » en 3 réencodages.
+Les effets de détourage restent (il les aime) ; seulement les calculer une fois et réutiliser les masques entre brouillon et final.

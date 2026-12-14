@@ -22,6 +22,7 @@
 6. **La demande du jour l'emporte** sur les fiches. Quand il valide/refuse un style durablement → mettre à jour la fiche concernée (`contenu/da/…`) + ce fichier, via PR fusionnée.
 7. Outils : pas de musique dans les Reels (il ajoute un son tendance sur Insta). **5 hashtags max** (limite Instagram 2026).
 8. **Sound design** (9 déc.) : sur les Reels d'**entraînement** et les **vlogs**, chaque motion design et chaque transition a son bruitage (whoosh, clic, impact, sons du rush renforcés), discret sous la voix — détails dans `contenu/da/reels-entrainement.md`. Ce n'est pas de la musique.
+9. **Méthode de rendu** (14 déc.) : (1) **brouillon d'abord** — rendu rapide (720p, `preset veryfast`, CRF ~23) avec tout le montage, envoyé vite pour validation ; (2) **un seul rendu final** en qualité max une fois validé — coupes + cartes + sous-titres + animations dans **une seule passe** (pas 3 réencodages). Les effets de détourage (texte derrière lui, texte écho, sticker) : il les aime, **on les garde**.
 
 ## 3. Pour chaque tâche, lire ça (et seulement ça)
 | Tâche | Lire d'abord | Base de scripts / outils |
