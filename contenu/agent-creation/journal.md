@@ -14,3 +14,4 @@ Sert à voir ce qui marche et à ne pas refaire une erreur. Les règles durables
 
 - 2026-12-11 · Reels : version courte 18 s « simple et efficace » de la séance Training (`reel-court-simple/`). Stories : nouveau format « avant / après néon binaire » (réf. @zain_en5, adoré) → `story-avant-apres/`, fiche `da/stories.md`.
 - 2026-12-11 · Motion / 3D · Fabrique 3D v3 en test (réf. Reel d'exercices 3D de tufayel_24) : mannequin musclé clair, spot, sol réfléchissant, flou de mouvement, buste articulé ; tests box jump, wall ball, arraché (`benfit-3d/scripts/rig3.py`). Avis de Bene attendu.
+- 2026-12-14 · Reels · #20 « Tout développer en même temps » (`reel-qualites-en-meme-temps/`) : face caméra 2 angles 84,7 s, 4 motion designs (interrupteurs, graphe, compte-tours montée/descente, titre marine sur le mur), écritures Anton en blocs marine, néon + glissé + passage avec bruitages.

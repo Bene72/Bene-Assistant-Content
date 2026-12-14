@@ -819,20 +819,25 @@ def fx_cadran(cv, t, label="RPE", valeur=8, maxi=10, gauche="FACILE", droite="MA
     glass_card(cv, W / 2, cy + 40 * (1 - eo(t / 0.45)), w, h, 48, rot=2.0, alpha=a, content=content)
 
 
-def fx_compteur(cv, t, valeur=8.5, maxi=10, rouge=8, label="RPE", affiche=None, dur=4.2, cx=540, cy=1240, R=250):
+def fx_compteur(cv, t, valeur=8.5, maxi=10, rouge=8, label="RPE", affiche=None, dur=4.2, cx=540, cy=1240, R=250,
+                v_force=None, echelle=1.0):
     """Compte-tours de voiture de sport (inspiré d'un compte-tours de sportive japonaise des années 90, demandé par
     Bene le 4 déc. 2026 pour les notions de difficulté) : cadran noir, chiffres blancs, zone rouge, aiguille
     rouge-orangé qui monte, dépasse un peu et rebondit comme au rupteur. Aucun logo ni nom de marque.
-    affiche : texte de l'écran digital (ex. « 8-9/10 ») ; sinon la valeur arrondie."""
+    affiche : texte de l'écran digital (ex. « 8-9/10 ») ; sinon la valeur arrondie.
+    v_force : position imposée de l'aiguille à cet instant (pour la faire monter PUIS redescendre, ex. séance
+    intense → séance light, Reel #20) ; l'appelant gère alors la courbe et le rebond."""
     a = env(t, dur, 0.25, 0.3)
     if a <= 0:
         return
-    sc = 0.9 + 0.1 * eo(t / 0.3)
+    sc = (0.9 + 0.1 * eo(t / 0.3)) * echelle      # echelle : réduire le cadran sans tasser les chiffres
     up = eio((t - 0.35) / 1.0)
     rebond = 0.0
     if t > 1.35:                                     # rupteur : petit rebond amorti
         rebond = 0.45 * math.exp(-(t - 1.35) * 3.2) * math.sin((t - 1.35) * 22)
     v = max(0.0, min(maxi + 0.3, valeur * up + rebond))
+    if v_force is not None:
+        v, up = max(0.0, min(maxi + 0.3, v_force)), 1.0
     A0, A1 = math.radians(150), math.radians(390)
 
     def ang(x):
@@ -1762,7 +1767,7 @@ def fx_titre_sol(frame, mask, t, mot="BEN&FIT", y_sol=1380, hauteur=260, dur=3.0
 # Ajouts du 10 déc. 2026 — Reel « PUSH DAY » (@babyenyen) envoyé par Bene : « des effets comme ça, c'est trop stylé »
 # ======================================================================================
 def fx_titre_mur(cv, t, lignes=("SNATCH", "DAY"), dur=3.0, y=None, opacite=0.82, gris=0.86, face=NUM,
-                 interligne=0.84, marge=30, cut=True):
+                 interligne=0.84, marge=30, cut=True, couleur=None):
     """Titre géant « imprimé sur le mur », DERRIÈRE la personne (réf. « PUSH DAY » de @babyenyen) :
     lettres gris clair un peu transparentes qui prennent la lumière du décor, toutes à la même taille (la plus longue
     ligne remplit la largeur), immobiles. Apparaît / disparaît sur une coupe (cut=True) : aucune animation, c'est ce qui
@@ -1787,7 +1792,10 @@ def fx_titre_mur(cv, t, lignes=("SNATCH", "DAY"), dur=3.0, y=None, opacite=0.82,
     # la luminance locale (floutée) module le gris : les lettres « prennent » l'éclairage du mur
     lum = cv.blurred(18).mean(axis=2)
     lum = np.clip(lum / (np.percentile(lum, 90) + 1e-6), 0, 1.2)
-    col = np.clip(gris * (0.70 + 0.30 * lum), 0, 1)[..., None]
+    if couleur is not None:      # mur clair (blanc) : lettres « peintes » marine, modulées par la lumière du mur
+        col = np.clip(np.array(couleur, np.float32) * (0.75 + 0.35 * lum)[..., None], 0, 1)
+    else:
+        col = np.clip(gris * (0.70 + 0.30 * lum), 0, 1)[..., None]
     k = (m * opacite * a * (1 - cv.person()))[..., None]
     cv.f = cv.f * (1 - k) + col * k
 
