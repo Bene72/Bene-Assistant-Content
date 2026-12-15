@@ -223,3 +223,11 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *une accroche « fausse promesse puis retournement » + des mots-clés derrière lui retiennent mieux qu'une accroche question directe.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #21 — Le meilleur exercice pour les pectoraux (face caméra canapé)
+- **Date de publication** : à compléter (prêt le 15 déc. 2026)
+- **Format** : face caméra canapé, 2 angles (l'angle suit son regard), 82,9 s choisis dans 4 min 18. Montage « léger » demandé par Bene : coupes, sound design, 2 animations (55 CM ≠ 70 CM ; STIMULATION / PROGRESSION / EXÉCUTION derrière lui), sous-titres Coda en palette bleu nuit / lilas / orange. Bene finit le reste lui-même (couleurs, son tendance, caption).
+- **Accroche** : « Aujourd'hui on va parler pectoraux. Du coup, le meilleur des exercices, c'est le développé couché décliné » puis « C'est ce que j'aurais dit si je voulais créer un débat ».
+- **Hypothèse testée** : *une accroche « avis tranché qui crée le débat » puis retournement fait réagir en commentaire (sujet muscu classique, plus large que HYROX).*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
