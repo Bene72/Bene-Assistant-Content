@@ -231,3 +231,10 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *une accroche « avis tranché qui crée le débat » puis retournement fait réagir en commentaire (sujet muscu classique, plus large que HYROX).*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #22 — Pourquoi moi et pas l'IA ? (lecture de ChatGPT, écran + tête en bulle)
+- **Date de publication** : à compléter (prêt le 15 déc. 2026)
+- **Format** : découpage seul (zéro effet, pas de sous-titres, Bene finit lui-même), 99,3 s choisis dans 4 min 20 : les réactions « folles » (calme-toi, au chômage, my gosh, popopo, café, coach toxique, Terminator), les moments où il approche sa tête de l'écran, la fin entière.
+- **Hypothèse testée** : *le côté humain et décalé (réagir en direct à l'IA) retient mieux qu'un Reel d'explication.*
+- **J+2** : à compléter · **J+7** : à compléter
+- **Ce qu'on en retient** : à compléter
