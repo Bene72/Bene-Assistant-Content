@@ -238,3 +238,9 @@ Bene envoie les captures à Claude, qui remplit ce tableau et écrit la conclusi
 - **Hypothèse testée** : *le côté humain et décalé (réagir en direct à l'IA) retient mieux qu'un Reel d'explication.*
 - **J+2** : à compléter · **J+7** : à compléter
 - **Ce qu'on en retient** : à compléter
+
+### #23 — Séance du 17 déc. (épaulés-jetés)
+- **Date de publication** : à compléter (prêt le 17 déc. 2026)
+- **Format** : Reel de séance 21,8 s, reps entières, 2 néons + 2 effets (titre sur le mur, compte-tours RPE).
+- **Hypothèse testée** : *un Reel de séance court et sobre, entre deux Reels « format unique », ramène des visites de profil.*
+- **J+2** : à compléter · **J+7** : à compléter
