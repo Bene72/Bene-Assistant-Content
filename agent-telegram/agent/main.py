@@ -104,11 +104,14 @@ async def cmd_start(update: Update, _: ContextTypes.DEFAULT_TYPE):
             "/idees : tes idées en attente\n/idees reel : celles d'un pôle\n/diag : vérifier la connexion")
     if config.PROFILE == "box":
         return await update.message.reply_text(
-            f"Salut {config.OWNER_NAME}, ici le bot de la salle (BoxLog), en lecture seule.\n\n"
+            f"Salut {config.OWNER_NAME}, ici le bot de la salle (BoxLog).\n\n"
             "Écris-moi normalement, par exemple :\n"
             "- qu'est-ce qu'on a fait ces 3 dernières semaines ?\n"
             "- c'est quand la dernière fois qu'on a fait des thrusters ?\n"
-            "- propose-moi le WOD de jeudi sans doublon avec la semaine\n\n"
+            "- propose-moi le WOD de jeudi sans doublon avec la semaine\n"
+            "- mets ces WODs dans Fitness Park les lundis, mardis et vendredis à partir du 28\n"
+            "- ajoute 2 blocs de renfo avant chaque WOD de la semaine\n"
+            "Je n'écris rien dans BoxLog sans ton /ok, et « annule la dernière modif » remet tout comme avant.\n\n"
             "/prog : résumé des 3 dernières semaines\n"
             "/prog 6 : sur 6 semaines\n"
             "/mouvement snatch : historique d'un mouvement\n"

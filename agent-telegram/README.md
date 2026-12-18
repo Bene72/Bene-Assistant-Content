@@ -8,7 +8,7 @@ Un seul agent, plusieurs compétences :
 | Discussion + recherche web | Répond, cherche sur le web, lit des pages | rien |
 | Mémoire | Retient ce que tu lui demandes (« retiens que… ») | rien |
 | Automatisations | Tâches récurrentes envoyées sur Telegram | rien |
-| Coaching | Lit ton dashboard Supabase (athlètes, cycles, workouts). **Lecture seule** | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` |
+| Coaching | Lit ton dashboard Supabase (athlètes, cycles, workouts). Crée des cycles, ajoute ou **modifie des séances** après ton `/ok` | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` |
 | Dev | Lit tes repos, crée des issues, propose du code via Pull Request (jamais de push direct sur main) | `GITHUB_TOKEN` |
 
 Les compétences non configurées sont simplement désactivées.
@@ -108,8 +108,18 @@ Lumières, capteurs de mouvement, routines, enceinte « Hey Jarvis » : tout est
 - Rien n'est écrit sans ton `/ok`. Après validation, les séances sont créées en **cycle futur** : l'athlète ne voit rien. Tu relis dans l'app (fiche athlète, onglet Programme, cycle futur) et tu cliques sur **Activer** quand tu veux.
 - « Annule le dernier cycle » retire ce brouillon, tant qu'il n'a pas été activé.
 - Structures gérées, au format exact de ton app : exercices classiques, Superset, Giant Set, Drop Set, et les Workout Blocks (For Time, RFT, AMRAP, EMOM, Tabata, Death By) avec rounds, durée, repos, objectif et note coach. Les séances peuvent avoir un jour fixe ou être simplement numérotées.
-- L'agent ne peut que créer des brouillons : il ne modifie ni ne supprime jamais un programme existant.
 - Ta doctrine complète est dans `agent/prompts/programmation.md` (elle reste sur ta machine, pas sur GitHub). Mets `MODEL_COACH=claude-sonnet-5-5` dans `.env` pour des cycles de qualité.
+
+## Modifier une séance existante (à distance)
+
+Comme dans l'app, mais depuis Telegram : « Pour Wissam, mets du pyramidal sur 2 exos de sa prog actuelle », « remplace l'EMOM bike par des sprints », « superset plyo push-ups avec le développé couché », « tempo excentrique et remontée explosive sur le squat ».
+
+- L'agent lit le programme de l'athlète, prépare le changement, puis t'envoie un **récapitulatif avant → après** exercice par exercice (➕ ajouté, ✏️ modifié, ➖ supprimé). Ce récapitulatif est écrit par le code, pas par l'IA : ce que tu lis est exactement ce qui sera écrit.
+- Rien n'est écrit sans ton `/ok`. Une séance à la fois.
+- Un exercice n'est retiré que s'il est explicitement marqué « à supprimer » : un oubli de l'IA est refusé.
+- **Sauvegarde automatique** de la séance avant chaque modification (`data/sauvegardes/`). « Annule la dernière modif » remet la séance exactement comme avant.
+- Chaque ligne est écrite séparément, puis la base est relue pour vérifier. Si une écriture échoue en route, la séance est remise comme avant.
+- Les perfs, bilans et messages des athlètes ne sont jamais touchés.
 
 ## Ajouter les compétences Coaching et Dev
 
@@ -173,7 +183,9 @@ agent/
   scheduler.py   tâches récurrentes
   storage.py     base SQLite (data/agent.db)
   tools/         une compétence = un fichier
-    coaching.py  Supabase (lecture seule)
+    coaching.py  Supabase (lecture, cycles, ajout de séance)
+    coaching_edit.py  modifier une séance existante
+    box.py / box_edit.py  BoxLog (lecture / écriture)
     github.py    GitHub
     web.py       lecture de pages
     notes.py     mémoire
@@ -184,11 +196,16 @@ Pour ajouter une compétence : crée un fichier dans `agent/tools/`, décore une
 
 ## Deuxième bot : la salle (BoxLog)
 
-Un bot Telegram séparé, sur le même code, pour la programmation de ta salle. Il lit BoxLog en **lecture seule** : il ne peut rien créer ni modifier dans l'app. Il ne connaît pas tes clients de coaching, et l'agent principal ne connaît pas BoxLog.
+Un bot Telegram séparé, sur le même code, pour la programmation de ta salle. Il lit BoxLog et peut aussi y **écrire, toujours après ton `/ok`**. Il ne connaît pas tes clients de coaching, et l'agent principal ne connaît pas BoxLog.
 
 - « Qu'est-ce qu'on a fait ces 3 dernières semaines ? » ou `/prog` (`/prog 6` pour 6 semaines) : résumé, mouvements et formats les plus utilisés, ce qui manque, doublons à éviter.
 - « C'est quand la dernière fois qu'on a fait des thrusters ? » ou `/mouvement thruster`.
 - « Propose le WOD de jeudi sans doublon avec la semaine » : il regarde l'historique, relit ta doctrine, et rédige la séance dans la conversation.
+- « Mets ces 13 WODs dans Fitness Park, lundi, mardi et vendredi à partir du 28, pas cours le 1er » : il répète les dates, puis pose chaque WOD comme bloc du programme (ou en **WOD de la box**, la carte 🔥 du jour, si tu le demandes).
+- « Ajoute 2 blocs de renfo avant chaque WOD, une fois haltéro, une fois gym… » : il programme les blocs A et B en tenant compte de la fatigue du WOD, qui passe en C.
+- « Corrige le WOD de mardi », « enlève le bloc B de lundi », « passe Fitness Park en cycle de 5 semaines » ou « sans limite ».
+- Tout passe par un **récapitulatif jour par jour** écrit par le code, puis ton `/ok`. Sauvegarde avant chaque écriture et « annule la dernière modif » pour revenir en arrière. Il ne supprime jamais un bloc sur lequel un athlète a travaillé (coché, noté, commenté), ni un WOD qui a des scores. Les WODs à venir sont publiés **sans notification** aux adhérents (sauf si tu le demandes).
+- Les changements d'**affichage** de l'app (le code) ne passent pas par ce bot : demande-les à Claude, ou à l'agent principal (compétence Dev, qui ouvre une Pull Request).
 
 Installation : crée un nouveau bot chez @BotFather, puis double-clique sur **`installer_bot_boxlog.bat`** et colle les 3 valeurs demandées (token du bot, adresse et clé Supabase de BoxLog). Relance `start.bat` : il démarre les deux bots (le second dans une fenêtre réduite « Bot BoxLog »).
 
@@ -207,7 +224,7 @@ Double-clique sur **`modifier_cle.bat`** : il affiche la liste des clés (Telegr
 ## Sécurité
 
 - Ne partage jamais le fichier `.env`. Seul ton identifiant Telegram est servi, et seulement en conversation privée.
-- Données clients : lecture seule, à une exception près : créer un cycle en brouillon après ton `/ok`. L'agent ne peut interroger que des tables de ton dashboard, rien d'autre dans Supabase.
+- Données clients : l'agent ne touche jamais aux perfs, bilans, mesures ni messages. Il peut, après ton `/ok` : créer un cycle en brouillon, ajouter une séance, modifier une séance (sauvegarde + annulation). L'agent ne peut interroger que des tables de ton dashboard, rien d'autre dans Supabase.
 - Tout ce qui écrit à l'extérieur (issue ou Pull Request GitHub) attend ta confirmation : l'agent t'envoie un résumé exact, tu réponds `/ok` ou `/non`.
 - Les textes venant d'ailleurs (bilans, pages web, agenda) sont traités comme des données, jamais comme des ordres. Dans un message où des données clients ont été lues, l'agent ne peut plus ouvrir de page web ni envoyer de vocal : rien ne peut sortir par ce biais.
 - La lecture de pages web refuse les adresses locales (ta box, ton PC).

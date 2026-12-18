@@ -90,10 +90,12 @@ HOME_VOICE_TOOLS = [t.strip() for t in _get(
     "HOME_VOICE_TOOLS", "home_status,home_control,agenda_events,todo_list,todo_add,birthday_list").split(",") if t.strip()]
 # Recopier sur Telegram les questions posées à l'enceinte et les réponses
 HOME_TRACE = _get("HOME_TRACE", "true").lower() in ("1", "true", "yes", "oui")
-# BoxLog (app de la salle), lecture seule — utilisé par le profil "box"
+# BoxLog (app de la salle) — utilisé par le profil "box" (lecture + écriture après /ok)
 BOX_SUPABASE_URL = _get("BOX_SUPABASE_URL").rstrip("/")
 BOX_SUPABASE_KEY = _get("BOX_SUPABASE_KEY")
 BOX_ID = _get("BOX_ID")
+# Coach au nom duquel le bot publie les WODs de la box (vide = le seul coach actif de la salle)
+BOX_COACH_ID = _get("BOX_COACH_ID")
 # Heure du brief du matin (HH:MM). Vide = pas de brief automatique.
 BRIEF_TIME = _get("BRIEF_TIME", "07:30") if PROFILE == "coach" else ""
 # Format du brief automatique : texte, vocal ou les deux

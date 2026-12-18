@@ -36,7 +36,7 @@ def main():
         print("\nInstalle et configure d'abord l'agent principal (install.bat).\n")
         sys.exit(1)
     old = lire(BOX)
-    print("\n=== Bot de la salle (BoxLog), lecture seule ===")
+    print("\n=== Bot de la salle (BoxLog) ===")
     print("Il te faut 3 choses :")
     print(" 1. un NOUVEAU bot Telegram : @BotFather > /newbot (ex. BoxLog Prog, boxlog_prog_bot)")
     print(" 2. l'adresse du projet Supabase de BoxLog")
@@ -58,7 +58,7 @@ def main():
                    lambda v: v.startswith(("sb_secret_", "eyJ")) and len(v) > 30, old.get("BOX_SUPABASE_KEY", ""))
 
     lignes = [
-        "# Bot de la salle (BoxLog), lecture seule. Ne partage jamais ce fichier.",
+        "# Bot de la salle (BoxLog). Ne partage jamais ce fichier.",
         f"CLAUDE_CODE_OAUTH_TOKEN={coach.get('CLAUDE_CODE_OAUTH_TOKEN', '')}",
         f"AUTH_MODE={coach.get('AUTH_MODE', 'abonnement')}",
         f"ANTHROPIC_API_KEY={coach.get('ANTHROPIC_API_KEY', '')}",
@@ -74,6 +74,8 @@ def main():
         f"BOX_SUPABASE_KEY={key}",
         "# Si ta base contient plusieurs salles, mets ici l'identifiant de la tienne (sinon laisse vide)",
         f"BOX_ID={old.get('BOX_ID', '')}",
+        "# Coach au nom duquel le bot publie les WODs de la box (vide = le seul coach actif de la salle)",
+        f"BOX_COACH_ID={old.get('BOX_COACH_ID', '')}",
     ]
     BOX.write_text("\n".join(lignes) + "\n", encoding="utf-8")
     print("\n✅ Bot de la salle configuré (.env.box).")

@@ -1,4 +1,4 @@
-"""BoxLog (app de la salle) : lecture seule de la programmation.
+"""BoxLog (app de la salle) : LECTURE de la programmation (l'écriture, après /ok, est dans box_edit.py).
 
 But : savoir ce qui a été programmé (WODs du jour + programmes) pour éviter les doublons
 et mieux programmer la suite. Aucune écriture : ce fichier ne fait que des requêtes GET.
