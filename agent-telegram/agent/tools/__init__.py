@@ -70,8 +70,8 @@ async def run(name: str, args: dict, ctx: dict) -> tuple[str, bool]:
 from .. import config as _config  # noqa: E402
 
 if _config.PROFILE == "box":
-    from . import notes, web, box  # noqa: E402,F401
+    from . import notes, web, box, box_edit  # noqa: E402,F401
 elif _config.PROFILE == "creation":
     from . import notes, web, creation  # noqa: E402,F401
 else:
-    from . import notes, schedule, web, coaching, github, agenda, personal, vocal, gmail, home, bourse  # noqa: E402,F401
+    from . import notes, schedule, web, coaching, coaching_edit, github, agenda, personal, vocal, gmail, home, bourse  # noqa: E402,F401
